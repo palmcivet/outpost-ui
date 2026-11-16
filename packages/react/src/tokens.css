@@ -1,0 +1,33 @@
+/*
+ * End UI design tokens.
+ *
+ * Framework-agnostic: any consumer (React, Vue, NSH, docs) can import this file
+ * without pulling in a Tailwind entrypoint. `styles.css` layers these on top of
+ * Tailwind; the docs app imports only these tokens so it can reuse the theme
+ * without importing Tailwind a second time.
+ *
+ * The real values land once the screenshot analysis pass has produced a design
+ * spec. Components must only reference these semantic tokens, never raw values.
+ */
+@theme {
+  --color-ed-bg: oklch(0.18 0.008 250);
+  --color-ed-surface: oklch(0.24 0.01 250);
+  --color-ed-border: oklch(0.42 0.015 250);
+  --color-ed-fg: oklch(0.96 0.005 250);
+  --color-ed-fg-muted: oklch(0.72 0.01 250);
+  --color-ed-accent: oklch(0.83 0.16 92);
+  --color-ed-accent-fg: oklch(0.2 0.02 92);
+
+  --radius-ed-sm: 0.125rem;
+  --radius-ed-md: 0.25rem;
+  --radius-ed-lg: 0.5rem;
+
+  --font-ed-sans: "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-ed-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+}

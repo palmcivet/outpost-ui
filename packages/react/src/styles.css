@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * Shipped as-is next to the compiled JavaScript, so this rule tells a
+ * consumer's Tailwind build where the class names live. Relative to dist/.
+ */
+@source "./**/*.js";

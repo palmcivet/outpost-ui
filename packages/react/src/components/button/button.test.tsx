@@ -38,7 +38,11 @@ describe("Button", () => {
 
   it("renders the child element with asChild", () => {
     const html = renderToStaticMarkup(
-      createElement(Button, { asChild: true }, createElement("a", { href: "/next" }, "Next")),
+      createElement(
+        Button,
+        { asChild: true },
+        createElement("a", { href: "/next" }, "Next"),
+      ),
     );
     expect(html).toContain("<a");
     expect(html).toContain('href="/next"');

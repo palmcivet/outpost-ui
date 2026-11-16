@@ -1,4 +1,5 @@
 ---
+
 title: Installation
 description: Install and set up End UI in a React project.
 ---

@@ -21,8 +21,10 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-ed-surface text-ed-fg hover:bg-ed-surface/80",
-        primary: "bg-ed-accent text-ed-accent-fg border-ed-accent hover:bg-ed-accent/90",
-        ghost: "border-transparent bg-transparent text-ed-fg hover:bg-ed-surface/60",
+        primary:
+          "bg-ed-accent text-ed-accent-fg border-ed-accent hover:bg-ed-accent/90",
+        ghost:
+          "border-transparent bg-transparent text-ed-fg hover:bg-ed-surface/60",
         link: "border-transparent bg-transparent text-ed-accent underline-offset-4 hover:underline",
       },
       size: {

@@ -8,14 +8,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "",
-    "check": "",
-    "test": "",
-    "lint": "",
-    "format": ""
+    "build": "pnpm -r --if-present run build",
+    "check": "pnpm -r --if-present run check",
+    "format": "biome check --write .",
+    "lint": "biome check .",
+    "test": "pnpm -r --if-present run test"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.6",
-    "typescript": "6.0.3"
+    "@biomejs/biome": "catalog:"
   }
 }

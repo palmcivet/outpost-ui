@@ -1,0 +1,33 @@
+{
+  "name": "@endui/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt generate",
+    "check": "nuxi typecheck",
+    "dev": "nuxt dev --port 4321",
+    "format": "biome format --write .",
+    "generate": "nuxt generate",
+    "lint": "biome check .",
+    "preview": "nuxt preview --port 4321",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@endui/react": "workspace:*",
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/fonts": "^1.2.0",
+    "@nuxtjs/i18n": "^10.7.0",
+    "docus": "5.15.1",
+    "nuxt": "^4.7.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@types/node": "^24.19.2",
+    "typescript": "catalog:",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
+  }
+}

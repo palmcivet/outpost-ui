@@ -26,6 +26,12 @@ Component styles are built on Tailwind CSS v4. Design tokens are split into `tok
 @import "@endui/react/styles.css";
 ```
 
+If you only need the design tokens, import the smaller entrypoint instead:
+
+```css
+@import "@endui/react/tokens.css";
+```
+
 ## Usage
 
 ```tsx

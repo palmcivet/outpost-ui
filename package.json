@@ -9,6 +9,8 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present run build",
+    "predev": "pnpm --filter @endui/react build",
+    "dev": "pnpm --parallel --filter @endui/react --filter @endui/docs run dev",
     "check": "pnpm -r --if-present run check",
     "format": "biome check --write .",
     "lint": "biome check .",

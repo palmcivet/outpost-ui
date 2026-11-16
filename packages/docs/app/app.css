@@ -1,0 +1,82 @@
+/*
+ * Docus appends this file to its Tailwind entry. Do not import `tailwindcss`
+ * again. Component tokens stay in the React package; this file themes the
+ * documentation chrome after Nuxt's docs (green, Inter, Outfit) and gives
+ * live demos a dark stage, because the Endfield tokens are a dark palette.
+ */
+@import "../../react/src/tokens.css";
+
+@source "./components/**/*.vue";
+@source "../../react/src/**/*.tsx";
+
+@theme static {
+  --font-sans:
+    "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit", var(--font-sans);
+
+  --color-green-50: #effdf5;
+  --color-green-100: #d9fbe8;
+  --color-green-200: #b3f5d1;
+  --color-green-300: #75edae;
+  --color-green-400: #00dc82;
+  --color-green-500: #00c16a;
+  --color-green-600: #00a155;
+  --color-green-700: #007f45;
+  --color-green-800: #016538;
+  --color-green-900: #0a5331;
+  --color-green-950: #052e16;
+}
+
+/*
+ * Unlayered so it beats Nuxt UI's layered `font-bold` on titles.
+ * Medium Outfit matches nuxt.com/docs.
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+/*
+ * `tokens.css` sets `color-scheme: dark` on `:root` for the component package.
+ * Unlayered rules beat that `@layer base` block, so the docs chrome follows
+ * the selected color mode. The demo stage opts back into dark below.
+ */
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --ui-bg: var(--ui-color-neutral-950);
+  --ui-bg-muted: var(--ui-color-neutral-900);
+  --ui-bg-elevated: var(--ui-color-neutral-900);
+  --ui-bg-accented: var(--ui-color-neutral-800);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (pointer: fine) and (not (any-pointer: coarse)) {
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+
+.ed-demo {
+  color-scheme: dark;
+}
+
+.ed-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}

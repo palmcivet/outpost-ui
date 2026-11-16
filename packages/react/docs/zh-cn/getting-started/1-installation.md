@@ -26,6 +26,12 @@ pnpm add @endui/react
 @import "@endui/react/styles.css";
 ```
 
+只需要设计 token 时，改为引入更轻量的入口：
+
+```css
+@import "@endui/react/tokens.css";
+```
+
 ## 使用
 
 ```tsx

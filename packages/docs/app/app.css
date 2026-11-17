@@ -7,7 +7,9 @@
 @import "../../react/src/tokens.css";
 
 @source "./components/**/*.vue";
-@source "../../react/src/**/*.tsx";
+@source "./layouts/**/*.vue";
+@source "../../react/src/components/**/*.tsx";
+@source not "../../react/src/**/*.test.tsx";
 
 @theme static {
   --font-sans:
@@ -49,6 +51,7 @@ h6 {
  */
 :root {
   color-scheme: light;
+  --ui-container: 80rem;
 }
 
 .dark {
@@ -59,7 +62,6 @@ h6 {
   --ui-bg-accented: var(--ui-color-neutral-800);
 }
 
-html,
 body {
   overflow-x: clip;
 }

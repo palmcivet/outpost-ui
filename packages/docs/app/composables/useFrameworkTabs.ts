@@ -1,45 +1,55 @@
-/**
- * Framework tabs for the top navigation bar.
- *
- * Wraps the top-level framework folders and adds path projection: switching
- * framework keeps the reader on the same relative page, e.g.
- * `/zh-cn/react/components/button` -> `/zh-cn/vue/components/button`.
- *
- * `navigation.sub` stays `aside`, so the sidebar lists only the active
- * framework. These tabs are the visible switch, drawn in the header.
- */
+import type { ContentNavigationItem } from "@nuxt/content";
 
-/** Minimal shape of the navigation tree items we touch. */
-interface NavItem {
-  path?: string;
-  children?: NavItem[];
-}
+const FRAMEWORK_SLUGS = new Set(["react", "vue"]);
 
-interface FrameworkSection {
+const FRAMEWORK_ICONS: Record<string, string> = {
+  react: "i-simple-icons-react",
+  vue: "i-simple-icons-vuedotjs",
+};
+
+const MOBILE_SECTION_ICONS: Record<string, string> = {
+  "design-system": "i-lucide-swatch-book",
+  react: "i-simple-icons-react",
+  vue: "i-simple-icons-vuedotjs",
+  development: "i-lucide-wrench",
+};
+
+export interface TopNavItem {
+  slug: string;
   label: string;
   icon?: string;
   to: string;
   active: boolean;
+  isFramework: boolean;
+}
+
+/** `/zh-cn/react/getting-started/installation` -> `react` */
+function extractSectionSlug(path: string): string {
+  const parts = path.split("/").filter(Boolean);
+  return parts[1] ?? parts[0] ?? "";
 }
 
 /** `/zh-cn/react/getting-started/installation` -> `/zh-cn/react` */
-function frameworkRoot(sectionTo: string): string {
-  return `/${sectionTo.split("/").filter(Boolean).slice(0, 2).join("/")}`;
+function sectionRoot(path: string): string {
+  return `/${path.split("/").filter(Boolean).slice(0, 2).join("/")}`;
 }
 
 export function useFrameworkTabs() {
   const route = useRoute();
-  const navigation = inject<Ref<NavItem[] | null | undefined>>("navigation");
-  const { sections, sidebarNavigation } = useSubNavigation();
+  const navigation =
+    inject<Ref<ContentNavigationItem[] | null | undefined>>("navigation");
 
-  /** Every page path in the tree, used to validate projected links. */
+  /** Every concrete page path in the tree, used to validate projected links. */
   const knownPaths = computed(() => {
     const paths = new Set<string>();
 
-    const walk = (items: NavItem[] | undefined) => {
+    const walk = (items: ContentNavigationItem[] | undefined) => {
       for (const item of items ?? []) {
-        if (item.path) paths.add(item.path);
-        if (item.children) walk(item.children);
+        if (item.children?.length) {
+          walk(item.children);
+        } else if (item.path) {
+          paths.add(item.path);
+        }
       }
     };
 
@@ -47,36 +57,89 @@ export function useFrameworkTabs() {
     return paths;
   });
 
-  const currentSection = computed(() =>
-    sections.value.find((section) => section.active),
+  const rawSections = computed(() =>
+    (navigation?.value ?? []).filter((item) => item.children?.length),
+  );
+
+  const activeSectionItem = computed(() =>
+    rawSections.value.find(
+      (item) =>
+        route.path === item.path || route.path.startsWith(`${item.path}/`),
+    ),
+  );
+
+  const activeSlug = computed(() =>
+    activeSectionItem.value
+      ? extractSectionSlug(activeSectionItem.value.path)
+      : undefined,
   );
 
   /**
-   * Project the current page onto another framework, falling back to that
-   * framework's landing page when the target has no such page.
+   * Project the current page onto another framework when both source and
+   * target are framework sections; otherwise navigate to the section's first page.
    */
-  function projectedPath(section: FrameworkSection): string {
-    // The active tab keeps the reader on the page they are already viewing.
-    if (section.active) return route.path;
+  function resolveTargetPath(
+    item: ContentNavigationItem,
+    slug: string,
+  ): string {
+    const isActive =
+      route.path === item.path || route.path.startsWith(`${item.path}/`);
+    if (isActive) return route.path;
 
-    const current = currentSection.value;
-    if (!current) return section.to;
+    const fallback = getFirstPagePath(item);
+    const currentSlug = activeSlug.value;
+    const currentItem = activeSectionItem.value;
 
-    const currentRoot = frameworkRoot(current.to);
-    if (!route.path.startsWith(`${currentRoot}/`)) return section.to;
+    if (
+      !currentSlug ||
+      !currentItem ||
+      !FRAMEWORK_SLUGS.has(currentSlug) ||
+      !FRAMEWORK_SLUGS.has(slug)
+    ) {
+      return fallback;
+    }
 
-    const projected = `${frameworkRoot(section.to)}${route.path.slice(currentRoot.length)}`;
-    return knownPaths.value.has(projected) ? projected : section.to;
+    const currentRoot = sectionRoot(currentItem.path);
+    if (!route.path.startsWith(`${currentRoot}/`)) return fallback;
+
+    const projected = `${sectionRoot(item.path)}${route.path.slice(currentRoot.length)}`;
+    return knownPaths.value.has(projected) ? projected : fallback;
   }
 
-  const items = computed(() =>
-    sections.value.map((section) => ({
-      label: section.label,
-      icon: section.icon,
-      to: projectedPath(section),
-      active: section.active,
+  const items = computed<TopNavItem[]>(() =>
+    rawSections.value.map((item) => {
+      const slug = extractSectionSlug(item.path);
+      const isFramework = FRAMEWORK_SLUGS.has(slug);
+      const active =
+        route.path === item.path || route.path.startsWith(`${item.path}/`);
+      const explicitIcon =
+        typeof item.icon === "string" && item.icon ? item.icon : undefined;
+
+      return {
+        slug,
+        label: item.title,
+        icon: explicitIcon ?? (isFramework ? FRAMEWORK_ICONS[slug] : undefined),
+        to: resolveTargetPath(item, slug),
+        active,
+        isFramework,
+      };
+    }),
+  );
+
+  const mobileItems = computed(() =>
+    items.value.map((item) => ({
+      ...item,
+      icon: item.icon ?? MOBILE_SECTION_ICONS[item.slug],
     })),
   );
 
-  return { items, sections, currentSection, projectedPath, sidebarNavigation };
+  const activeSidebarNavigation = computed(
+    () => activeSectionItem.value?.children ?? [],
+  );
+
+  return {
+    items,
+    mobileItems,
+    activeSidebarNavigation,
+  };
 }

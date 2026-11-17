@@ -1,14 +1,13 @@
 <script setup lang="ts">
 /**
- * Overrides the Docus header so framework tabs sit in the top bar, next to the
- * logo, the way Nuxt docs keeps section links in the header.
- *
- * Logo, search, color mode, GitHub and the mobile drawer stay Docus components.
+ * Top header layout:
+ * - Left: Brand title/logo + primary navigation links (no vertical dividers)
+ * - Right: Compact search button + locale / color-mode / GitHub controls
  */
 const appConfig = useAppConfig();
 const { isEnabled, locales } = useDocusI18n();
 const { forced: forcedColorMode } = useDocusColorMode();
-const { items, sidebarNavigation } = useFrameworkTabs();
+const { items, mobileItems, activeSidebarNavigation } = useFrameworkTabs();
 const githubUrl = computed(() =>
   appConfig.github && typeof appConfig.github === "object"
     ? appConfig.github.url
@@ -17,23 +16,30 @@ const githubUrl = computed(() =>
 </script>
 
 <template>
-  <UHeader :ui="{ center: 'flex-1' }">
+  <UHeader>
     <template #left>
-      <AppHeaderLeft />
+      <div class="shrink-0 font-semibold text-highlighted">
+        <AppHeaderLeft />
+      </div>
 
-      <!-- Framework tabs live in the header itself, next to the logo. -->
       <UNavigationMenu
         v-if="items.length"
         :items="items"
         variant="link"
-        class="hidden lg:flex ms-2"
+        class="hidden lg:flex ms-5"
       />
     </template>
 
-    <!-- Docus' search bar, kept in the header centre as it was. -->
-    <AppHeaderCenter />
-
     <template #right>
+      <UContentSearchButton
+        :collapsed="false"
+        variant="soft"
+        class="hidden lg:flex w-48 xl:w-56 me-3"
+        :ui="{ leadingIcon: 'size-4 mx-0.5' }"
+      />
+
+      <UContentSearchButton class="lg:hidden" />
+
       <template v-if="isEnabled && locales.length > 1">
         <ClientOnly>
           <LazyLanguageSelect />
@@ -45,11 +51,9 @@ const githubUrl = computed(() =>
 
         <USeparator
           orientation="vertical"
-          class="h-8"
+          class="h-6 mx-0.5"
         />
       </template>
-
-      <UContentSearchButton class="lg:hidden" />
 
       <ClientOnly v-if="!forcedColorMode">
         <UColorModeButton />
@@ -79,22 +83,21 @@ const githubUrl = computed(() =>
     </template>
 
     <template #body>
-      <!-- Mobile menu: framework tabs, then the active framework's pages. -->
       <div class="flex flex-col gap-4">
         <UNavigationMenu
-          v-if="items.length"
-          :items="items"
+          v-if="mobileItems.length"
+          :items="mobileItems"
           orientation="vertical"
           variant="pill"
         />
-        <USeparator />
-        <UContentNavigation
-          v-if="sidebarNavigation.length"
-          :navigation="sidebarNavigation"
-          :collapsible="false"
-          variant="link"
-        />
-        <AppHeaderBody v-else />
+        <template v-if="activeSidebarNavigation.length">
+          <USeparator />
+          <UContentNavigation
+            :navigation="activeSidebarNavigation"
+            :collapsible="false"
+            variant="link"
+          />
+        </template>
       </div>
     </template>
   </UHeader>

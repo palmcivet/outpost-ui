@@ -19,9 +19,19 @@ type DocusSiteConfig = NuxtConfig & {
   };
 };
 
+const TOP_SECTION_ORDER: Record<string, string> = {
+  "design-system": "1-design-system",
+  react: "2-react",
+  vue: "3-vue",
+  development: "9-development",
+};
+
 const config = {
   extends: ["docus"],
   modules: ["@nuxt/fonts", "@nuxtjs/i18n"],
+  devtools: {
+    enabled: process.env.NODE_ENV !== "production",
+  },
 
   site: {
     url: "https://endui.dev",
@@ -71,21 +81,7 @@ const config = {
     build: {
       markdown: {
         highlight: {
-          langs: [
-            "bash",
-            "diff",
-            "json",
-            "js",
-            "ts",
-            "tsx",
-            "html",
-            "css",
-            "vue",
-            "shell",
-            "mdc",
-            "md",
-            "yaml",
-          ],
+          langs: ["bash", "tsx", "ts", "css", "json", "yaml", "vue", "html"],
         },
       },
     },
@@ -121,11 +117,14 @@ const config = {
         .filter(Boolean);
       content.path = `/${urlSegments.join("/")}`;
 
-      // 4. Sort guide sections ahead of `components/` in the sidebar.
-      content.stem = stem.replace(
-        /^([^/]+\/[^/]+)\/components(\/|$)/,
-        "$1/~components$2",
-      );
+      // 4. Sort guide sections ahead of `components/` in the sidebar, and keep
+      //    top-level pillars in deterministic reading order.
+      content.stem = stem
+        .replace(/^([^/]+\/[^/]+)\/components(\/|$)/, "$1/~components$2")
+        .replace(/^([^/]+)\/([^/]+)(\/|$)/, (match, locale, section, rest) => {
+          const ordered = TOP_SECTION_ORDER[section];
+          return ordered ? `${locale}/${ordered}${rest}` : match;
+        });
     },
   },
 } satisfies DocusSiteConfig;

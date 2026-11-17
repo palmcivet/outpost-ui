@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   type DefinedCollection,
   defineCollection,
@@ -5,6 +8,9 @@ import {
   z,
 } from "@nuxt/content";
 import { DOC_LOCALES } from "./i18n.config";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const contentRootDir = resolve(__dirname, "content");
 
 const docsSchema = z.object({
   links: z
@@ -20,24 +26,35 @@ const docsSchema = z.object({
 });
 
 // Same collection names as the Docus layer, so the project config replaces
-// them. The homepage is only `content/<locale>/index.md`. Everything else —
-// installation, each component — comes from the component package.
+// them. Site-level pages live in `content/<locale>/`, while framework guides
+// and component docs stay inside each framework package.
 const collections: Record<string, DefinedCollection> = {};
 
 for (const { code, contentDir, sourceSuffix } of DOC_LOCALES) {
   const key = code.replaceAll("-", "_");
+  const designSystemDir = resolve(contentRootDir, contentDir, "design-system");
+  const developmentDir = resolve(contentRootDir, contentDir, "development");
 
   collections[`landing_${key}`] = defineCollection({
     type: "page",
     source: {
       cwd: "content",
-      include: `${contentDir}/index.md`,
+      include: `${contentDir}/index.{md,mdc}`,
     },
   });
 
   collections[`docs_${key}`] = defineCollection({
     type: "page",
     source: [
+      ...(existsSync(designSystemDir)
+        ? [
+            {
+              cwd: `content/${contentDir}/design-system`,
+              include: "**/*.{md,yml}",
+              prefix: `/${code}/design-system`,
+            },
+          ]
+        : []),
       {
         cwd: `../react/docs/${contentDir}`,
         include: "**/*.{md,yml}",
@@ -48,6 +65,15 @@ for (const { code, contentDir, sourceSuffix } of DOC_LOCALES) {
         include: `**/*.${sourceSuffix}.{md,yml}`,
         prefix: `/${code}/react/components`,
       },
+      ...(existsSync(developmentDir)
+        ? [
+            {
+              cwd: `content/${contentDir}/development`,
+              include: "**/*.{md,yml}",
+              prefix: `/${code}/development`,
+            },
+          ]
+        : []),
     ],
     schema: docsSchema,
   });

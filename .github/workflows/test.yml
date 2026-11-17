@@ -20,6 +20,12 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
+      - name: Restore Nuxt/Vite cache
+        uses: actions/cache@v4
+        with:
+          path: packages/docs/node_modules/.cache
+          key: ${{ runner.os }}-nuxt-vite-${{ hashFiles('pnpm-lock.yaml') }}
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm check

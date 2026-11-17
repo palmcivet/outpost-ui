@@ -1,11 +1,15 @@
 import type { ReactNode } from "react";
 import buttonDemos from "./components/button/button.demo";
+import iconDemos from "./components/icon/icon.demo";
+import indicatorDemos from "./components/indicator/indicator.demo";
 
 export type DemoRenderer = () => ReactNode;
 type ComponentDemos = Record<string, DemoRenderer>;
 
 const componentDemos: Record<string, ComponentDemos> = {
   button: buttonDemos,
+  icon: iconDemos,
+  indicator: indicatorDemos,
 };
 
 /**

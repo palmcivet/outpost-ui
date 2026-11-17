@@ -50,3 +50,10 @@ return (
 - **根因**：断言直接匹配了编译后的原子类名字符串，缺少稳定的组件结构契约。
 - **解决方式**：所有组件统一通过 `@/lib/cn` 合并外部 `className`，并在根元素固定标记 `data-slot="<name>"`，将 `variant`、`size`、`block` 等关键变体同步映射为 `data-*` 属性。
 - **验证点**：单测优先通过 `getByRole` 与 `dataset`（如 `data-slot`、`data-variant`）断言状态，不硬编码原子类名列表。
+
+## 5. `tailwind-merge` 将自定义背景纹理 Token 误判为背景色并吞掉底色
+
+- **现象**：同时声明表面底色与纹理叠层（如 `"bg-ed-porcelain bg-ed-topo-light"`）时，渲染后的元素在亮暗两种主题下背景均完全透明，仅在悬停（`hover:bg-*`）时才出现底色。
+- **根因**：默认 `twMerge` 仅识别内置渐变前缀为 `bg-image`，其余所有 `bg-*` 自定义工具类一律归入 `bg-color` 冲突组，导致排在后面的 `bg-ed-topo-light` 将前面的 `bg-ed-porcelain` 覆盖剔除；同理自定义 `--radius-ed-*` 与 `--shadow-ed-*` 若未注册也会合并异常。
+- **解决方式**：在 `packages/react/src/lib/cn.ts` 中使用 `extendTailwindMerge` 显式声明自定义 `@theme` 命名空间归属组（`bg-image`、`radius`、`shadow`、`spacing`）。
+- **验证点**：单测对根元素 `class` 按空白切分精确断言词元（避免 `"hover:bg-ed-porcelain-hover"` 子串误判通过），确认底色与纹理类名同时保留。

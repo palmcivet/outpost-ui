@@ -1,8 +1,8 @@
 /*
  * Docus appends this file to its Tailwind entry. Do not import `tailwindcss`
  * again. Component tokens stay in the React package; this file themes the
- * documentation chrome after Nuxt's docs (green, Inter, Outfit) and gives
- * live demos a dark stage, because the Endfield tokens are a dark palette.
+ * documentation chrome after Nuxt's docs (green, Inter, Outfit). Demo stages
+ * follow the active light/dark color mode via `tokens.css` `light-dark()` tokens.
  */
 @import "../../react/src/tokens.css";
 
@@ -44,11 +44,6 @@ h6 {
   font-weight: var(--font-weight-medium);
 }
 
-/*
- * `tokens.css` sets `color-scheme: dark` on `:root` for the component package.
- * Unlayered rules beat that `@layer base` block, so the docs chrome follows
- * the selected color mode. The demo stage opts back into dark below.
- */
 :root {
   color-scheme: light;
   --ui-container: 80rem;
@@ -70,10 +65,6 @@ body {
   html {
     overscroll-behavior-y: none;
   }
-}
-
-.ed-demo {
-  color-scheme: dark;
 }
 
 .ed-demo-row {

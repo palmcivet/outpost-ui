@@ -12,6 +12,9 @@ export default defineConfig({
   // published code shares the consumer's copies instead of duplicating them.
   deps: {
     neverBundle: ["react", "react-dom", "react/jsx-runtime"],
+    // Inline demo-only community icons as pure ESM so the docs SSR prerenderer
+    // never resolves `lucide-react`'s CJS fallback in Nitro `.mjs` chunks.
+    alwaysBundle: ["lucide-react"],
   },
   // Plain CSS is shipped as-is; only the JS is compiled.
   copy: [

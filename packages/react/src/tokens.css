@@ -6,28 +6,167 @@
  * Tailwind; the docs app imports only these tokens so it can reuse the theme
  * without importing Tailwind a second time.
  *
- * The real values land once the screenshot analysis pass has produced a design
- * spec. Components must only reference these semantic tokens, never raw values.
+ * Calibrated from Arknights: Endfield in-game UI captures across both light
+ * modal panels (#e5e3e4 / #dbdbdd) and dark HUD surfaces (#17140d / #24272d).
+ * Semantic surface, border, halo, and foreground tokens use CSS `light-dark()`
+ * so controls and demo stages stay crisp in both light and dark themes.
  */
 @theme {
-  --color-ed-bg: oklch(0.18 0.008 250);
-  --color-ed-surface: oklch(0.24 0.01 250);
-  --color-ed-border: oklch(0.42 0.015 250);
-  --color-ed-fg: oklch(0.96 0.005 250);
-  --color-ed-fg-muted: oklch(0.72 0.01 250);
-  --color-ed-accent: oklch(0.83 0.16 92);
-  --color-ed-accent-fg: oklch(0.2 0.02 92);
+  /* Theme-adaptive canvas, container surfaces & foregrounds */
+  --color-ed-bg: light-dark(oklch(0.915 0.004 260), oklch(0.205 0.008 250));
+  --color-ed-surface: light-dark(
+    oklch(0.865 0.005 260),
+    oklch(0.265 0.008 250)
+  );
+  --color-ed-panel: oklch(0.91 0.003 260);
+  --color-ed-panel-fg: oklch(0.26 0.005 260);
+  --color-ed-hud: oklch(0.19 0.008 250);
+  --color-ed-hud-fg: oklch(0.95 0.004 260);
+  --color-ed-border: light-dark(oklch(0.78 0.006 260), oklch(0.36 0.012 250));
 
+  /* Adaptive readable foregrounds */
+  --color-ed-fg: light-dark(oklch(0.25 0.005 260), oklch(0.95 0.004 260));
+  --color-ed-fg-muted: light-dark(oklch(0.48 0.006 260), oklch(0.7 0.008 250));
+  --color-ed-ghost-hover: light-dark(
+    oklch(0.25 0.005 260 / 0.09),
+    oklch(0.95 0.004 260 / 0.12)
+  );
+  --color-ed-ghost-active: light-dark(
+    oklch(0.25 0.005 260 / 0.16),
+    oklch(0.95 0.004 260 / 0.2)
+  );
+  --color-ed-link: light-dark(oklch(0.3 0.01 260), oklch(0.92 0.195 102));
+
+  /* Porcelain light control surface (sampled #eeeced) */
+  --color-ed-porcelain: light-dark(
+    oklch(0.965 0.002 340),
+    oklch(0.945 0.003 340)
+  );
+  --color-ed-porcelain-hover: oklch(0.985 0.002 340);
+  --color-ed-porcelain-active: oklch(0.9 0.004 340);
+  --color-ed-porcelain-fg: oklch(0.32 0.004 260);
+  --color-ed-porcelain-border: light-dark(
+    oklch(0.7 0.006 260),
+    oklch(0.76 0.006 260)
+  );
+
+  /* Tactical dark control surface (sampled #454545 / #545253) */
+  --color-ed-tactical: oklch(0.38 0.005 260 / 0.94);
+  --color-ed-tactical-hover: oklch(0.43 0.006 260 / 0.96);
+  --color-ed-tactical-active: oklch(0.33 0.005 260 / 0.98);
+  --color-ed-tactical-fg: oklch(0.96 0.003 260);
+  --color-ed-tactical-border: light-dark(
+    oklch(0.3 0.006 260 / 0.75),
+    oklch(0.54 0.008 260 / 0.65)
+  );
+
+  /* Endfield signal yellow accent (sampled #fded01) */
+  --color-ed-accent: oklch(0.92 0.195 102);
+  --color-ed-accent-hover: oklch(0.95 0.185 102);
+  --color-ed-accent-active: oklch(0.86 0.185 100);
+  --color-ed-accent-fg: oklch(0.25 0.01 100);
+  --color-ed-accent-border: light-dark(
+    oklch(0.74 0.16 98),
+    oklch(0.8 0.17 100)
+  );
+  --color-ed-focus: light-dark(oklch(0.62 0.18 65), oklch(0.92 0.195 102));
+
+  /* Concentric diamond notification orange (sampled #ff7500) */
+  --color-ed-notify: oklch(0.7 0.195 48);
+
+  /* Detached outer contour halo rings (visible on both light and dark backdrops) */
+  --color-ed-halo-light: light-dark(
+    oklch(0.54 0.006 260 / 0.44),
+    oklch(0.9 0.004 260 / 0.62)
+  );
+  --color-ed-halo-light-hover: light-dark(
+    oklch(0.42 0.006 260 / 0.65),
+    oklch(0.96 0.003 260 / 0.9)
+  );
+  --color-ed-halo-dark: light-dark(
+    oklch(0.36 0.006 260 / 0.36),
+    oklch(0.88 0.004 260 / 0.28)
+  );
+  --color-ed-halo-dark-hover: light-dark(
+    oklch(0.28 0.006 260 / 0.55),
+    oklch(0.93 0.004 260 / 0.46)
+  );
+  --color-ed-halo-accent: light-dark(
+    oklch(0.72 0.16 95 / 0.68),
+    oklch(0.92 0.195 102 / 0.72)
+  );
+  --color-ed-halo-accent-hover: light-dark(
+    oklch(0.64 0.17 90 / 0.9),
+    oklch(0.95 0.185 102 / 0.95)
+  );
+
+  /* Corner radii */
   --radius-ed-sm: 0.125rem;
   --radius-ed-md: 0.25rem;
   --radius-ed-lg: 0.5rem;
+  --radius-ed-pill: 9999px;
 
+  /* Concentric capsule right-cap insets: (H - D) / 2 minus 1px border */
+  --spacing-ed-cap-sm: 0.1875rem;
+  --spacing-ed-cap-md: 0.3125rem;
+
+  /* Tactile inner-highlight bevel + elevation shadows */
+  --shadow-ed-btn-light:
+    inset 0 1px 0 oklch(1 0 0 / 0.95), 0 3px 10px oklch(0 0 0 / 0.18);
+  --shadow-ed-btn-dark:
+    inset 0 1px 0 oklch(1 0 0 / 0.12), 0 3px 10px oklch(0 0 0 / 0.28);
+  --shadow-ed-btn-accent:
+    inset 0 1px 0 oklch(1 0 0 / 0.6), 0 3px 12px oklch(0 0 0 / 0.22);
+  --shadow-ed-btn-press:
+    inset 0 1px 3px oklch(0 0 0 / 0.2), 0 1px 3px oklch(0 0 0 / 0.16);
+  --shadow-ed-notify: 0 0 8px oklch(0.7 0.195 48 / 0.5);
+
+  /* Subtle topographic contour & schematic grid background textures */
+  --background-image-ed-topo-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='72' viewBox='0 0 180 72'%3E%3Cg fill='none' stroke='%231e2024' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M-10 14C32 4 68 24 114 12S162 2 192 14'/%3E%3Cpath d='M-10 28C28 18 76 38 122 26S164 16 192 28'/%3E%3Cpath d='M-10 44C38 54 82 32 130 44S168 56 192 44'/%3E%3Cpath d='M-10 60C30 68 88 48 136 58S170 68 192 60'/%3E%3C/g%3E%3C/svg%3E");
+  --background-image-ed-topo-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='72' viewBox='0 0 180 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-10 14C32 4 68 24 114 12S162 2 192 14'/%3E%3Cpath d='M-10 28C28 18 76 38 122 26S164 16 192 28'/%3E%3Cpath d='M-10 44C38 54 82 32 130 44S168 56 192 44'/%3E%3Cpath d='M-10 60C30 68 88 48 136 58S170 68 192 60'/%3E%3C/g%3E%3C/svg%3E");
+  --background-image-ed-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%2380848c' stroke-opacity='0.11' stroke-width='1'/%3E%3C/svg%3E");
+
+  /* Animations */
+  --animate-ed-diamond-ping: ed-diamond-ping 2.2s cubic-bezier(0, 0, 0.2, 1)
+    infinite;
+
+  @keyframes ed-diamond-ping {
+    0% {
+      transform: scale(1.25);
+      opacity: 0.85;
+    }
+    80%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  /* Typography */
   --font-ed-sans: "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
   --font-ed-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
   :root {
+    color-scheme: light dark;
+  }
+
+  .light,
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  .dark,
+  [data-theme="dark"] {
     color-scheme: dark;
   }
+}
+
+.ed-light {
+  color-scheme: light;
+}
+
+.ed-dark {
+  color-scheme: dark;
 }

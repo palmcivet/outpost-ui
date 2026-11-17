@@ -1,49 +1,63 @@
 ---
 title: Design Tokens
-description: 三层 Token 架构、OKLCH 语义变量清单与样式入口约定。
+description: 三层 Token 架构、实机采样校准后的 OKLCH 语义变量清单与样式入口约定。
 ---
 
-在 End UI 中，Design Tokens 是连接设计规范与各框架实现的唯一视觉契约。**任何视觉参数必须先定义为 Token，再由组件变体引用；组件代码中严禁出现 `#fff`、`12px`、`rgba(...)` 等裸露字面量。**
+在 End UI 中，Design Tokens 是连接设计规范与各框架实现的唯一视觉契约。**任何视觉参数必须先定义为 Token，再由组件变体引用；组件代码中严禁出现 `#fff`、`12px`、`rgba(...)` 或任意像素方括号字面量。**
 
 ## 三层架构与消费规则
 
 Token 按抽象职责划分为三层，形成单向依赖：
 
-1. **基础 Token（Primitive）**：原始色阶、尺寸阶梯、字重等与具体用途无关的原子值。
-2. **语义 Token（Semantic）**：表达界面角色与意图的值，如画布背景、容器表面、分隔边框、主次前景文本与主题强调色。
-3. **组件 Token（Component）**：仅当通用语义无法准确表达某个复杂控件的局部特征时，才为该组件单独设立的具名变量。
+1. **基础尺度**：色相倾向、明度梯度、间距与字重基准。
+2. **语义 Token（Semantic）**：表达界面极性、表面层级、描边、外环与信号角色，是组件变体的首选绑定目标。
+3. **结构辅助 Token**：承载同心胶囊内边距、内高光立体投影与等高线表面微纹理。
 
-**消费优先级**：组件变体优先绑定语义 Token；不要越过语义层直接消费原始数值，也不要在尚能复用语义变量时过早拆出大量碎片化的组件 Token。
+## 核心语义 Token 清单
 
-## 当前核心语义 Token
+所有色彩 Token 使用 **OKLCH** 定义在 `packages/react/src/tokens.css` 的 `@theme` 块中：
 
-所有核心 Token 使用 **OKLCH** 色彩空间定义在 `@theme` 块中，兼顾跨色域感知均匀性与明度可预测性：
+### 画布、表面与前景
 
-### 色彩与表面
-
-| Token 变量 | Tailwind 工具类映射示例 | 默认值 | 语义职责 |
+| Token 变量 | Tailwind 工具类示例 | 默认值 | 语义职责 |
 | --- | --- | --- | --- |
-| `--color-ed-bg` | `bg-ed-bg` | `oklch(0.18 0.008 250)` | 底层画布与暗色演示舞台背景 |
-| `--color-ed-surface` | `bg-ed-surface` | `oklch(0.24 0.01 250)` | 常规控件默认底色与面板表面 |
-| `--color-ed-border` | `border-ed-border` | `oklch(0.42 0.015 250)` | 控件描边、容器分隔与结构边界 |
-| `--color-ed-fg` | `text-ed-fg` | `oklch(0.96 0.005 250)` | 主要可读文本与高优先级图标 |
-| `--color-ed-fg-muted` | `text-ed-fg-muted` | `oklch(0.72 0.01 250)` | 次要说明文本、占位符与弱化图标 |
-| `--color-ed-accent` | `bg-ed-accent` / `outline-ed-accent` | `oklch(0.83 0.16 92)` | 主操作强调色与键盘焦点环颜色 |
-| `--color-ed-accent-fg` | `text-ed-accent-fg` | `oklch(0.2 0.02 92)` | 落在强调色表面上的深色对比前景 |
+| `--color-ed-bg` | `bg-ed-bg` | `oklch(0.18 0.008 250)` | 深色 HUD 底层画布与默认演示舞台背景 |
+| `--color-ed-surface` | `bg-ed-surface` | `oklch(0.25 0.008 250)` | 深色承载面板与设置列表行底色 |
+| `--color-ed-panel` | `bg-ed-panel` | `oklch(0.9 0.003 260)` | 浅灰弹窗面板底色 |
+| `--color-ed-panel-fg` | `text-ed-panel-fg` | `oklch(0.28 0.004 260)` | 浅灰面板上的深色正文文本 |
+| `--color-ed-border` | `border-ed-border` | `oklch(0.42 0.012 250)` | 深色容器分隔与结构边界 |
+| `--color-ed-fg` | `text-ed-fg` | `oklch(0.95 0.004 260)` | 深色表面上的主要可读文本与图标 |
+| `--color-ed-fg-muted` | `text-ed-fg-muted` | `oklch(0.72 0.008 250)` | 次要说明文本与弱化标识 |
 
-### 圆角与字体栈
+### 控件极性表面、信号色与外环
 
-| Token 变量 | 默认值 | 语义职责 |
+| Token 变量 | Tailwind 工具类示例 | 默认值 | 语义职责 |
+| --- | --- | --- | --- |
+| `--color-ed-porcelain` | `bg-ed-porcelain` | `oklch(0.945 0.003 340)` | 常规瓷白按钮表面（含 `hover` / `active` 阶梯） |
+| `--color-ed-porcelain-fg` | `text-ed-porcelain-fg` | `oklch(0.34 0.004 260)` | 瓷白表面上的深炭灰文本及反转圆章底色 |
+| `--color-ed-porcelain-border` | `border-ed-porcelain-border` | `oklch(0.73 0.006 260)` | 瓷白控件内沿结构描边 |
+| `--color-ed-tactical` | `bg-ed-tactical` | `oklch(0.39 0.005 260 / 0.92)` | 深灰半透明战术按钮表面（含 `hover` / `active` 阶梯） |
+| `--color-ed-tactical-border` | `border-ed-tactical-border` | `oklch(0.52 0.008 260 / 0.65)` | 深灰战术控件结构描边 |
+| `--color-ed-accent` | `bg-ed-accent` / `outline-ed-accent` | `oklch(0.92 0.195 102)` | 终末地信号黄强调表面与键盘焦点环 |
+| `--color-ed-accent-fg` | `text-ed-accent-fg` | `oklch(0.26 0.01 100)` | 信号黄表面上的高对比深炭灰前景 |
+| `--color-ed-notify` | `bg-ed-notify` | `oklch(0.7 0.195 48)` | 右上角同心菱形未读提示信号橙 |
+| `--color-ed-halo-light` | `outline-ed-halo-light` | `oklch(0.8 0.004 260 / 0.65)` | 瓷白胶囊分离式 `1px` 外轮廓环 |
+| `--color-ed-halo-dark` | `outline-ed-halo-dark` | `oklch(0.85 0.004 260 / 0.24)` | 深灰战术胶囊分离式 `1px` 外轮廓环 |
+| `--color-ed-halo-accent` | `outline-ed-halo-accent` | `oklch(0.92 0.195 102 / 0.72)` | 信号黄控件分离式 `1px` 外轮廓环 |
+
+### 圆角、阴影、纹理与字体栈
+
+| Token 变量 | 默认值 / 说明 | 语义职责 |
 | --- | --- | --- |
-| `--radius-ed-sm` | `0.125rem` | 紧凑型内联标记与微组件圆角 |
-| `--radius-ed-md` | `0.25rem` | 标准按钮、输入框等交互控件圆角 |
-| `--radius-ed-lg` | `0.5rem` | 面板容器、浮层与演示舞台圆角 |
-| `--font-ed-sans` | `"Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif` | 界面主无衬线字体栈 |
-| `--font-ed-mono` | `"JetBrains Mono", ui-monospace, monospace` | 代码、数值与状态标识等宽字体栈 |
+| `--radius-ed-sm` / `md` / `lg` | `0.125rem` / `0.25rem` / `0.5rem` | 微标记、下拉浮层与承载面板圆角 |
+| `--radius-ed-pill` | `9999px` | 胶囊按钮、正圆图标钮与同心圆徽章圆角 |
+| `--spacing-ed-cap-sm` / `md` | `0.1875rem` / `0.3125rem` | 胶囊右端同心圆章精确收口内边距 |
+| `--shadow-ed-btn-light` / `dark` / `accent` | 顶部 `1px` 内高光 + 柔和底影 | 控件立体边缘与浮起层次 |
+| `--shadow-ed-btn-press` | 内凹按压阴影 | `:active` 瞬时机械按压反馈 |
+| `--background-image-ed-topo-light` / `dark` | 内联 SVG 有机等高线暗纹 | 胶囊表面工业微纹理叠层 |
+| `--font-ed-sans` / `--font-ed-mono` | 无衬线 / 等宽字体栈 | 界面主排版与数值标识字体 |
 
 ## 样式入口选择
-
-End UI 将纯主题变量与 Tailwind 组件样式拆分成了两个独立入口，便于不同技术栈按需消费：
 
 - **完整组件样式入口（`@endui/react/styles.css`）**：包含 Token 定义与 `@source` 组件类名扫描声明，适合基于 Tailwind CSS v4 的业务应用直接引入。
 - **纯 Token 入口（`@endui/react/tokens.css`）**：仅声明 `@theme` 变量与深色 `color-scheme`，不重复引入 `tailwindcss`。适合文档站外壳、跨框架宿主项目或只需复用设计变量的场景。

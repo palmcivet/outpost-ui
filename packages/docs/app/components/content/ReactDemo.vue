@@ -50,7 +50,7 @@ if (import.meta.server) {
 
 <template>
   <div
-    class="ed-demo my-8 rounded-ed-lg border border-ed-border bg-ed-bg p-6 text-ed-fg"
+    class="ed-demo my-8 rounded-ed-lg border border-ed-border bg-ed-bg bg-ed-grid p-6 text-ed-fg"
   >
     <!-- eslint-disable-next-line vue/no-v-html -- prerendered React tree -->
     <div

@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@endui/react": "workspace:*",
+    "@endui/theme": "workspace:*",
     "@nuxt/content": "^3.17.0",
     "@nuxt/fonts": "^1.2.0",
     "@nuxtjs/i18n": "^10.7.0",

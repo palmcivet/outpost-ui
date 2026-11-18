@@ -1,0 +1,30 @@
+/*
+ * End UI shared base & polarity helpers (@endui/theme).
+ *
+ * Reusable across React, Vue, and documentation stages without tying
+ * consumers to a specific JavaScript framework.
+ */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  .light,
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  .dark,
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+/* Explicit local surface polarity scopes */
+.ed-light {
+  color-scheme: light;
+}
+
+.ed-dark {
+  color-scheme: dark;
+}

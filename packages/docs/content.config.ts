@@ -11,6 +11,7 @@ import { DOC_LOCALES } from "./i18n.config";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const contentRootDir = resolve(__dirname, "content");
+const packagesRootDir = resolve(__dirname, "..");
 
 const docsSchema = z.object({
   links: z
@@ -25,15 +26,16 @@ const docsSchema = z.object({
     .optional(),
 });
 
-// Same collection names as the Docus layer, so the project config replaces
-// them. Site-level pages live in `content/<locale>/`, while framework guides
-// and component docs stay inside each framework package.
+// Every document owns a distinct, query-string-free path
 const collections: Record<string, DefinedCollection> = {};
 
 for (const { code, contentDir, sourceSuffix } of DOC_LOCALES) {
   const key = code.replaceAll("-", "_");
   const designSystemDir = resolve(contentRootDir, contentDir, "design-system");
   const developmentDir = resolve(contentRootDir, contentDir, "development");
+  const reactDocsDir = resolve(packagesRootDir, "react/docs", contentDir);
+  const vueDocsDir = resolve(packagesRootDir, "vue/docs", contentDir);
+  const vueComponentsDir = resolve(packagesRootDir, "vue/src/components");
 
   collections[`landing_${key}`] = defineCollection({
     type: "page",
@@ -55,15 +57,42 @@ for (const { code, contentDir, sourceSuffix } of DOC_LOCALES) {
             },
           ]
         : []),
-      {
-        cwd: `../react/docs/${contentDir}`,
-        include: "**/*.{md,yml}",
-        prefix: `/${code}/react`,
-      },
+      ...(existsSync(reactDocsDir)
+        ? [
+            {
+              cwd: `../react/docs/${contentDir}`,
+              include: "**/*.{md,yml}",
+              prefix: `/${code}/react`,
+            },
+          ]
+        : []),
       {
         cwd: "../react/src/components",
         include: `**/*.${sourceSuffix}.{md,yml}`,
         prefix: `/${code}/react/components`,
+      },
+      ...(existsSync(vueDocsDir)
+        ? [
+            {
+              cwd: `../vue/docs/${contentDir}`,
+              include: "**/*.{md,yml}",
+              prefix: `/${code}/vue`,
+            },
+          ]
+        : []),
+      ...(existsSync(vueComponentsDir)
+        ? [
+            {
+              cwd: "../vue/src/components",
+              include: `**/*.${sourceSuffix}.{md,yml}`,
+              prefix: `/${code}/vue/components`,
+            },
+          ]
+        : []),
+      {
+        cwd: "../theme/src/components",
+        include: `**/*.${sourceSuffix}.{md,yml}`,
+        prefix: `/${code}/theme/components`,
       },
       ...(existsSync(developmentDir)
         ? [

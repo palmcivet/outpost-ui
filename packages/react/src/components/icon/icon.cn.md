@@ -4,8 +4,6 @@ title: Icon
 description: 统一尺寸、色彩语气与无障碍语义的图标原语，集成社区图标库与终末地专属符号。
 ---
 
-统一管理 SVG 图标尺寸、色彩继承与读屏语义的基础组件。原生兼容 `lucide-react` 等按需 Tree-shaking 的社区 SVG 图标库，同时内置终末地高辨识度专属符号（如四段缺口关闭叉 `EndfieldCloseIcon`、信用货币标 `EndfieldCreditIcon`）。
-
 ## 尺寸与语气
 
 ::react-demo{demo="icon/sizes"}

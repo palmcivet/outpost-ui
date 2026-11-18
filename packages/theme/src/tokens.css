@@ -1,15 +1,12 @@
 /*
- * End UI design tokens.
+ * End UI shared design tokens (@endui/theme).
  *
- * Framework-agnostic: any consumer (React, Vue, NSH, docs) can import this file
- * without pulling in a Tailwind entrypoint. `styles.css` layers these on top of
- * Tailwind; the docs app imports only these tokens so it can reuse the theme
- * without importing Tailwind a second time.
+ * Framework-agnostic: React, Vue, and the documentation shell all consume
+ * this single token source without pulling in a Tailwind entrypoint.
  *
- * Calibrated from Arknights: Endfield in-game UI captures across both light
- * modal panels (#e5e3e4 / #dbdbdd) and dark HUD surfaces (#17140d / #24272d).
  * Semantic surface, border, halo, and foreground tokens use CSS `light-dark()`
- * so controls and demo stages stay crisp in both light and dark themes.
+ * so controls and containers maintain crisp hierarchy across both light panels
+ * and dark HUD surfaces.
  */
 @theme {
   /* Theme-adaptive canvas, container surfaces & foregrounds */
@@ -37,7 +34,7 @@
   );
   --color-ed-link: light-dark(oklch(0.3 0.01 260), oklch(0.92 0.195 102));
 
-  /* Porcelain light control surface (sampled #eeeced) */
+  /* Porcelain light control surface */
   --color-ed-porcelain: light-dark(
     oklch(0.965 0.002 340),
     oklch(0.945 0.003 340)
@@ -50,7 +47,7 @@
     oklch(0.76 0.006 260)
   );
 
-  /* Tactical dark control surface (sampled #454545 / #545253) */
+  /* Tactical dark control surface */
   --color-ed-tactical: oklch(0.38 0.005 260 / 0.94);
   --color-ed-tactical-hover: oklch(0.43 0.006 260 / 0.96);
   --color-ed-tactical-active: oklch(0.33 0.005 260 / 0.98);
@@ -60,7 +57,7 @@
     oklch(0.54 0.008 260 / 0.65)
   );
 
-  /* Endfield signal yellow accent (sampled #fded01) */
+  /* Signal yellow primary accent */
   --color-ed-accent: oklch(0.92 0.195 102);
   --color-ed-accent-hover: oklch(0.95 0.185 102);
   --color-ed-accent-active: oklch(0.86 0.185 100);
@@ -71,10 +68,10 @@
   );
   --color-ed-focus: light-dark(oklch(0.62 0.18 65), oklch(0.92 0.195 102));
 
-  /* Concentric diamond notification orange (sampled #ff7500) */
+  /* Concentric diamond notification orange */
   --color-ed-notify: oklch(0.7 0.195 48);
 
-  /* Detached outer contour halo rings (visible on both light and dark backdrops) */
+  /* Detached outer contour halo rings */
   --color-ed-halo-light: light-dark(
     oklch(0.54 0.006 260 / 0.44),
     oklch(0.9 0.004 260 / 0.62)
@@ -145,28 +142,4 @@
   /* Typography */
   --font-ed-sans: "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
   --font-ed-mono: "JetBrains Mono", ui-monospace, monospace;
-}
-
-@layer base {
-  :root {
-    color-scheme: light dark;
-  }
-
-  .light,
-  [data-theme="light"] {
-    color-scheme: light;
-  }
-
-  .dark,
-  [data-theme="dark"] {
-    color-scheme: dark;
-  }
-}
-
-.ed-light {
-  color-scheme: light;
-}
-
-.ed-dark {
-  color-scheme: dark;
 }

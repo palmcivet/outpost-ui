@@ -1,4 +1,6 @@
 # Nuxt / Docus
-.data/
-.nuxt/
-.output/
+.data
+.nuxt
+.output
+.nitro
+.cache

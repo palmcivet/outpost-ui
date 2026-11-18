@@ -15,7 +15,7 @@ Token 按抽象职责划分为三层，形成单向依赖：
 
 ## 核心语义 Token 清单
 
-所有色彩 Token 使用 **OKLCH** 定义在 `packages/react/src/tokens.css` 的 `@theme` 块中：
+所有色彩 Token 使用 **OKLCH** 定义在 `packages/theme/src/tokens.css` 的 `@theme` 块中：
 
 ### 画布、表面与前景
 
@@ -60,4 +60,4 @@ Token 按抽象职责划分为三层，形成单向依赖：
 ## 样式入口选择
 
 - **完整组件样式入口（`@endui/react/styles.css`）**：包含 Token 定义与 `@source` 组件类名扫描声明，适合基于 Tailwind CSS v4 的业务应用直接引入。
-- **纯 Token 入口（`@endui/react/tokens.css`）**：仅声明 `@theme` 变量与深色 `color-scheme`，不重复引入 `tailwindcss`。适合文档站外壳、跨框架宿主项目或只需复用设计变量的场景。
+- **纯主题与基础极性入口（`@endui/theme/styles.css` / `@endui/theme/tokens.css`）**：仅声明 `@theme` 变量与 `.ed-light` / `.ed-dark` 基础极性规则，不重复引入 `tailwindcss`，供跨框架组件包与文档站外壳共用。

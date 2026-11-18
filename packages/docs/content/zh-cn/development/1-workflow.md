@@ -16,9 +16,9 @@ Development 面向 End UI 的长期维护者，专门沉淀在组件实现、跨
 
 推进一个新组件落地时，按以下五个步骤执行闭环：
 
-1. **提炼规范与边界**：基于参考界面归纳容器层级、交互状态与可复用规律，过滤仅属于特定画面的装饰细节。
-2. **Token 先行**：在 `packages/react/src/tokens.css` 的 `@theme` 中补齐或校准所需语义变量，确认不存在裸露视觉字面量后再进入组件编码。
-3. **同目录四件套落地**：在 `packages/react/src/components/<name>/` 下内聚维护组件本体（`<name>.tsx`）、单测（`<name>.test.tsx`）、演示（`<name>.demo.tsx`）与双语文档（`<name>.{cn,en}.md`），并在 `src/index.ts` 与 `src/demos.ts` 完成导出与注册。
+1. **采样与提炼规范**：在独立参考素材子仓库内完成像素采样与原始记录留档，将脱敏后的组件绘制与使用规范沉淀至 `packages/theme/src/components/<name>/<name>.cn.md`。
+2. **Token 先行**：在 `packages/theme/src/tokens.css` 的 `@theme` 中补齐或校准所需语义变量，确认不存在裸露视觉字面量后再进入组件编码。
+3. **框架目录内聚落地**：在 `packages/react/src/components/<name>/` 下维护组件本体（`<name>.tsx`）、单测（`<name>.test.tsx`）、演示（`<name>.demo.tsx`）与用法文档（`<name>.cn.md`），并在 `src/index.ts` 与 `src/demos.ts` 完成导出与注册。
 4. **交互与极端内容验收**：逐项核验键盘导航、焦点环可见性、禁用态阻断、超长文案与纯图标模式。
 5. **反哺上游与归档经验**：将通用规则同步回 [设计系统](/zh-cn/design-system/component-contract)；若遇到隐蔽的框架或构建坑位，按下方模板归档至本栏目。
 

@@ -9,7 +9,7 @@ description: 组件开发阶段围绕语义 Token、多态渲染、Tailwind v4 �
 
 - **现象**：局部组件在暗色舞台或主题微调时出现色差、圆角不统一，难以全局校准。
 - **根因**：在 `cva` 变体或内联类名中直接写死了 `#fff`、`12px`、`rgba(...)` 或任意值工具类，绕过了语义 Token 层。
-- **解决方式**：任何视觉参数必须先在 `packages/react/src/tokens.css` 的 `@theme` 中定义为语义变量（如 `--color-ed-surface`、`--radius-ed-md`），再在组件变体中通过语义工具类（如 `bg-ed-surface`、`rounded-ed-md`）引用。
+- **解决方式**：任何视觉参数必须先在 `packages/theme/src/tokens.css` 的 `@theme` 中定义为语义变量（如 `--color-ed-surface`、`--radius-ed-md`），再在组件变体中通过语义工具类（如 `bg-ed-surface`、`rounded-ed-md`）引用。
 - **验证点**：全局搜索 `src/components/`，确认不存在裸色值与任意像素方括号写法。
 
 ## 2. `asChild` 多态模式污染 `<a>` 等非按钮宿主

@@ -1,13 +1,15 @@
 <script setup lang="ts">
-/**
- * Top header layout:
- * - Left: Brand title/logo + primary navigation links (no vertical dividers)
- * - Right: Compact search button + locale / color-mode / GitHub controls
- */
 const appConfig = useAppConfig();
 const { isEnabled, locales } = useDocusI18n();
 const { forced: forcedColorMode } = useDocusColorMode();
-const { items, mobileItems, activeSidebarNavigation } = useFrameworkTabs();
+const {
+  items,
+  mobileItems,
+  isComponentLibrarySection,
+  currentFrameworkMeta,
+  frameworkDropdownItems,
+  activeSidebarNavigation,
+} = useFrameworkTabs();
 const githubUrl = computed(() =>
   appConfig.github && typeof appConfig.github === "object"
     ? appConfig.github.url
@@ -90,6 +92,27 @@ const githubUrl = computed(() =>
           orientation="vertical"
           variant="pill"
         />
+
+        <template v-if="isComponentLibrarySection">
+          <USeparator type="dashed" />
+          <UDropdownMenu
+            :items="frameworkDropdownItems"
+            :content="{ align: 'start', sideOffset: 6 }"
+            :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width)' }"
+          >
+            <UButton
+              color="neutral"
+              variant="subtle"
+              block
+              :icon="currentFrameworkMeta.icon"
+              trailing-icon="i-lucide-chevrons-up-down"
+              :ui="{ trailingIcon: 'ms-auto text-dimmed size-4' }"
+            >
+              <span class="truncate">{{ currentFrameworkMeta.label }}</span>
+            </UButton>
+          </UDropdownMenu>
+        </template>
+
         <template v-if="activeSidebarNavigation.length">
           <USeparator />
           <UContentNavigation

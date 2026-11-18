@@ -19,7 +19,7 @@ End UI
   to: /zh-cn/react/getting-started/installation
   trailing-icon: i-lucide-arrow-right
   ---
-  快速上手 React
+  快速开始
   :::
 
   :::u-button
@@ -48,7 +48,7 @@ End UI
     ---
     icon: i-simple-icons-react
     title: React 组件库
-    description: 基于 React 19、Tailwind CSS v4 与 CVA 的实现层，包含安装指南、交互演示与属性 API。
+    description: 基于 React 19、Tailwind CSS v4 与 CVA 的组件实现，支持同组件独立路径切换用法与设计规范。
     to: /zh-cn/react/getting-started/installation
     ---
     ::::

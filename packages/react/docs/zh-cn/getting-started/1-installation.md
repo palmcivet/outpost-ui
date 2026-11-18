@@ -18,26 +18,32 @@ pnpm add @endui/react
 
 ## 引入样式
 
-组件样式基于 Tailwind v4。token 单独拆在 `tokens.css` 里，方便文档站之类只需要主题、不需要 Tailwind 的场景复用：
+组件样式基于 Tailwind CSS v4 构建，内部自动包含 `@endui/theme` 的语义 Token、双极性变量与 `@source` 组件类名扫描规则：
 
 ```css
-/* app.css */
 @import "tailwindcss";
 @import "@endui/react/styles.css";
 ```
 
-只需要设计 token 时，改为引入更轻量的入口：
+若宿主项目只需引入纯设计变量与极性工具类（不重复引入 Tailwind），可单独加载主题包样式：
 
 ```css
-@import "@endui/react/tokens.css";
+@import "@endui/theme/styles.css";
 ```
 
 ## 使用
 
 ```tsx
-import { Button } from "@endui/react";
+import { Button, Icon, Indicator } from "@endui/react";
+import { UserX } from "lucide-react";
 
 export function Example() {
-  return <Button variant="primary">Confirm</Button>;
+  return (
+    <Indicator offset="capsule">
+      <Button line icon={<Icon icon={UserX} />}>
+        黑名单
+      </Button>
+    </Indicator>
+  );
 }
 ```

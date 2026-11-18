@@ -124,7 +124,7 @@ export function Icon({
 
 /**
  * Endfield bespoke close glyph: four segmented diagonal blocks leaving a crisp
- * square gap at the center (sampled from `新提示.jpeg`).
+ * square gap at the center.
  */
 export function EndfieldCloseIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -140,7 +140,7 @@ export function EndfieldCloseIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 /**
- * Endfield bespoke credit currency symbol (`F` mark sampled from `按钮+提示.jpeg`).
+ * Endfield bespoke credit currency symbol (`F` mark).
  */
 export function EndfieldCreditIcon(props: SVGProps<SVGSVGElement>) {
   return (

@@ -4,8 +4,6 @@ title: Button
 description: 复刻终末地胶囊几何、双层外环、端接引导线与同心圆徽章的基础操作按钮。
 ---
 
-复刻《明日方舟：终末地》游戏内交互特征的胶囊按钮组件，完整还原瓷白/战术深灰/信号黄三套极性表面、等高线微纹理、分离式双层外环、左侧端接引导线与右侧极性反转同心圆徽章。未读与待办角标请组合 [`Indicator`](/zh-cn/react/components/indicator) 使用，图标请搭配 [`Icon`](/zh-cn/react/components/icon)。
-
 ## 变体
 
 演示舞台自动响应站点亮暗主题切换，验证各变体在浅灰面板与深色 HUD 下的对比表现。
@@ -26,7 +24,7 @@ import { Button } from "@endui/react";
 
 ## 终末地特征结构与组件组合
 
-通过 `line`、`icon`、`halo` 搭配 `Icon` 与 `Indicator`，还原浅色功能面板、深色 HUD 工具栏、未读提示与密集设置列表四类实机场景。当同排按钮指定统一宽度时，`line` 端接引导线会自动弹性吸收字数差，使右侧文案与圆章严格对齐。
+通过 `line`、`icon`、`halo` 搭配 [`Icon`](/zh-cn/react/components/icon) 与 [`Indicator`](/zh-cn/react/components/indicator)，还原浅色功能面板、深色 HUD 工具栏、未读提示与密集设置列表四类实机场景。当同排按钮指定统一宽度时，`line` 端接引导线会自动弹性吸收字数差，使右侧文案与圆章严格对齐。
 
 ::react-demo{demo="button/anatomy"}
 ::

@@ -20,7 +20,7 @@ description: 组件从设计采样到上线的工程闭环、文档边界与踩�
 2. **Token 先行**：在 `packages/theme/src/tokens.css` 的 `@theme` 中补齐或校准所需 `--*-op-*` 语义变量，确认不存在裸露视觉字面量后再进入组件编码。
 3. **框架目录内聚落地**：在 `packages/react/src/components/<name>/` 下维护组件本体（`<name>.tsx`）、单测（`<name>.test.tsx`）、演示（`<name>.demo.tsx`）与用法文档（`<name>.cn.md`），并在 `src/index.ts` 与 `src/demos.ts` 完成导出与注册。
 4. **交互与极端内容验收**：逐项核验键盘导航、焦点环可见性、禁用态阻断、超长文案与纯图标模式。
-5. **反哺上游与归档经验**：将通用规则同步回 [设计系统](/zh-cn/design-system/component-contract)；若遇到隐蔽的框架或构建坑位，按下方模板归档至本栏目。
+5. **反哺上游与归档经验**：将通用规则同步回 [设计系统](/zh-cn/guide/design-system/component-contract)；若遇到隐蔽的框架或构建坑位，按下方模板归档至本栏目。
 
 ## 组件上线验收清单
 

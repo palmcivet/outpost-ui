@@ -44,8 +44,8 @@ description: Nuxt 4、Docus 5、Nuxt Content v3、Tailwind CSS v4 与跨包 Reac
 ### 6. Docus `/<locale>/docs` 节点会吞并同级板块导航
 - **现象**：一旦在内容集合中挂载了前缀为 `/<locale>/docs` 的目录，顶栏与侧栏中同级的 `/<locale>/react`、`/<locale>/development` 等板块全部消失。
 - **根因**：Docus 的 `transformNavigation` 检测到路径为 `/<locale>/docs` 的节点时，会直接返回该节点的 `children` 并丢弃所有同级兄弟目录。
-- **解决方式**：禁止在多板块站点中使用 `/<locale>/docs` 作为单个栏目前缀；所有一级板块（如 `design-system`、`react`、`development`）均在 `/<locale>/` 下平级挂载。
-- **验证点**：全站搜索与顶栏同时包含设计系统、React 与开发三个一级板块。
+- **解决方式**：禁止在多板块站点中使用 `/<locale>/docs` 作为单个栏目前缀；所有一级板块（如 `guide`、`react`、`development`）均在 `/<locale>/` 下平级挂载。
+- **验证点**：全站搜索与顶栏同时包含指南、React 组件与开发文档三个一级板块。
 
 ### 7. Docus `useSubNavigation()` 在首页返回空数组
 - **现象**：文档内页顶栏显示正常，但回到首页（`/<locale>`）后顶栏导航项全部消失。

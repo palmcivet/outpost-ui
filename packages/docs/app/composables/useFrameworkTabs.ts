@@ -1,6 +1,12 @@
 import type { ContentNavigationItem } from "@nuxt/content";
+import {
+  type DocLocaleCode,
+  type FrameworkSlug,
+  TOP_NAV_BY_SLUG,
+  TOP_NAV_SECTIONS,
+} from "../../navigation.config";
 
-export type FrameworkSlug = "react" | "vue";
+export type { FrameworkSlug };
 
 export interface FrameworkDropdownOption {
   label: string;
@@ -13,31 +19,38 @@ export interface FrameworkDropdownOption {
   onSelect?: () => void;
 }
 
-const FRAMEWORK_SLUGS = new Set<string>(["react", "vue"]);
-const COMPONENT_LIBRARY_SECTIONS = new Set<string>(["react", "vue", "theme"]);
+const FRAMEWORK_SECTIONS = TOP_NAV_SECTIONS.flatMap((section) =>
+  section.framework
+    ? [
+        {
+          slug: section.framework.slug,
+          label: section.framework.label,
+          packageName: section.framework.packageName,
+          icon: section.icon,
+        },
+      ]
+    : [],
+);
 
-const FRAMEWORK_META: Record<
-  FrameworkSlug,
-  { label: string; packageName: string; icon: string }
-> = {
-  react: {
-    label: "React",
-    packageName: "@outpost-ui/react",
-    icon: "i-simple-icons-react",
-  },
-  vue: {
-    label: "Vue",
-    packageName: "@outpost-ui/vue",
-    icon: "i-simple-icons-vuedotjs",
-  },
+const DEFAULT_FRAMEWORK_META = {
+  slug: "react" as FrameworkSlug,
+  label: "React",
+  packageName: "@outpost-ui/react",
+  icon: "i-simple-icons-react",
 };
 
-const MOBILE_SECTION_ICONS: Record<string, string> = {
-  "design-system": "i-lucide-swatch-book",
-  react: "i-simple-icons-react",
-  vue: "i-simple-icons-vuedotjs",
-  development: "i-lucide-wrench",
-};
+const FRAMEWORK_SLUGS = new Set<string>(
+  FRAMEWORK_SECTIONS.map((section) => section.slug),
+);
+
+const COMPONENT_LIBRARY_SECTIONS = new Set<string>([
+  ...FRAMEWORK_SLUGS,
+  "theme",
+]);
+
+const TOP_SECTION_ORDER_INDEX = new Map(
+  TOP_NAV_SECTIONS.map((section, index) => [section.slug, index]),
+);
 
 export interface TopNavItem {
   slug: string;
@@ -56,6 +69,38 @@ function extractSectionSlug(path: string): string {
 /** `/zh-cn/react/components/button` -> `/zh-cn/react` */
 function sectionRoot(path: string): string {
   return `/${path.split("/").filter(Boolean).slice(0, 2).join("/")}`;
+}
+
+function normalizeRootNavigation(
+  raw: ContentNavigationItem[] | null | undefined,
+  localeCode: DocLocaleCode,
+): ContentNavigationItem[] | undefined {
+  if (!raw?.length) return undefined;
+
+  let changed = false;
+  const enriched = raw.map((item) => {
+    const slug = extractSectionSlug(item.path);
+    const def = TOP_NAV_BY_SLUG.get(slug);
+    if (!def) return item;
+
+    const title = def.labels[localeCode];
+    const icon = def.icon;
+    if (item.title === title && item.icon === icon) return item;
+
+    changed = true;
+    return { ...item, title, icon };
+  });
+
+  const sorted = [...enriched].sort((a, b) => {
+    const rankA = TOP_SECTION_ORDER_INDEX.get(extractSectionSlug(a.path)) ?? 99;
+    const rankB = TOP_SECTION_ORDER_INDEX.get(extractSectionSlug(b.path)) ?? 99;
+    return rankA - rankB;
+  });
+
+  if (!changed && sorted.every((item, idx) => item === raw[idx])) {
+    return undefined;
+  }
+  return sorted;
 }
 
 function withActiveComponentPath(
@@ -82,6 +127,26 @@ export function useFrameworkTabs() {
   const { locale } = useDocusI18n();
   const navigation =
     inject<Ref<ContentNavigationItem[] | null | undefined>>("navigation");
+
+  const isZh = computed(() => String(locale.value).startsWith("zh"));
+  const localeCode = computed<DocLocaleCode>(() =>
+    isZh.value ? "zh-cn" : "en",
+  );
+
+  // Synchronize Docus's shared `navigation` tree with `TOP_NAV_SECTIONS` so
+  // breadcrumbs, mobile bar, and search dialog share the exact same titles,
+  // icons, and ordering without scattered root `.navigation.yml` files.
+  watch(
+    [() => navigation?.value, localeCode],
+    ([raw, loc]) => {
+      if (!navigation) return;
+      const normalized = normalizeRootNavigation(raw, loc);
+      if (normalized) {
+        navigation.value = normalized;
+      }
+    },
+    { immediate: true },
+  );
 
   const preferredFramework = useState<FrameworkSlug>(
     "docs:preferred-framework",
@@ -120,6 +185,13 @@ export function useFrameworkTabs() {
     (navigation?.value ?? []).filter((item) => item.children?.length),
   );
 
+  const sectionBySlug = computed(
+    () =>
+      new Map(
+        rawSections.value.map((item) => [extractSectionSlug(item.path), item]),
+      ),
+  );
+
   const frameworkSections = computed(() =>
     rawSections.value.filter((item) =>
       FRAMEWORK_SLUGS.has(extractSectionSlug(item.path)),
@@ -137,16 +209,13 @@ export function useFrameworkTabs() {
 
   const activeFrameworkSection = computed(
     () =>
-      frameworkSections.value.find(
-        (item) => extractSectionSlug(item.path) === activeFrameworkSlug.value,
-      ) ?? frameworkSections.value[0],
+      sectionBySlug.value.get(activeFrameworkSlug.value) ??
+      frameworkSections.value[0],
   );
 
   const isComponentLibrarySection = computed(() =>
     COMPONENT_LIBRARY_SECTIONS.has(currentSectionSlug.value),
   );
-
-  const isZh = computed(() => String(locale.value).startsWith("zh"));
 
   /**
    * Project the current route onto `targetFramework` (`react` | `vue`) using
@@ -156,9 +225,7 @@ export function useFrameworkTabs() {
   function resolveFrameworkTarget(
     targetSlug: FrameworkSlug,
   ): string | undefined {
-    const targetSection = frameworkSections.value.find(
-      (item) => extractSectionSlug(item.path) === targetSlug,
-    );
+    const targetSection = sectionBySlug.value.get(targetSlug);
     if (!targetSection) return undefined;
 
     const fallback = getFirstPagePath(targetSection);
@@ -173,14 +240,16 @@ export function useFrameworkTabs() {
   }
 
   const currentFrameworkMeta = computed(
-    () => FRAMEWORK_META[activeFrameworkSlug.value],
+    () =>
+      FRAMEWORK_SECTIONS.find(
+        (item) => item.slug === activeFrameworkSlug.value,
+      ) ?? DEFAULT_FRAMEWORK_META,
   );
 
   /** Fumadocs-style dropdown items for `DocsAsideLeftTop.vue`. */
   const frameworkDropdownItems = computed<FrameworkDropdownOption[][]>(() => [
-    (["react", "vue"] as const).map((slug) => {
-      const meta = FRAMEWORK_META[slug];
-      const targetUrl = resolveFrameworkTarget(slug);
+    FRAMEWORK_SECTIONS.map((meta) => {
+      const targetUrl = resolveFrameworkTarget(meta.slug);
       const available = Boolean(targetUrl);
 
       return {
@@ -194,10 +263,10 @@ export function useFrameworkTabs() {
         to: targetUrl,
         disabled: !available,
         type: "checkbox" as const,
-        checked: activeFrameworkSlug.value === slug,
+        checked: activeFrameworkSlug.value === meta.slug,
         onSelect: available
           ? () => {
-              preferredFramework.value = slug;
+              preferredFramework.value = meta.slug;
             }
           : undefined,
       };
@@ -205,37 +274,28 @@ export function useFrameworkTabs() {
   ]);
 
   /**
-   * Primary header links: exposes each mounted top-level section (`设计系统`,
-   * `React`, `开发`; hides the shared `theme` spec bucket) and always points
-   * each link to that section's entry page (`getFirstPagePath`).
+   * Primary header links driven strictly by `TOP_NAV_SECTIONS` order.
    */
   const items = computed<TopNavItem[]>(() => {
     const result: TopNavItem[] = [];
 
-    for (const item of rawSections.value) {
-      const slug = extractSectionSlug(item.path);
-      if (slug === "theme") continue;
+    for (const def of TOP_NAV_SECTIONS) {
+      const section = sectionBySlug.value.get(def.slug);
+      if (!section) continue;
 
-      const isFramework = FRAMEWORK_SLUGS.has(slug);
+      const isFramework = Boolean(def.framework);
       const active =
-        route.path === item.path ||
-        route.path.startsWith(`${item.path}/`) ||
+        route.path === section.path ||
+        route.path.startsWith(`${section.path}/`) ||
         (isFramework &&
           currentSectionSlug.value === "theme" &&
-          activeFrameworkSlug.value === slug);
-
-      const explicitIcon =
-        typeof item.icon === "string" && item.icon ? item.icon : undefined;
+          activeFrameworkSlug.value === def.slug);
 
       result.push({
-        slug,
-        label: item.title,
-        icon:
-          explicitIcon ??
-          (isFramework
-            ? FRAMEWORK_META[slug as FrameworkSlug]?.icon
-            : undefined),
-        to: getFirstPagePath(item),
+        slug: def.slug,
+        label: def.labels[localeCode.value],
+        icon: def.icon,
+        to: getFirstPagePath(section),
         active,
       });
     }
@@ -243,12 +303,7 @@ export function useFrameworkTabs() {
     return result;
   });
 
-  const mobileItems = computed(() =>
-    items.value.map((item) => ({
-      ...item,
-      icon: item.icon ?? MOBILE_SECTION_ICONS[item.slug],
-    })),
-  );
+  const mobileItems = items;
 
   /**
    * Sidebar tree: when viewing `/<locale>/theme/components/<name>` (a component
@@ -277,7 +332,7 @@ export function useFrameworkTabs() {
   });
 
   /**
-   * Component-level path pair (`用法` vs `设计规范`) when on a component route.
+   * Component-level path pair when on a component route.
    */
   const componentDocTabs = computed(() => {
     const match = route.path.match(
@@ -286,24 +341,24 @@ export function useFrameworkTabs() {
     if (!match?.[1] || !match[2] || !match[3]) return undefined;
 
     const [, loc, section, compSlug] = match;
-    const preferredUsage = `/${loc}/${activeFrameworkSlug.value}/components/${compSlug}`;
-    const fallbackReactUsage = `/${loc}/react/components/${compSlug}`;
-    const usagePath = knownPaths.value.has(preferredUsage)
-      ? preferredUsage
-      : knownPaths.value.has(fallbackReactUsage)
-        ? fallbackReactUsage
+    const preferredImpl = `/${loc}/${activeFrameworkSlug.value}/components/${compSlug}`;
+    const fallbackReactImpl = `/${loc}/react/components/${compSlug}`;
+    const implPath = knownPaths.value.has(preferredImpl)
+      ? preferredImpl
+      : knownPaths.value.has(fallbackReactImpl)
+        ? fallbackReactImpl
         : undefined;
 
     const specPath = `/${loc}/theme/components/${compSlug}`;
     const hasSpec = knownPaths.value.has(specPath);
 
-    if (!usagePath || !hasSpec) return undefined;
+    if (!implPath || !hasSpec) return undefined;
 
     return [
       {
-        label: isZh.value ? "用法" : "Usage",
+        label: isZh.value ? "组件实现" : "Implementation",
         icon: "i-lucide-code-xml",
-        to: usagePath,
+        to: implPath,
         active: section !== "theme",
       },
       {

@@ -25,30 +25,30 @@ Design system and multi-framework component library distilled from the in-game c
   :::u-button
   ---
   color: neutral
-  icon: i-lucide-swatch-book
+  icon: i-lucide-book-open
   size: lg
-  to: /en/design-system/introduction
+  to: /en/guide/overview/introduction
   variant: outline
   ---
-  Design System
+  Read Guide
   :::
 
 #default
   :::u-page-grid
     ::::u-page-card
     ---
-    icon: i-lucide-swatch-book
-    title: Design System
-    description: Naming rationale, visual principles, semantic OKLCH tokens, and cross-framework accessibility contracts.
-    to: /en/design-system/introduction
+    icon: i-lucide-book-open
+    title: Guide
+    description: Project overview, naming rationale, visual principles, semantic OKLCH tokens, and accessibility contracts.
+    to: /en/guide/overview/introduction
     ---
     ::::
 
     ::::u-page-card
     ---
     icon: i-simple-icons-react
-    title: React
-    description: Installation, Tailwind CSS v4 entrypoints, interactive component demos, and props APIs.
+    title: React Components
+    description: Installation, Tailwind CSS v4 entrypoints, interactive bilingual demos, and props APIs.
     to: /en/react/getting-started/installation
     ---
     ::::

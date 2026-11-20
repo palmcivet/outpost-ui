@@ -7,6 +7,7 @@ import {
   LOCALE_SUFFIX_RE,
   NUXT_I18N_LOCALES,
 } from "./i18n.config";
+import { TOP_NAV_BUNDLE_ICONS, TOP_NAV_SECTIONS } from "./navigation.config";
 
 type DocusSiteConfig = NuxtConfig & {
   [key: string]: unknown;
@@ -20,11 +21,13 @@ type DocusSiteConfig = NuxtConfig & {
 };
 
 const TOP_SECTION_ORDER: Record<string, string> = {
-  "design-system": "1-design-system",
-  react: "2-react",
-  vue: "3-vue",
-  theme: "4-theme",
-  development: "9-development",
+  ...Object.fromEntries(
+    TOP_NAV_SECTIONS.map((section, index) => [
+      section.slug,
+      `${index + 1}-${section.slug}`,
+    ]),
+  ),
+  theme: "9-theme",
 };
 
 const config = {
@@ -58,13 +61,9 @@ const config = {
         globInclude: ["app/**/*.{vue,ts}", "content/**/*.md"],
       },
       icons: [
-        "simple-icons:react",
-        "simple-icons:vuedotjs",
+        ...TOP_NAV_BUNDLE_ICONS,
         "lucide:code-xml",
         "lucide:compass",
-        "lucide:blocks",
-        "lucide:swatch-book",
-        "lucide:wrench",
         "lucide:chevrons-up-down",
       ],
     },

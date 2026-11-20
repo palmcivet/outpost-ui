@@ -28,8 +28,8 @@ Outpost UI 解决的核心问题是**把视觉风格转化为可维护的工程�
 整套体系自上而下分为三层，彼此职责清晰：
 
 1. **设计系统（上游规范）**：定义视觉语言、OKLCH 语义 Token、状态矩阵与可访问性契约，不绑定任何前端框架。
-2. **主题与框架实现（`@outpost-ui/theme`、`@outpost-ui/react`、`@outpost-ui/vue`）**：公共绘制规范与基础 CSS 沉淀在 `@outpost-ui/theme`，再映射为符合目标框架习惯的组件 API。可从顶栏进入 [组件库](/zh-cn/react/getting-started/installation)，在左上角切换 React / Vue 并在组件页切换用法与设计规范。
-3. **维护知识库（Development）**：记录组件演进、命名解耦与文档构建中已验证的工程决策与踩坑经验，保障长期可维护性。
+2. **主题与框架实现（`@outpost-ui/theme`、`@outpost-ui/react`、`@outpost-ui/vue`）**：公共绘制规范与基础 CSS 沉淀在 `@outpost-ui/theme`，再映射为符合目标框架习惯的组件 API。可从顶栏进入 [React 组件](/zh-cn/react/getting-started/installation)，在左上角切换 React / Vue 并在组件页切换组件实现与设计规范。
+3. **维护知识库（开发文档）**：记录组件演进、命名解耦与文档构建中已验证的工程决策与踩坑经验，保障长期可维护性。
 
 ## 边界声明
 
@@ -52,6 +52,6 @@ Outpost UI 解决的核心问题是**把视觉风格转化为可维护的工程�
 
 ## 阅读路线
 
-- **直接接入项目**：前往顶栏 [组件库](/zh-cn/react/getting-started/installation) 完成安装与样式配置，随后查阅 [Button](/zh-cn/react/components/button) 等具体组件用法与 [设计规范](/zh-cn/theme/components/button)。
-- **理解视觉与主题定制**：依次阅读本栏目的 [视觉语言与原则](/zh-cn/design-system/visual-language)、[Design Tokens](/zh-cn/design-system/tokens) 与 [组件契约与可访问性](/zh-cn/design-system/component-contract)。
-- **参与组件维护**：前往顶栏 [开发](/zh-cn/development/workflow) 查看新组件流程、命名解耦准则与已知陷阱。
+- **直接接入项目**：前往顶栏 [React 组件](/zh-cn/react/getting-started/installation) 完成安装与样式配置，随后查阅 [Button](/zh-cn/react/components/button) 等组件实现与 [设计规范](/zh-cn/theme/components/button)。
+- **理解视觉与主题定制**：依次阅读本栏目的 [视觉语言与原则](/zh-cn/guide/design-system/visual-language)、[Design Tokens](/zh-cn/guide/design-system/tokens) 与 [组件契约与可访问性](/zh-cn/guide/design-system/component-contract)。
+- **参与组件维护**：前往顶栏 [开发文档](/zh-cn/development/workflow) 查看新组件流程、命名解耦准则与已知陷阱。

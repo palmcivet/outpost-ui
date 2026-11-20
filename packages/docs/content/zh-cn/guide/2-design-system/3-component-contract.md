@@ -42,4 +42,4 @@ description: 跨框架共享的组件分类、交互状态矩阵、无障碍基�
 - **根槽位标识**：组件根元素统一挂载 `data-slot="<component-name>"`（例如 `data-slot="button"`），不绑定任何私有品牌类名前缀。
 - **关键变体与局部极性映射**：影响视觉层级与布局的核心变体以 `data-*` 属性暴露在宿主元素上（例如 `data-variant`、`data-size`、`data-block`），局部面板极性统一使用标准 `data-theme="light"` / `data-theme="dark"`，使样式覆盖与单测无需脆弱地耦合内部原子类名。
 
-查看具体组件的绘制规范、在线交互演示与各框架属性表，请从顶栏进入 [组件库](/zh-cn/react/components/button)。
+查看具体组件的绘制规范、在线交互演示与各框架属性表，请从顶栏进入 [React 组件](/zh-cn/react/components/button)。

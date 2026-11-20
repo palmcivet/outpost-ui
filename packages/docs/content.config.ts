@@ -31,7 +31,7 @@ const collections: Record<string, DefinedCollection> = {};
 
 for (const { code, contentDir, sourceSuffix } of DOC_LOCALES) {
   const key = code.replaceAll("-", "_");
-  const designSystemDir = resolve(contentRootDir, contentDir, "design-system");
+  const guideDir = resolve(contentRootDir, contentDir, "guide");
   const developmentDir = resolve(contentRootDir, contentDir, "development");
   const reactDocsDir = resolve(packagesRootDir, "react/docs", contentDir);
   const vueDocsDir = resolve(packagesRootDir, "vue/docs", contentDir);
@@ -48,12 +48,12 @@ for (const { code, contentDir, sourceSuffix } of DOC_LOCALES) {
   collections[`docs_${key}`] = defineCollection({
     type: "page",
     source: [
-      ...(existsSync(designSystemDir)
+      ...(existsSync(guideDir)
         ? [
             {
-              cwd: `content/${contentDir}/design-system`,
+              cwd: `content/${contentDir}/guide`,
               include: "**/*.{md,yml}",
-              prefix: `/${code}/design-system`,
+              prefix: `/${code}/guide`,
             },
           ]
         : []),

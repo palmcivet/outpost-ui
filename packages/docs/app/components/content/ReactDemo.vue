@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { demoRegistry } from "@outpost-ui/react/demos";
+import {
+  type DemoLocale,
+  type DemoProps,
+  demoRegistry,
+} from "@outpost-ui/react/demos";
 import { createElement, type ReactNode } from "react";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 
@@ -7,19 +11,39 @@ const props = defineProps<{
   demo: string;
 }>();
 
-const entry = demoRegistry[props.demo];
+const { locale } = useDocusI18n();
 
-if (!entry) {
-  const known = Object.keys(demoRegistry).join(", ") || "none";
-  throw new Error(`Unknown React demo: ${props.demo}. Registered: ${known}`);
+const demoLocale = computed<DemoLocale>(() =>
+  String(locale.value).toLowerCase().startsWith("en") ? "en" : "zh-cn",
+);
+
+function resolveEntry(name: string): (props: DemoProps) => ReactNode {
+  const entry = demoRegistry[name];
+  if (!entry) {
+    const known = Object.keys(demoRegistry).join(", ") || "none";
+    throw new Error(`Unknown React demo: ${name}. Registered: ${known}`);
+  }
+  return entry as (props: DemoProps) => ReactNode;
 }
 
-const element = createElement(entry as () => ReactNode);
+function buildElement() {
+  return createElement(resolveEntry(props.demo), { locale: demoLocale.value });
+}
 
-// The string is built while pages are prerendered and stored in the payload.
-// The browser only hydrates that HTML, so the static site never loads
-// `react-dom/server`.
-const markup = useState(`react-demo:${props.demo}`, () => "");
+// Keyed by both locale and demo slug so prerendered payloads for `/zh-cn/...`
+// and `/en/...` never collide. Freeze `initialMarkup` at setup time so Vue
+// `v-html` never overwrites the DOM after React `hydrateRoot` takes ownership.
+const markup = useState(
+  `react-demo:${demoLocale.value}:${props.demo}`,
+  () => "",
+);
+
+if (import.meta.server) {
+  const { renderToString } = await import("react-dom/server");
+  markup.value = renderToString(buildElement());
+}
+
+const initialMarkup = markup.value;
 
 const container = ref<HTMLElement | null>(null);
 let root: Root | null = null;
@@ -27,6 +51,7 @@ let root: Root | null = null;
 onMounted(() => {
   if (!container.value) return;
   const node = container.value;
+  const element = buildElement();
 
   if (!node.innerHTML.trim()) {
     root = createRoot(node);
@@ -37,15 +62,14 @@ onMounted(() => {
   root = hydrateRoot(node, element);
 });
 
+watch([() => props.demo, demoLocale], () => {
+  root?.render(buildElement());
+});
+
 onBeforeUnmount(() => {
   root?.unmount();
   root = null;
 });
-
-if (import.meta.server) {
-  const { renderToString } = await import("react-dom/server");
-  markup.value = renderToString(element);
-}
 </script>
 
 <template>
@@ -56,7 +80,7 @@ if (import.meta.server) {
     <!-- eslint-disable-next-line vue/no-v-html -- prerendered React tree -->
     <div
       ref="container"
-      v-html="markup"
+      v-html="initialMarkup"
     />
   </div>
 </template>

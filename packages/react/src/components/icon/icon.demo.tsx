@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import type { ComponentDemos, DemoLocale } from "@/demos";
 import {
   CloseIcon,
   CreditIcon,
@@ -26,107 +27,173 @@ import {
 type CatalogItem = {
   name: string;
   glyph: IconGlyph;
-  keywords: string[];
+  keywords: Record<DemoLocale, string[]>;
 };
+
+const SEARCH_COPY = {
+  "zh-cn": {
+    placeholder: "输入语义词检索，如：黑名单、前往、信用、公告、筛选、close...",
+    ariaLabel: "语义搜索图标",
+  },
+  en: {
+    placeholder:
+      "Search by semantic keyword, e.g. blacklist, forward, credit, notice, filter, close...",
+    ariaLabel: "Search icons by semantic keyword",
+  },
+} as const;
 
 const ICON_CATALOG: CatalogItem[] = [
   {
     name: "CloseIcon",
     glyph: CloseIcon,
-    keywords: ["关闭", "取消", "叉", "断开", "close", "dismiss", "x"],
+    keywords: {
+      "zh-cn": ["关闭", "取消", "叉", "断开"],
+      en: ["close", "dismiss", "cancel", "x"],
+    },
   },
   {
     name: "CreditIcon",
     glyph: CreditIcon,
-    keywords: ["信用", "货币", "收取", "奖励", "credit", "currency"],
+    keywords: {
+      "zh-cn": ["信用", "货币", "收取", "奖励"],
+      en: ["credit", "currency", "claim", "reward"],
+    },
   },
   {
     name: "DiamondIcon",
     glyph: DiamondIcon,
-    keywords: ["菱形", "节点", "标记", "提示", "diamond", "node"],
+    keywords: {
+      "zh-cn": ["菱形", "节点", "标记", "提示"],
+      en: ["diamond", "node", "marker", "alert"],
+    },
   },
   {
     name: "UserX",
     glyph: UserX,
-    keywords: ["黑名单", "屏蔽", "拉黑", "用户", "blacklist", "ban", "user"],
+    keywords: {
+      "zh-cn": ["黑名单", "屏蔽", "拉黑", "用户"],
+      en: ["blacklist", "ban", "block", "user"],
+    },
   },
   {
     name: "Menu",
     glyph: Menu,
-    keywords: ["菜单", "列表", "好友申请", "更多", "menu", "list"],
+    keywords: {
+      "zh-cn": ["菜单", "列表", "好友申请", "更多"],
+      en: ["menu", "list", "requests", "more"],
+    },
   },
   {
     name: "ChevronsRight",
     glyph: ChevronsRight,
-    keywords: ["前往", "跳转", "快进", "箭头", "go", "forward", "chevron"],
+    keywords: {
+      "zh-cn": ["前往", "跳转", "快进", "箭头"],
+      en: ["forward", "configure", "go", "chevron"],
+    },
   },
   {
     name: "Star",
     glyph: Star,
-    keywords: ["收藏", "星标", "重要", "标记", "star", "favorite"],
+    keywords: {
+      "zh-cn": ["收藏", "星标", "重要", "标记"],
+      en: ["favorite", "star", "bookmark"],
+    },
   },
   {
     name: "CircleHelp",
     glyph: CircleHelp,
-    keywords: ["帮助", "说明", "规则", "问号", "help", "info", "question"],
+    keywords: {
+      "zh-cn": ["帮助", "说明", "规则", "问号"],
+      en: ["help", "rules", "info", "question"],
+    },
   },
   {
     name: "Megaphone",
     glyph: Megaphone,
-    keywords: ["公告", "通知", "广播", "消息", "announcement", "notice"],
+    keywords: {
+      "zh-cn": ["公告", "通知", "广播", "消息"],
+      en: ["announcement", "notice", "broadcast"],
+    },
   },
   {
     name: "Settings",
     glyph: Settings,
-    keywords: ["设置", "系统", "齿轮", "操控", "settings", "gear", "config"],
+    keywords: {
+      "zh-cn": ["设置", "系统", "齿轮", "操控"],
+      en: ["settings", "gear", "config", "system"],
+    },
   },
   {
     name: "Wrench",
     glyph: Wrench,
-    keywords: ["维护", "修复", "工具", "客服", "wrench", "repair", "tool"],
+    keywords: {
+      "zh-cn": ["维护", "修复", "工具", "客服"],
+      en: ["support", "wrench", "repair", "tool"],
+    },
   },
   {
     name: "Filter",
     glyph: Filter,
-    keywords: ["筛选", "过滤", "漏斗", "条件", "filter", "funnel"],
+    keywords: {
+      "zh-cn": ["筛选", "过滤", "漏斗", "条件"],
+      en: ["filter", "funnel", "criteria"],
+    },
   },
   {
     name: "ArrowDownWideNarrow",
     glyph: ArrowDownWideNarrow,
-    keywords: ["排序", "降序", "顺序", "排列", "sort", "descending"],
+    keywords: {
+      "zh-cn": ["排序", "降序", "顺序", "排列"],
+      en: ["sort", "descending", "order"],
+    },
   },
   {
     name: "Scan",
     glyph: Scan,
-    keywords: ["扫描", "聚焦", "识别", "取景", "scan", "focus"],
+    keywords: {
+      "zh-cn": ["扫描", "聚焦", "识别", "取景"],
+      en: ["scan", "focus", "detect"],
+    },
   },
   {
     name: "Trash2",
     glyph: Trash2,
-    keywords: ["删除", "清空", "邮件", "移除", "delete", "trash", "remove"],
+    keywords: {
+      "zh-cn": ["删除", "清空", "邮件", "移除"],
+      en: ["delete", "trash", "remove"],
+    },
   },
   {
     name: "Check",
     glyph: Check,
-    keywords: ["完成", "选中", "确认", "勾", "check", "done", "selected"],
+    keywords: {
+      "zh-cn": ["完成", "选中", "确认", "勾"],
+      en: ["check", "done", "selected"],
+    },
   },
   {
     name: "X",
     glyph: X,
-    keywords: ["关闭", "删除", "清除", "close", "clear", "x"],
+    keywords: {
+      "zh-cn": ["关闭", "删除", "清除"],
+      en: ["close", "clear", "x"],
+    },
   },
 ];
 
-function SemanticIconSearchDemo() {
+function SemanticIconSearchDemo({ locale }: { locale: DemoLocale }) {
   const [query, setQuery] = useState("");
   const normalized = query.trim().toLowerCase();
+  const t = SEARCH_COPY[locale];
 
   const filtered = normalized
-    ? ICON_CATALOG.filter(
-        (item) =>
+    ? ICON_CATALOG.filter((item) => {
+        const allKeywords = [...item.keywords["zh-cn"], ...item.keywords.en];
+        return (
           item.name.toLowerCase().includes(normalized) ||
-          item.keywords.some((kw) => kw.toLowerCase().includes(normalized)),
-      )
+          allKeywords.some((kw) => kw.toLowerCase().includes(normalized))
+        );
+      })
     : ICON_CATALOG;
 
   return (
@@ -135,8 +202,8 @@ function SemanticIconSearchDemo() {
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="输入语义词检索，如：黑名单、前往、信用、公告、筛选、close..."
-        aria-label="语义搜索图标"
+        placeholder={t.placeholder}
+        aria-label={t.ariaLabel}
         className="h-9 w-full rounded-op-md border border-op-border bg-op-surface px-3 text-sm text-op-fg placeholder:text-op-fg-muted outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-op-focus"
       />
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -151,7 +218,7 @@ function SemanticIconSearchDemo() {
                 {item.name}
               </div>
               <div className="truncate text-xs text-op-fg-muted">
-                {item.keywords.slice(0, 3).join(" · ")}
+                {item.keywords[locale].slice(0, 3).join(" · ")}
               </div>
             </div>
           </div>
@@ -174,5 +241,5 @@ export default {
       <Icon icon={DiamondIcon} size="lg" tone="notify" />
     </div>
   ),
-  search: () => <SemanticIconSearchDemo />,
-};
+  search: ({ locale = "zh-cn" }) => <SemanticIconSearchDemo locale={locale} />,
+} satisfies ComponentDemos;

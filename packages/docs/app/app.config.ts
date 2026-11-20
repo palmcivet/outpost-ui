@@ -1,10 +1,11 @@
 export default defineAppConfig({
   header: {
-    title: "End UI",
+    title: "Outpost UI",
   },
   seo: {
-    title: "End UI",
-    description: "Arknights: Endfield UI component library.",
+    title: "Outpost UI",
+    description:
+      "Design system and UI component library distilled from Arknights: Endfield in-game controls.",
   },
   navigation: {
     // Narrow the sidebar to the active top-level section.

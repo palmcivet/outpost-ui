@@ -8,10 +8,10 @@ export const indicatorVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-ed-notify text-ed-notify shadow-ed-notify outline-ed-notify/75",
+          "bg-op-notify text-op-notify shadow-op-notify outline-op-notify/75",
         accent:
-          "bg-ed-accent text-ed-accent shadow-ed-btn-accent outline-ed-accent/75",
-        muted: "bg-ed-fg-muted text-ed-fg-muted outline-ed-fg-muted/55",
+          "bg-op-accent text-op-accent shadow-op-btn-accent outline-op-accent/75",
+        muted: "bg-op-fg-muted text-op-fg-muted outline-op-fg-muted/55",
       },
       size: {
         sm: "size-2",
@@ -127,7 +127,7 @@ export function Indicator({
     <span
       data-slot="indicator-ping"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 border border-current animate-ed-diamond-ping motion-reduce:hidden"
+      className="pointer-events-none absolute inset-0 border border-current animate-op-diamond-ping motion-reduce:hidden"
     />
   ) : null;
 

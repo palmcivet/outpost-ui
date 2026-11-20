@@ -11,7 +11,7 @@ describe("Indicator", () => {
     expect(html).toContain('data-size="md"');
     expect(html).toContain('data-pulse="true"');
     expect(html).toContain('data-slot="indicator-ping"');
-    expect(html).toContain("bg-ed-notify");
+    expect(html).toContain("bg-op-notify");
   });
 
   it("returns null when standalone show=false, but preserves wrapped children", () => {

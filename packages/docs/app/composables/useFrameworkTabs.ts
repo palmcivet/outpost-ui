@@ -22,12 +22,12 @@ const FRAMEWORK_META: Record<
 > = {
   react: {
     label: "React",
-    packageName: "@endui/react",
+    packageName: "@outpost-ui/react",
     icon: "i-simple-icons-react",
   },
   vue: {
     label: "Vue",
-    packageName: "@endui/vue",
+    packageName: "@outpost-ui/vue",
     icon: "i-simple-icons-vuedotjs",
   },
 };
@@ -84,7 +84,7 @@ export function useFrameworkTabs() {
     inject<Ref<ContentNavigationItem[] | null | undefined>>("navigation");
 
   const preferredFramework = useState<FrameworkSlug>(
-    "endui:preferred-framework",
+    "docs:preferred-framework",
     () => "react",
   );
 

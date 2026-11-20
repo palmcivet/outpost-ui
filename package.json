@@ -1,5 +1,5 @@
 {
-  "name": "endui",
+  "name": "outpost-ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,8 +9,8 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "predev": "pnpm --filter @endui/react build",
-    "dev": "pnpm --parallel --filter @endui/react --filter @endui/docs run dev",
+    "predev": "pnpm --filter @outpost-ui/react build",
+    "dev": "pnpm --parallel --filter @outpost-ui/react --filter @outpost-ui/docs run dev",
     "check": "pnpm -r --if-present run check",
     "format": "biome check --write .",
     "lint": "biome check .",

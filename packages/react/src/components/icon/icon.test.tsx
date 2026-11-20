@@ -2,7 +2,7 @@ import { Settings } from "lucide-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { EndfieldCloseIcon, Icon } from "./index";
+import { CloseIcon, Icon } from "./index";
 
 describe("Icon", () => {
   it("renders a community icon with default decorative attributes", () => {
@@ -18,7 +18,7 @@ describe("Icon", () => {
   it("exposes role=img and aria-label when label is provided", () => {
     const html = renderToStaticMarkup(
       createElement(Icon, {
-        icon: EndfieldCloseIcon,
+        icon: CloseIcon,
         size: "lg",
         tone: "notify",
         label: "关闭面板",
@@ -28,7 +28,7 @@ describe("Icon", () => {
     expect(html).toContain('aria-label="关闭面板"');
     expect(html).not.toContain('aria-hidden="true"');
     expect(html).toContain("size-5");
-    expect(html).toContain("text-ed-notify");
+    expect(html).toContain("text-op-notify");
   });
 
   it("supports asChild and raw SVG path children", () => {

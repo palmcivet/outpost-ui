@@ -1,5 +1,5 @@
 {
-  "name": "@endui/react",
+  "name": "@outpost-ui/react",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -29,7 +29,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@endui/theme": "workspace:*",
+    "@outpost-ui/theme": "workspace:*",
     "@radix-ui/react-slot": "^1.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

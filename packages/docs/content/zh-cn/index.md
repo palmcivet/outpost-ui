@@ -1,15 +1,15 @@
 ---
 seo:
-  title: End UI · 终末地界面语言的设计系统与组件库
-  description: 提炼自《明日方舟：终末地》界面控件的设计系统与多框架组件库，当前提供 React 实现。
+  title: Outpost UI · 提炼自《明日方舟：终末地》的设计系统与组件库
+  description: 复刻并提炼自《明日方舟：终末地》游戏内控件的设计系统与多框架组件库，以跨框架 OKLCH 语义 Token 与通用交互契约为核心。
 ---
 
 ::u-page-hero
 #title
-End UI
+Outpost UI
 
 #description
-从《明日方舟：终末地》游戏内控件提炼出的设计系统与组件库。以跨框架 OKLCH 语义 Token 与通用交互契约为核心，源码可控，当前提供 React 实现。
+复刻并提炼自《明日方舟：终末地》游戏内控件的设计系统与组件库。将预制化界面原语部署至业务前线，以跨框架 OKLCH 语义 Token 与通用交互契约为核心，源码可控，当前提供 React 实现。
 
 #links
   :::u-button
@@ -39,7 +39,7 @@ End UI
     ---
     icon: i-lucide-swatch-book
     title: 设计系统
-    description: 项目定位与边界、工业科幻视觉语言提炼、三层 Token 架构与无障碍交互契约。
+    description: 前哨站命名由来、终末地工业科幻视觉语言提炼、三层 Token 架构与无障碍交互契约。
     to: /zh-cn/design-system/introduction
     ---
     ::::
@@ -57,7 +57,7 @@ End UI
     ---
     icon: i-lucide-wrench
     title: 开发
-    description: 组件演进闭环、语义 Token 与多态组件实现陷阱，以及文档站构建踩坑归档。
+    description: 组件演进闭环、命名最小作用域与多态组件实现陷阱，以及文档站构建踩坑归档。
     to: /zh-cn/development/workflow
     ---
     ::::

@@ -7,7 +7,7 @@ import {
   UserX,
 } from "lucide-react";
 import { useState } from "react";
-import { EndfieldCloseIcon, EndfieldCreditIcon, Icon } from "@/components/icon";
+import { CloseIcon, CreditIcon, Icon } from "@/components/icon";
 import { Indicator } from "@/components/indicator";
 import { Button } from "./index";
 
@@ -18,7 +18,7 @@ function CreditNotificationDemo() {
     <div className="flex flex-wrap items-center gap-3">
       <Indicator show={unread} offset="capsule">
         <Button
-          icon={<Icon icon={EndfieldCreditIcon} />}
+          icon={<Icon icon={CreditIcon} />}
           onClick={() => setUnread((prev) => !prev)}
         >
           {unread ? "收取信用" : "已收取（点击重置）"}
@@ -39,7 +39,7 @@ function CreditNotificationDemo() {
  */
 export default {
   variants: () => (
-    <div className="ed-demo-row">
+    <div className="flex flex-wrap items-center gap-3">
       <Button>常规操作</Button>
       <Button variant="primary">主要确认</Button>
       <Button variant="secondary">战术次操作</Button>
@@ -52,7 +52,10 @@ export default {
   ),
   anatomy: () => (
     <div className="flex flex-col gap-5">
-      <div className="ed-light rounded-ed-md border border-ed-border bg-ed-panel p-4 text-ed-panel-fg">
+      <div
+        data-theme="light"
+        className="rounded-op-md border border-op-border bg-op-panel p-4 text-op-panel-fg"
+      >
         <div className="mb-3 text-xs font-medium opacity-75">
           浅色功能面板 · 端接引导线与同心圆徽章
         </div>
@@ -66,7 +69,10 @@ export default {
         </div>
       </div>
 
-      <div className="ed-dark rounded-ed-md border border-ed-border bg-ed-hud p-4 text-ed-hud-fg">
+      <div
+        data-theme="dark"
+        className="rounded-op-md border border-op-border bg-op-hud p-4 text-op-hud-fg"
+      >
         <div className="mb-3 text-xs font-medium opacity-70">
           深色 HUD 工具栏 · 极性反转与正圆强调钮
         </div>
@@ -87,7 +93,7 @@ export default {
               size="sm"
               variant="secondary"
               line
-              icon={<Icon icon={EndfieldCloseIcon} />}
+              icon={<Icon icon={CloseIcon} />}
               className="w-40"
             >
               删除邮件
@@ -96,14 +102,20 @@ export default {
         </div>
       </div>
 
-      <div className="ed-light rounded-ed-md border border-ed-border bg-ed-panel p-4 text-ed-panel-fg">
+      <div
+        data-theme="light"
+        className="rounded-op-md border border-op-border bg-op-panel p-4 text-op-panel-fg"
+      >
         <div className="mb-3 text-xs font-medium opacity-75">
           组合 Indicator 同心菱形提示（点击按钮切换状态）
         </div>
         <CreditNotificationDemo />
       </div>
 
-      <div className="ed-dark flex flex-wrap items-center justify-between gap-4 rounded-ed-md border border-ed-border bg-ed-hud px-4 py-3 text-ed-hud-fg">
+      <div
+        data-theme="dark"
+        className="flex flex-wrap items-center justify-between gap-4 rounded-op-md border border-op-border bg-op-hud px-4 py-3 text-op-hud-fg"
+      >
         <span className="text-sm font-medium">操控键位绑定</span>
         <Button size="sm" halo={false} className="w-40 justify-between">
           <span>前往</span>
@@ -114,7 +126,7 @@ export default {
   ),
   sizes: () => (
     <div className="flex flex-col gap-4">
-      <div className="ed-demo-row">
+      <div className="flex flex-wrap items-center gap-3">
         <Button size="sm" line>
           小尺寸
         </Button>
@@ -125,18 +137,14 @@ export default {
           大尺寸
         </Button>
       </div>
-      <div className="ed-demo-row">
+      <div className="flex flex-wrap items-center gap-3">
         <Button size="sm" icon={<Icon icon={ChevronsRight} />}>
           前往
         </Button>
         <Button size="md" icon={<Icon icon={Menu} />}>
           好友申请
         </Button>
-        <Button
-          size="lg"
-          variant="secondary"
-          icon={<Icon icon={EndfieldCloseIcon} />}
-        >
+        <Button size="lg" variant="secondary" icon={<Icon icon={CloseIcon} />}>
           删除邮件
         </Button>
         <Button size="icon-sm" variant="primary" aria-label="收藏">

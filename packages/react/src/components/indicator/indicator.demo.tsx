@@ -1,7 +1,7 @@
 import { Megaphone, Settings, Wrench } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/button";
-import { EndfieldCreditIcon, Icon } from "@/components/icon";
+import { CreditIcon, Icon } from "@/components/icon";
 import { Indicator } from "./index";
 
 function InteractiveHudDemo() {
@@ -12,7 +12,7 @@ function InteractiveHudDemo() {
     <div className="flex flex-wrap items-center gap-8">
       <Indicator show={creditUnread} offset="capsule">
         <Button
-          icon={<Icon icon={EndfieldCreditIcon} />}
+          icon={<Icon icon={CreditIcon} />}
           onClick={() => setCreditUnread((prev) => !prev)}
         >
           {creditUnread ? "收取信用" : "信用已领（点击恢复提示）"}
@@ -52,20 +52,20 @@ function InteractiveHudDemo() {
 
 export default {
   variants: () => (
-    <div className="ed-demo-row">
-      <div className="flex items-center gap-2 rounded-ed-md border border-ed-border bg-ed-surface px-3 py-2 text-sm">
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="flex items-center gap-2 rounded-op-md border border-op-border bg-op-surface px-3 py-2 text-sm">
         <Indicator />
         <span>未读提示（脉冲）</span>
       </div>
-      <div className="flex items-center gap-2 rounded-ed-md border border-ed-border bg-ed-surface px-3 py-2 text-sm">
+      <div className="flex items-center gap-2 rounded-op-md border border-op-border bg-op-surface px-3 py-2 text-sm">
         <Indicator pulse={false} />
         <span>静态双层菱形</span>
       </div>
-      <div className="flex items-center gap-2 rounded-ed-md border border-ed-border bg-ed-surface px-3 py-2 text-sm">
+      <div className="flex items-center gap-2 rounded-op-md border border-op-border bg-op-surface px-3 py-2 text-sm">
         <Indicator variant="accent" />
         <span>信号黄焦点提示</span>
       </div>
-      <div className="flex items-center gap-2 rounded-ed-md border border-ed-border bg-ed-surface px-3 py-2 text-sm">
+      <div className="flex items-center gap-2 rounded-op-md border border-op-border bg-op-surface px-3 py-2 text-sm">
         <Indicator variant="muted" pulse={false} />
         <span>已读静默态</span>
       </div>

@@ -1,15 +1,15 @@
 ---
 seo:
-  title: "End UI · Arknights: Endfield UI Component Library"
-  description: "Design system and UI component library distilled from Arknights: Endfield controls."
+  title: "Outpost UI · UI Design System Inspired by Arknights: Endfield"
+  description: "Design system and multi-framework component library distilled from the in-game controls of Arknights: Endfield."
 ---
 
 ::u-page-hero
 #title
-End UI
+Outpost UI
 
 #description
-Design system and multi-framework component library distilled from the in-game controls of Arknights: Endfield.
+Design system and multi-framework component library distilled from the in-game controls of Arknights: Endfield — deploying prefabricated UI primitives with cross-framework OKLCH tokens and accessible contracts.
 
 #links
   :::u-button
@@ -39,7 +39,7 @@ Design system and multi-framework component library distilled from the in-game c
     ---
     icon: i-lucide-swatch-book
     title: Design System
-    description: Scope, visual principles, semantic OKLCH tokens, and cross-framework accessibility contracts.
+    description: Naming rationale, visual principles, semantic OKLCH tokens, and cross-framework accessibility contracts.
     to: /en/design-system/introduction
     ---
     ::::

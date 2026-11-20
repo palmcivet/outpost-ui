@@ -35,8 +35,8 @@ const config = {
   },
 
   site: {
-    url: "https://endui.dev",
-    name: "End UI",
+    url: "https://palmcivet.github.io/outpost-ui",
+    name: "Outpost UI",
   },
 
   // Assistant and MCP both expose server routes. Static hosting cannot run them.

@@ -1,7 +1,7 @@
 ---
 
 title: Indicator
-description: 复刻终末地 45° 同心信号橙菱形与扩散雷达波纹的未读/待办提示组件。
+description: 基于 45° 同心信号橙菱形与扩散雷达波纹的未读/待办状态提示组件。
 ---
 
 ## 变体与内联模式
@@ -10,7 +10,7 @@ description: 复刻终末地 45° 同心信号橙菱形与扩散雷达波纹的�
 ::
 
 ```tsx
-import { Indicator } from "@endui/react";
+import { Indicator } from "@outpost-ui/react";
 
 <Indicator />
 <Indicator pulse={false} />
@@ -26,11 +26,11 @@ import { Indicator } from "@endui/react";
 ::
 
 ```tsx
-import { Button, EndfieldCreditIcon, Icon, Indicator } from "@endui/react";
+import { Button, CreditIcon, Icon, Indicator } from "@outpost-ui/react";
 import { Megaphone } from "lucide-react";
 
 <Indicator offset="capsule">
-  <Button icon={<Icon icon={EndfieldCreditIcon} />}>收取信用</Button>
+  <Button icon={<Icon icon={CreditIcon} />}>收取信用</Button>
 </Indicator>
 
 <Indicator offset="circular" label="有未读公告">

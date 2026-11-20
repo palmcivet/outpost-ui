@@ -1,7 +1,7 @@
 ---
 
 title: 安装
-description: 在 React 项目中安装并接入 End UI。
+description: 在 React 项目中安装并接入 Outpost UI。
 ---
 
 ## 环境要求
@@ -13,28 +13,28 @@ description: 在 React 项目中安装并接入 End UI。
 ## 安装
 
 ```bash
-pnpm add @endui/react
+pnpm add @outpost-ui/react
 ```
 
 ## 引入样式
 
-组件样式基于 Tailwind CSS v4 构建，内部自动包含 `@endui/theme` 的语义 Token、双极性变量与 `@source` 组件类名扫描规则：
+组件样式基于 Tailwind CSS v4 构建，内部自动包含 `@outpost-ui/theme` 的语义 Token、局部极性规则与 `@source` 组件类名扫描指令：
 
 ```css
 @import "tailwindcss";
-@import "@endui/react/styles.css";
+@import "@outpost-ui/react/styles.css";
 ```
 
-若宿主项目只需引入纯设计变量与极性工具类（不重复引入 Tailwind），可单独加载主题包样式：
+若宿主项目只需引入纯设计变量与 `[data-theme]` 极性规则（不重复引入 Tailwind），可单独加载主题包样式：
 
 ```css
-@import "@endui/theme/styles.css";
+@import "@outpost-ui/theme/styles.css";
 ```
 
 ## 使用
 
 ```tsx
-import { Button, Icon, Indicator } from "@endui/react";
+import { Button, Icon, Indicator } from "@outpost-ui/react";
 import { UserX } from "lucide-react";
 
 export function Example() {

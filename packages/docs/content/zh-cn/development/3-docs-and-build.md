@@ -11,7 +11,7 @@ description: Nuxt 4、Docus 5、Nuxt Content v3、Tailwind CSS v4 与跨包 Reac
 - **现象**：启动或构建 `packages/docs` 时抛出 `Cannot use 'import.meta' outside a module`。
 - **根因**：`@nuxt/content` 是纯 ESM 包；若仅作为 `docus` 的传递依赖存在，底层 `jiti` 加载器在解析配置时会误将其降级转换为 CJS。
 - **解决方式**：在 `packages/docs/package.json` 的 `dependencies` 中显式声明 `@nuxt/content`。
-- **验证点**：执行 `pnpm --filter @endui/docs check` 与 `nuxt prepare` 无模块格式报错。
+- **验证点**：执行 `pnpm --filter @outpost-ui/docs check` 与 `nuxt prepare` 无模块格式报错。
 
 ### 2. `better-sqlite3` 原生模块构建脚本被跳过
 - **现象**：Nuxt Content v3 本地 SQLite 数据库初始化失败，开发服务器无法启动。
@@ -24,14 +24,14 @@ description: Nuxt 4、Docus 5、Nuxt Content v3、Tailwind CSS v4 与跨包 Reac
 ### 3. 在 Vue 文档站中隔离 React 演示编译
 - **现象**：若在 Nuxt Vite 管线中直接编译 `packages/react/src` 源码，极易引发 Vue JSX 与 `@vitejs/plugin-react`（内部使用 `oxc-transform-react`）冲突，且组件包内的 `@/*` 别名会被 Nuxt 默认劫持到 `packages/docs/app/`。
 - **根因**：同一 Vite 实例同时处理两套框架源码时，JSX 转换范围与路径别名存在全局竞争。
-- **解决方式**：采用构建产物解耦方案：文档站通过 `@endui/react/demos` 直接消费 `tsdown` 输出的 `dist/demos.js`（根级 `pnpm dev` 会先执行一次 `predev` 构建并并行开启 `tsdown --watch`）。若未来确需在 Vite 内直编源码，必须将 `@vitejs/plugin-react` 的 `include` 严格限制在 `packages/react/src`，并编写作用域别名插件按导入方路径将 `@/` 重定向回组件包源码目录。
+- **解决方式**：采用构建产物解耦方案：文档站通过 `@outpost-ui/react/demos` 直接消费 `tsdown` 输出的 `dist/demos.js`（根级 `pnpm dev` 会先执行一次 `predev` 构建并并行开启 `tsdown --watch`）。若未来确需在 Vite 内直编源码，必须将 `@vitejs/plugin-react` 的 `include` 严格限制在 `packages/react/src`，并编写作用域别名插件按导入方路径将 `@/` 重定向回组件包源码目录。
 - **验证点**：`ReactDemo.vue` 在服务端使用 `react-dom/server` 预渲染 HTML，浏览器端仅用 `hydrateRoot` 水合，静态产物不打入服务端渲染体积。
 
 ### 4. 文档站 Tailwind 增量样式只能写入 `app/app.css`
 - **现象**：在 `nuxt.config.ts` 的 `css` 数组中新增样式文件并编写 `@source` 扫描组件源码时，组件对应的 Tailwind 工具类完全不生成，或引发双份 Tailwind 冲突。
 - **根因**：`nuxt.config.ts` 的 `css` 数组会作为独立 CSS 入口编译，脱离了 Docus 内置的 Tailwind v4 根上下文；而 `packages/docs/app/app.css` 会被 Docus 自动拼接进其主 Tailwind 入口。
-- **解决方式**：文档站所有主题覆盖与 `@source "../../react/src/components/**/*.tsx";` 扫描指令统一写入 `packages/docs/app/app.css`，且不要在该文件中二次 `@import "tailwindcss"`；同时仅引入 `@import "../../react/src/tokens.css"` 复用变量。
-- **验证点**：暗色演示容器 `.ed-demo` 内的按钮变体与圆角在亮暗两种站点主题下均渲染正常。
+- **解决方式**：文档站所有主题覆盖与 `@source "../../react/src/components/**/*.tsx";` 扫描指令统一写入 `packages/docs/app/app.css`，且不要在该文件中二次 `@import "tailwindcss"`；同时直接引入 `@import "../../theme/src/styles.css";` 复用共享变量与 `[data-theme]` 极性规则。
+- **验证点**：演示容器 `[data-slot="demo"]` 内的按钮变体与圆角在亮暗两种站点主题下均渲染正常。
 
 ## Nuxt Content 路由与 Docus 导航
 
@@ -45,7 +45,7 @@ description: Nuxt 4、Docus 5、Nuxt Content v3、Tailwind CSS v4 与跨包 Reac
 - **现象**：一旦在内容集合中挂载了前缀为 `/<locale>/docs` 的目录，顶栏与侧栏中同级的 `/<locale>/react`、`/<locale>/development` 等板块全部消失。
 - **根因**：Docus 的 `transformNavigation` 检测到路径为 `/<locale>/docs` 的节点时，会直接返回该节点的 `children` 并丢弃所有同级兄弟目录。
 - **解决方式**：禁止在多板块站点中使用 `/<locale>/docs` 作为单个栏目前缀；所有一级板块（如 `design-system`、`react`、`development`）均在 `/<locale>/` 下平级挂载。
-- **验证点**：全站搜索与顶栏同时包含设计系统、React 与 Development 三个一级板块。
+- **验证点**：全站搜索与顶栏同时包含设计系统、React 与开发三个一级板块。
 
 ### 7. Docus `useSubNavigation()` 在首页返回空数组
 - **现象**：文档内页顶栏显示正常，但回到首页（`/<locale>`）后顶栏导航项全部消失。
@@ -56,8 +56,8 @@ description: Nuxt 4、Docus 5、Nuxt Content v3、Tailwind CSS v4 与跨包 Reac
 ### 8. `nuxt generate` 静态预渲染必须配置 `site.url`
 - **现象**：本地 `nuxt dev` 正常，但执行 `pnpm build`（`nuxt generate`）时 Sitemap 与元数据预渲染阶段报错中断。
 - **根因**：`@nuxtjs/sitemap` 与 OG 相关模块在纯静态构建时需要明确的站点绝对域名来拼接规范链接。
-- **解决方式**：在 `packages/docs/nuxt.config.ts` 中显式配置 `site: { url: "https://endui.dev", name: "End UI" }`。
-- **验证点**：执行 `pnpm --filter @endui/docs build` 可完整生成静态产物且退出码为 `0`。
+- **解决方式**：在 `packages/docs/nuxt.config.ts` 中显式配置 `site: { url: "https://outpost-ui.dev", name: "Outpost UI" }`。
+- **验证点**：执行 `pnpm --filter @outpost-ui/docs build` 可完整生成静态产物且退出码为 `0`。
 
 ### 9. Biome Markdown 格式化会破坏 MDC 组件块语法
 - **现象**：对包含 MDC 语法（如 `::u-page-section` 后紧跟 `---` 属性块）的文档执行 `biome format` 后，组件块被改写为 `## ::u-page-section` 且内部 `---` 被转义为 `\---`，导致页面渲染损坏。

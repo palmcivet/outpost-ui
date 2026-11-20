@@ -16,10 +16,10 @@ export const iconVariants = cva(
       },
       tone: {
         current: "text-current",
-        fg: "text-ed-fg",
-        muted: "text-ed-fg-muted",
-        accent: "text-ed-accent",
-        notify: "text-ed-notify",
+        fg: "text-op-fg",
+        muted: "text-op-fg-muted",
+        accent: "text-op-accent",
+        notify: "text-op-notify",
       },
     },
     defaultVariants: {
@@ -33,7 +33,7 @@ export type IconGlyph = ComponentType<SVGProps<SVGSVGElement>>;
 
 export type IconProps = ComponentProps<"svg"> &
   VariantProps<typeof iconVariants> & {
-    /** Community or bespoke SVG icon component (e.g. from `lucide-react`). */
+    /** Community or built-in SVG icon component (e.g. from `lucide-react`). */
     icon?: IconGlyph;
     /** Accessible name. Omit for decorative icons to keep `aria-hidden="true"`. */
     label?: string;
@@ -123,10 +123,10 @@ export function Icon({
 }
 
 /**
- * Endfield bespoke close glyph: four segmented diagonal blocks leaving a crisp
+ * Industrial segmented close glyph: four diagonal blocks leaving a crisp
  * square gap at the center.
  */
-export function EndfieldCloseIcon(props: SVGProps<SVGSVGElement>) {
+export function CloseIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <path
@@ -140,9 +140,9 @@ export function EndfieldCloseIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 /**
- * Endfield bespoke credit currency symbol (`F` mark).
+ * Industrial rectilinear credit currency glyph.
  */
-export function EndfieldCreditIcon(props: SVGProps<SVGSVGElement>) {
+export function CreditIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <path
@@ -156,9 +156,9 @@ export function EndfieldCreditIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 /**
- * Endfield tactical concentric diamond glyph.
+ * Tactical concentric 45° diamond glyph.
  */
-export function EndfieldDiamondIcon(props: SVGProps<SVGSVGElement>) {
+export function DiamondIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <path

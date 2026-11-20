@@ -16,7 +16,7 @@ export default defineConfig({
     // never resolves `lucide-react`'s CJS fallback in Nitro `.mjs` chunks.
     alwaysBundle: ["lucide-react"],
   },
-  // Plain CSS is shipped as-is from @endui/theme + local Tailwind source hook.
+  // Plain CSS is shipped as-is from @outpost-ui/theme + local Tailwind source hook.
   copy: [
     { from: "src/styles.css", to: "dist" },
     { from: "../theme/src/tokens.css", to: "dist" },

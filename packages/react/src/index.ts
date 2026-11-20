@@ -5,9 +5,9 @@ export {
   buttonVariants,
 } from "@/components/button";
 export {
-  EndfieldCloseIcon,
-  EndfieldCreditIcon,
-  EndfieldDiamondIcon,
+  CloseIcon,
+  CreditIcon,
+  DiamondIcon,
   Icon,
   type IconGlyph,
   type IconProps,

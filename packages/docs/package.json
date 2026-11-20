@@ -1,5 +1,5 @@
 {
-  "name": "@endui/docs",
+  "name": "@outpost-ui/docs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,8 +14,8 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@endui/react": "workspace:*",
-    "@endui/theme": "workspace:*",
+    "@outpost-ui/react": "workspace:*",
+    "@outpost-ui/theme": "workspace:*",
     "@nuxt/content": "^3.17.0",
     "@nuxt/fonts": "^1.2.0",
     "@nuxtjs/i18n": "^10.7.0",

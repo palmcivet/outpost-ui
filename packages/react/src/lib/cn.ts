@@ -1,28 +1,28 @@
 import { type ClassValue, clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-const isEdToken = (value: string) => value.startsWith("ed-");
+const isOpToken = (value: string) => value.startsWith("op-");
 
 /**
- * Custom `tailwind-merge` instance aware of End UI `@theme` namespaces.
+ * Custom `tailwind-merge` instance aware of Outpost UI `@theme` namespaces.
  *
- * Without registering `--background-image-ed-*`, `--radius-ed-*`, and
- * `--shadow-ed-*`, standard `twMerge` misclassifies `bg-ed-topo-*` as a
- * background color and strips `bg-ed-porcelain` / `bg-ed-tactical` / `bg-ed-accent`.
+ * Without registering `--background-image-op-*`, `--radius-op-*`, and
+ * `--shadow-op-*`, standard `twMerge` misclassifies `bg-op-topo-*` as a
+ * background color and strips `bg-op-porcelain` / `bg-op-tactical` / `bg-op-accent`.
  */
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      radius: [isEdToken],
-      shadow: [isEdToken],
-      spacing: ["ed-cap-sm", "ed-cap-md"],
+      radius: [isOpToken],
+      shadow: [isOpToken],
+      spacing: ["op-cap-sm", "op-cap-md"],
     },
     classGroups: {
       "bg-image": [
         {
           bg: [
             (value: string) =>
-              value.startsWith("ed-topo-") || value === "ed-grid",
+              value.startsWith("op-topo-") || value === "op-grid",
           ],
         },
       ],

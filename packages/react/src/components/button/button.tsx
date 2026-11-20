@@ -11,10 +11,10 @@ import { cn } from "@/lib/cn";
 export const buttonVariants = cva(
   [
     "relative inline-flex items-center justify-center whitespace-nowrap select-none cursor-pointer",
-    "font-ed-sans font-semibold tracking-wide leading-none",
-    "rounded-ed-pill border",
+    "font-op-sans font-semibold tracking-wide leading-none",
+    "rounded-op-pill border",
     "transition-colors duration-100",
-    "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ed-focus focus-visible:hover:outline-ed-focus",
+    "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-op-focus focus-visible:hover:outline-op-focus",
     "disabled:pointer-events-none disabled:opacity-45",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   ],
@@ -22,20 +22,20 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default: [
-          "bg-ed-porcelain bg-ed-topo-light text-ed-porcelain-fg border-ed-porcelain-border shadow-ed-btn-light",
-          "hover:bg-ed-porcelain-hover active:bg-ed-porcelain-active active:shadow-ed-btn-press",
+          "bg-op-porcelain bg-op-topo-light text-op-porcelain-fg border-op-porcelain-border shadow-op-btn-light",
+          "hover:bg-op-porcelain-hover active:bg-op-porcelain-active active:shadow-op-btn-press",
         ],
         primary: [
-          "bg-ed-accent bg-ed-topo-light text-ed-accent-fg border-ed-accent-border shadow-ed-btn-accent",
-          "hover:bg-ed-accent-hover active:bg-ed-accent-active active:shadow-ed-btn-press",
+          "bg-op-accent bg-op-topo-light text-op-accent-fg border-op-accent-border shadow-op-btn-accent",
+          "hover:bg-op-accent-hover active:bg-op-accent-active active:shadow-op-btn-press",
         ],
         secondary: [
-          "bg-ed-tactical bg-ed-topo-dark text-ed-tactical-fg border-ed-tactical-border shadow-ed-btn-dark",
-          "hover:bg-ed-tactical-hover active:bg-ed-tactical-active active:shadow-ed-btn-press",
+          "bg-op-tactical bg-op-topo-dark text-op-tactical-fg border-op-tactical-border shadow-op-btn-dark",
+          "hover:bg-op-tactical-hover active:bg-op-tactical-active active:shadow-op-btn-press",
         ],
         ghost:
-          "border-transparent bg-transparent text-ed-fg hover:bg-ed-ghost-hover active:bg-ed-ghost-active",
-        link: "border-transparent bg-transparent text-ed-link underline-offset-4 hover:underline",
+          "border-transparent bg-transparent text-op-fg hover:bg-op-ghost-hover active:bg-op-ghost-active",
+        link: "border-transparent bg-transparent text-op-link underline-offset-4 hover:underline",
       },
       size: {
         sm: "h-8 px-3.5 gap-1.5 text-xs",
@@ -58,31 +58,31 @@ export const buttonVariants = cva(
         variant: "default",
         halo: true,
         className:
-          "outline-ed-halo-light hover:outline-ed-halo-light-hover focus-visible:outline-ed-focus",
+          "outline-op-halo-light hover:outline-op-halo-light-hover focus-visible:outline-op-focus",
       },
       {
         variant: "primary",
         halo: true,
         className:
-          "outline-ed-halo-accent hover:outline-ed-halo-accent-hover focus-visible:outline-ed-focus",
+          "outline-op-halo-accent hover:outline-op-halo-accent-hover focus-visible:outline-op-focus",
       },
       {
         variant: "secondary",
         halo: true,
         className:
-          "outline-ed-halo-dark hover:outline-ed-halo-dark-hover focus-visible:outline-ed-focus",
+          "outline-op-halo-dark hover:outline-op-halo-dark-hover focus-visible:outline-op-focus",
       },
       {
         variant: "ghost",
         halo: true,
         className:
-          "outline-ed-halo-dark hover:outline-ed-halo-dark-hover focus-visible:outline-ed-focus",
+          "outline-op-halo-dark hover:outline-op-halo-dark-hover focus-visible:outline-op-focus",
       },
       {
         variant: "link",
         halo: true,
         className:
-          "outline-ed-halo-accent hover:outline-ed-halo-accent-hover focus-visible:outline-ed-focus",
+          "outline-op-halo-accent hover:outline-op-halo-accent-hover focus-visible:outline-op-focus",
       },
     ],
     defaultVariants: {
@@ -93,15 +93,15 @@ export const buttonVariants = cva(
 );
 
 export const buttonIconVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-ed-pill transition-colors duration-100",
+  "inline-flex shrink-0 items-center justify-center rounded-op-pill transition-colors duration-100",
   {
     variants: {
       variant: {
-        default: "bg-ed-porcelain-fg text-ed-porcelain",
-        primary: "bg-ed-accent-fg text-ed-accent",
-        secondary: "bg-ed-porcelain text-ed-porcelain-fg",
-        ghost: "bg-ed-tactical text-ed-tactical-fg",
-        link: "bg-ed-ghost-hover text-ed-link",
+        default: "bg-op-porcelain-fg text-op-porcelain",
+        primary: "bg-op-accent-fg text-op-accent",
+        secondary: "bg-op-porcelain text-op-porcelain-fg",
+        ghost: "bg-op-tactical text-op-tactical-fg",
+        link: "bg-op-ghost-hover text-op-link",
       },
       size: {
         sm: "size-6 [&_svg]:size-3.5",
@@ -160,8 +160,8 @@ export function Button({
 
   const concentricCapClass = hasTrailingIcon
     ? resolvedSize === "sm"
-      ? "pr-ed-cap-sm"
-      : "pr-ed-cap-md"
+      ? "pr-op-cap-sm"
+      : "pr-op-cap-md"
     : undefined;
 
   const decorateContent = (label: ReactNode) => (
@@ -179,9 +179,9 @@ export function Button({
                 : "min-w-7 mr-0.5",
           )}
         >
-          <span className="size-1 shrink-0 rounded-ed-pill bg-current" />
+          <span className="size-1 shrink-0 rounded-op-pill bg-current" />
           <span className="h-px flex-1 bg-current opacity-65" />
-          <span className="size-1 shrink-0 rounded-ed-pill bg-current" />
+          <span className="size-1 shrink-0 rounded-op-pill bg-current" />
         </span>
       )}
       {label !== undefined && label !== null && (

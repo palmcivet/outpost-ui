@@ -25,25 +25,25 @@ describe("Button", () => {
 
   it("preserves both surface color and topographic background-image classes", () => {
     const defaultClasses = extractClassList(render());
-    expect(defaultClasses).toContain("bg-ed-porcelain");
-    expect(defaultClasses).toContain("bg-ed-topo-light");
-    expect(defaultClasses).toContain("outline-ed-halo-light");
+    expect(defaultClasses).toContain("bg-op-porcelain");
+    expect(defaultClasses).toContain("bg-op-topo-light");
+    expect(defaultClasses).toContain("outline-op-halo-light");
     expect(defaultClasses).toContain("h-10");
 
     const primaryClasses = extractClassList(
       render({ variant: "primary", size: "lg" }),
     );
-    expect(primaryClasses).toContain("bg-ed-accent");
-    expect(primaryClasses).toContain("bg-ed-topo-light");
+    expect(primaryClasses).toContain("bg-op-accent");
+    expect(primaryClasses).toContain("bg-op-topo-light");
     expect(primaryClasses).toContain("h-12");
-    expect(primaryClasses).not.toContain("bg-ed-porcelain");
+    expect(primaryClasses).not.toContain("bg-op-porcelain");
 
     const secondaryClasses = extractClassList(
       render({ variant: "secondary", size: "sm" }),
     );
-    expect(secondaryClasses).toContain("bg-ed-tactical");
-    expect(secondaryClasses).toContain("bg-ed-topo-dark");
-    expect(secondaryClasses).toContain("text-ed-tactical-fg");
+    expect(secondaryClasses).toContain("bg-op-tactical");
+    expect(secondaryClasses).toContain("bg-op-topo-dark");
+    expect(secondaryClasses).toContain("text-op-tactical-fg");
     expect(secondaryClasses).toContain("h-8");
   });
 
@@ -54,11 +54,11 @@ describe("Button", () => {
 
     const rowButton = render({ halo: false });
     expect(rowButton).toContain('data-halo="false"');
-    expect(extractClassList(rowButton)).not.toContain("outline-ed-halo-light");
+    expect(extractClassList(rowButton)).not.toContain("outline-op-halo-light");
 
     const haloGhost = render({ variant: "ghost", halo: true });
     expect(haloGhost).toContain('data-halo="true"');
-    expect(extractClassList(haloGhost)).toContain("outline-ed-halo-dark");
+    expect(extractClassList(haloGhost)).toContain("outline-op-halo-dark");
   });
 
   it("renders the terminal-node connector line and polarity-inverted concentric icon disc", () => {
@@ -67,16 +67,16 @@ describe("Button", () => {
     expect(lightHtml).toContain('data-slot="button-line"');
     expect(lightHtml).toContain('data-slot="button-label"');
     expect(lightHtml).toContain('data-slot="button-icon"');
-    expect(extractClassList(lightHtml)).toContain("pr-ed-cap-md");
-    expect(lightHtml).toContain("bg-ed-porcelain-fg text-ed-porcelain");
+    expect(extractClassList(lightHtml)).toContain("pr-op-cap-md");
+    expect(lightHtml).toContain("bg-op-porcelain-fg text-op-porcelain");
 
     const darkHtml = render({
       variant: "secondary",
       size: "sm",
       icon: iconSvg,
     });
-    expect(extractClassList(darkHtml)).toContain("pr-ed-cap-sm");
-    expect(darkHtml).toContain("bg-ed-porcelain text-ed-porcelain-fg");
+    expect(extractClassList(darkHtml)).toContain("pr-op-cap-sm");
+    expect(darkHtml).toContain("bg-op-porcelain text-op-porcelain-fg");
   });
 
   it("supports icon-only circular sizes without rendering capsule-only slots", () => {
@@ -98,21 +98,21 @@ describe("Button", () => {
     expect(html).not.toContain('data-slot="button-line"');
   });
 
-  it("lets className override conflicting utilities including custom ed-* tokens", () => {
+  it("lets className override conflicting utilities including custom op-* tokens", () => {
     const classes = extractClassList(
       render({
         size: "md",
-        className: "h-6 justify-between rounded-ed-md shadow-none",
+        className: "h-6 justify-between rounded-op-md shadow-none",
       }),
     );
     expect(classes).toContain("h-6");
     expect(classes).toContain("justify-between");
-    expect(classes).toContain("rounded-ed-md");
+    expect(classes).toContain("rounded-op-md");
     expect(classes).toContain("shadow-none");
     expect(classes).not.toContain("h-10");
     expect(classes).not.toContain("justify-center");
-    expect(classes).not.toContain("rounded-ed-pill");
-    expect(classes).not.toContain("shadow-ed-btn-light");
+    expect(classes).not.toContain("rounded-op-pill");
+    expect(classes).not.toContain("shadow-op-btn-light");
   });
 
   it("renders polymorphic child cleanly in asChild mode with or without decorations", () => {

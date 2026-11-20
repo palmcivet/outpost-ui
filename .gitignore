@@ -11,3 +11,12 @@ dist
 
 .idea/
 .vscode/*
+
+# submodule metadata
+/atlas
+.gitmodules
+
+# Agents
+.claude
+.cursor
+.codex

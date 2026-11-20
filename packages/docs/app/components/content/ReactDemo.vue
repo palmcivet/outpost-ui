@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { demoRegistry } from "@endui/react/demos";
+import { demoRegistry } from "@outpost-ui/react/demos";
 import { createElement, type ReactNode } from "react";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 
@@ -50,7 +50,8 @@ if (import.meta.server) {
 
 <template>
   <div
-    class="ed-demo my-8 rounded-ed-lg border border-ed-border bg-ed-bg bg-ed-grid p-6 text-ed-fg"
+    data-slot="demo"
+    class="my-8 rounded-op-lg border border-op-border bg-op-bg bg-op-grid p-6 text-op-fg"
   >
     <!-- eslint-disable-next-line vue/no-v-html -- prerendered React tree -->
     <div

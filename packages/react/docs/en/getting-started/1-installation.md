@@ -1,7 +1,7 @@
 ---
 
 title: Installation
-description: Install and set up End UI in a React project.
+description: Install and configure Outpost UI in a React project.
 ---
 
 ## Prerequisites
@@ -13,31 +13,37 @@ description: Install and set up End UI in a React project.
 ## Install
 
 ```bash
-pnpm add @endui/react
+pnpm add @outpost-ui/react
 ```
 
 ## Import Styles
 
-Component styles are built on Tailwind CSS v4. Design tokens are split into `tokens.css` so consumers that only need theme variables can import them without pulling in a second Tailwind entrypoint:
+Component styles are built on Tailwind CSS v4 and bundle `@outpost-ui/theme` semantic tokens, polarity rules, and `@source` class scanning directives out of the box:
 
 ```css
-/* app.css */
 @import "tailwindcss";
-@import "@endui/react/styles.css";
+@import "@outpost-ui/react/styles.css";
 ```
 
-If you only need the design tokens, import the smaller entrypoint instead:
+If your host shell only needs design variables and `[data-theme]` polarity helpers without importing a second Tailwind entrypoint, load the standalone theme stylesheet instead:
 
 ```css
-@import "@endui/react/tokens.css";
+@import "@outpost-ui/theme/styles.css";
 ```
 
 ## Usage
 
 ```tsx
-import { Button } from "@endui/react";
+import { Button, Icon, Indicator } from "@outpost-ui/react";
+import { UserX } from "lucide-react";
 
 export function Example() {
-  return <Button variant="primary">Confirm</Button>;
+  return (
+    <Indicator offset="capsule">
+      <Button line icon={<Icon icon={UserX} />}>
+        Blacklist
+      </Button>
+    </Indicator>
+  );
 }
 ```

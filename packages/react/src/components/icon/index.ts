@@ -1,7 +1,7 @@
 export {
-  EndfieldCloseIcon,
-  EndfieldCreditIcon,
-  EndfieldDiamondIcon,
+  CloseIcon,
+  CreditIcon,
+  DiamondIcon,
   Icon,
   type IconGlyph,
   type IconProps,

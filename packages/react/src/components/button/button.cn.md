@@ -1,7 +1,7 @@
 ---
 
 title: Button
-description: 复刻终末地胶囊几何、双层外环、端接引导线与同心圆徽章的基础操作按钮。
+description: 具备胶囊几何、分离双层外环、弹性端接引导线与同心反转圆章的基础操作按钮。
 ---
 
 ## 变体
@@ -12,7 +12,7 @@ description: 复刻终末地胶囊几何、双层外环、端接引导线与同�
 ::
 
 ```tsx
-import { Button } from "@endui/react";
+import { Button } from "@outpost-ui/react";
 
 <Button>常规操作</Button>
 <Button variant="primary">主要确认</Button>
@@ -22,9 +22,9 @@ import { Button } from "@endui/react";
 <Button variant="secondary" disabled>未就绪状态</Button>
 ```
 
-## 终末地特征结构与组件组合
+## 特征结构与组件组合
 
-通过 `line`、`icon`、`halo` 搭配 [`Icon`](/zh-cn/react/components/icon) 与 [`Indicator`](/zh-cn/react/components/indicator)，还原浅色功能面板、深色 HUD 工具栏、未读提示与密集设置列表四类实机场景。当同排按钮指定统一宽度时，`line` 端接引导线会自动弹性吸收字数差，使右侧文案与圆章严格对齐。
+通过 `line`、`icon`、`halo` 搭配 [`Icon`](/zh-cn/react/components/icon) 与 [`Indicator`](/zh-cn/react/components/indicator)，覆盖浅色功能面板（`data-theme="light"`）、深色 HUD 工具栏（`data-theme="dark"`）、未读提示与密集设置列表四类典型场景。当同排按钮指定统一宽度时，`line` 端接引导线会自动弹性吸收字数差，使右侧文案与圆章严格对齐。
 
 ::react-demo{demo="button/anatomy"}
 ::
@@ -32,11 +32,11 @@ import { Button } from "@endui/react";
 ```tsx
 import {
   Button,
-  EndfieldCloseIcon,
-  EndfieldCreditIcon,
+  CloseIcon,
+  CreditIcon,
   Icon,
   Indicator,
-} from "@endui/react";
+} from "@outpost-ui/react";
 import { ChevronsRight, UserX } from "lucide-react";
 
 <Button line icon={<Icon icon={UserX} />} className="w-48">
@@ -47,13 +47,13 @@ import { ChevronsRight, UserX } from "lucide-react";
   size="sm"
   variant="secondary"
   line
-  icon={<Icon icon={EndfieldCloseIcon} />}
+  icon={<Icon icon={CloseIcon} />}
 >
   删除邮件
 </Button>
 
 <Indicator offset="capsule">
-  <Button icon={<Icon icon={EndfieldCreditIcon} />}>收取信用</Button>
+  <Button icon={<Icon icon={CreditIcon} />}>收取信用</Button>
 </Indicator>
 
 <Button size="sm" halo={false} className="w-40 justify-between">
@@ -70,7 +70,7 @@ import { ChevronsRight, UserX } from "lucide-react";
 ::
 
 ```tsx
-import { Button, Icon, Indicator } from "@endui/react";
+import { Button, Icon, Indicator } from "@outpost-ui/react";
 import { CircleHelp, Megaphone, Star } from "lucide-react";
 
 <Button size="sm" line>小尺寸</Button>

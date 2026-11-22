@@ -1,9 +1,5 @@
 <script setup lang="ts">
-const {
-  isComponentLibrarySection,
-  currentFrameworkMeta,
-  frameworkDropdownItems,
-} = useFrameworkTabs();
+const { isComponentLibrarySection } = useFrameworkTabs();
 </script>
 
 <template>
@@ -11,22 +7,7 @@ const {
     v-if="isComponentLibrarySection"
     class="mb-2"
   >
-    <UDropdownMenu
-      :items="frameworkDropdownItems"
-      :content="{ align: 'start', sideOffset: 6 }"
-      :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width)' }"
-    >
-      <UButton
-        color="neutral"
-        variant="subtle"
-        block
-        :icon="currentFrameworkMeta.icon"
-        trailing-icon="i-lucide-chevrons-up-down"
-        :ui="{ trailingIcon: 'ms-auto text-dimmed size-4' }"
-      >
-        <span class="truncate">{{ currentFrameworkMeta.label }}</span>
-      </UButton>
-    </UDropdownMenu>
+    <DocsFrameworkSelect />
 
     <USeparator
       type="dashed"

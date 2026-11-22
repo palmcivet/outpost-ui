@@ -1,20 +1,9 @@
 <script setup lang="ts">
-const appConfig = useAppConfig();
 const { isEnabled, locales } = useDocusI18n();
 const { forced: forcedColorMode } = useDocusColorMode();
-const {
-  items,
-  mobileItems,
-  isComponentLibrarySection,
-  currentFrameworkMeta,
-  frameworkDropdownItems,
-  activeSidebarNavigation,
-} = useFrameworkTabs();
-const githubUrl = computed(() =>
-  appConfig.github && typeof appConfig.github === "object"
-    ? appConfig.github.url
-    : undefined,
-);
+const github = useGitHubConfig();
+const { items, isComponentLibrarySection, activeSidebarNavigation } =
+  useFrameworkTabs();
 </script>
 
 <template>
@@ -40,14 +29,17 @@ const githubUrl = computed(() =>
         :ui="{ leadingIcon: 'size-4 mx-0.5' }"
       />
 
-      <UContentSearchButton class="lg:hidden" />
+      <UContentSearchButton
+        class="lg:hidden size-8 justify-center"
+        :ui="{ leadingIcon: 'size-4' }"
+      />
 
       <template v-if="isEnabled && locales.length > 1">
         <ClientOnly>
           <LazyLanguageSelect />
 
           <template #fallback>
-            <div class="h-8 w-8 animate-pulse bg-neutral-200 dark:bg-neutral-800 rounded-md" />
+            <div class="size-8 animate-pulse bg-neutral-200 dark:bg-neutral-800 rounded-md" />
           </template>
         </ClientOnly>
 
@@ -57,23 +49,27 @@ const githubUrl = computed(() =>
         />
       </template>
 
-      <ClientOnly v-if="!forcedColorMode">
-        <UColorModeButton />
-
-        <template #fallback>
-          <div class="h-8 w-8 animate-pulse bg-neutral-200 dark:bg-neutral-800 rounded-md" />
-        </template>
-      </ClientOnly>
-
-      <UButton
-        v-if="githubUrl"
-        color="neutral"
-        variant="ghost"
-        icon="i-simple-icons-github"
-        :to="githubUrl"
-        target="_blank"
-        aria-label="GitHub"
+      <UColorModeButton
+        v-if="!forcedColorMode"
+        class="size-8 justify-center"
+        :ui="{ leadingIcon: 'size-4' }"
       />
+
+      <UTooltip
+        v-if="github?.url"
+        text="GitHub"
+      >
+        <UButton
+          color="neutral"
+          variant="ghost"
+          icon="i-simple-icons-github"
+          :to="github.url"
+          target="_blank"
+          aria-label="GitHub"
+          class="size-8 justify-center"
+          :ui="{ leadingIcon: 'size-4' }"
+        />
+      </UTooltip>
     </template>
 
     <template #toggle="{ open, toggle }">
@@ -87,30 +83,15 @@ const githubUrl = computed(() =>
     <template #body>
       <div class="flex flex-col gap-4">
         <UNavigationMenu
-          v-if="mobileItems.length"
-          :items="mobileItems"
+          v-if="items.length"
+          :items="items"
           orientation="vertical"
           variant="pill"
         />
 
         <template v-if="isComponentLibrarySection">
           <USeparator type="dashed" />
-          <UDropdownMenu
-            :items="frameworkDropdownItems"
-            :content="{ align: 'start', sideOffset: 6 }"
-            :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width)' }"
-          >
-            <UButton
-              color="neutral"
-              variant="subtle"
-              block
-              :icon="currentFrameworkMeta.icon"
-              trailing-icon="i-lucide-chevrons-up-down"
-              :ui="{ trailingIcon: 'ms-auto text-dimmed size-4' }"
-            >
-              <span class="truncate">{{ currentFrameworkMeta.label }}</span>
-            </UButton>
-          </UDropdownMenu>
+          <DocsFrameworkSelect />
         </template>
 
         <template v-if="activeSidebarNavigation.length">

@@ -11,7 +11,7 @@ definePageMeta({
 const route = useRoute();
 const { locale, isEnabled, t } = useDocusI18n();
 const { isOpen } = useAssistant();
-const appConfig = useAppConfig();
+const github = useGitHubConfig();
 const navigation = inject<Ref<ContentNavigationItem[]>>("navigation");
 const { componentDocTabs } = useFrameworkTabs();
 
@@ -26,15 +26,19 @@ const routeKey = computed(() =>
 );
 
 const [{ data: page }, { data: surround }] = await Promise.all([
-  useAsyncData(`doc:${routeKey.value}`, () =>
-    queryCollection(collectionName.value)
-      .path(route.path)
-      .first() as Promise<DocsPageRecord | null>,
+  useAsyncData(
+    () => `doc:${routeKey.value}`,
+    () =>
+      queryCollection(collectionName.value)
+        .path(route.path)
+        .first() as Promise<DocsPageRecord | null>,
   ),
-  useAsyncData(`surround:${routeKey.value}`, () =>
-    queryCollectionItemSurroundings(collectionName.value, route.path, {
-      fields: ["description"],
-    }),
+  useAsyncData(
+    () => `surround:${routeKey.value}`,
+    () =>
+      queryCollectionItemSurroundings(collectionName.value, route.path, {
+        fields: ["description"],
+      }),
   ),
 ]);
 
@@ -46,18 +50,21 @@ if (!page.value) {
   });
 }
 
-const title = page.value.seo?.title || page.value.title || "";
-const description =
-  page.value.seo?.description || page.value.description || "";
+const title = computed(() => page.value?.seo?.title || page.value?.title || "");
+const description = computed(
+  () => page.value?.seo?.description || page.value?.description || "",
+);
 
-const headline = ref(findPageHeadline(navigation?.value, page.value?.path));
+const headline = computed(() =>
+  findPageHeadline(navigation?.value, page.value?.path),
+);
 const breadcrumbs = computed(() =>
   findPageBreadcrumbs(navigation?.value, page.value?.path || ""),
 );
 
 useSeo({
-  title,
-  description,
+  title: title.value,
+  description: description.value,
   type: "article",
   modifiedAt: (page.value as unknown as Record<string, unknown>).modifiedAt as
     | string
@@ -65,35 +72,17 @@ useSeo({
   breadcrumbs,
 });
 
-watch(
-  () => navigation?.value,
-  () => {
-    headline.value =
-      findPageHeadline(navigation?.value, page.value?.path) || headline.value;
-  },
-);
-
 defineOgImage("Docs", {
   headline: headline.value,
-  title: formatOgTitle(title),
-  description: formatOgDescription(title, description),
+  title: formatOgTitle(title.value),
+  description: formatOgDescription(title.value, description.value),
 });
 
-const github = computed(() => (appConfig.github ? appConfig.github : null));
-
-const editLink = computed(() => {
-  if (!github.value) return undefined;
-  return [
-    github.value.url,
-    "edit",
-    github.value.branch,
-    github.value.rootDir,
-    "content",
-    `${page.value?.stem}.${page.value?.extension}`,
-  ]
-    .filter(Boolean)
-    .join("/");
-});
+const editLink = computed(() =>
+  github.value?.url && page.value?.repoPath
+    ? `${github.value.url}/edit/${github.value.branch || "main"}/${page.value.repoPath}`
+    : undefined,
+);
 </script>
 
 <template>
@@ -120,17 +109,29 @@ const editLink = computed(() => {
             :label="tab.label"
             :icon="tab.icon"
             :to="tab.to"
-            :color="tab.active ? 'primary' : 'neutral'"
+            :active="tab.active"
+            color="neutral"
             variant="soft"
-            :class="idx > 0 ? 'border-l border-muted' : undefined"
-            :ui="{ leadingIcon: 'size-3.5' }"
+            active-class="bg-accented/60 text-highlighted"
+            inactive-class="text-muted hover:text-default"
+            :class="['group', idx > 0 && 'border-l border-muted']"
+            :ui="{
+              leadingIcon: [
+                'size-3.5 transition-colors',
+                tab.active
+                  ? 'text-primary'
+                  : 'text-muted group-hover:text-default',
+              ],
+            }"
           />
         </UFieldGroup>
 
         <UButton
-          v-for="(link, index) in page.links"
-          :key="index"
+          v-for="link in page.links"
+          :key="link.to || link.label"
           size="sm"
+          color="neutral"
+          variant="soft"
           v-bind="link"
         />
 
@@ -144,9 +145,10 @@ const editLink = computed(() => {
         :value="page"
       />
 
-      <USeparator v-if="github">
+      <USeparator v-if="github && (editLink || github.url)">
         <div class="flex items-center gap-2 text-sm text-muted">
           <UButton
+            v-if="editLink"
             variant="link"
             color="neutral"
             :to="editLink"
@@ -156,8 +158,8 @@ const editLink = computed(() => {
           >
             {{ t("docs.edit") }}
           </UButton>
-          <template v-if="github?.url">
-            <span>{{ t("common.or") }}</span>
+          <template v-if="github.url">
+            <span v-if="editLink">{{ t("common.or") }}</span>
             <UButton
               variant="link"
               color="neutral"

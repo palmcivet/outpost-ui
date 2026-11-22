@@ -33,9 +33,11 @@ Outpost UI 解决的核心问题是**把视觉风格转化为可维护的工程�
 
 ## 边界声明
 
-明确“不做什么”与“做什么”同样重要：
+::note
+Outpost UI 提供可弹性伸缩、支持无障碍访问的通用 Web 界面原语，不包含任何解包或受版权保护的游戏原始美术资产与阵营徽记。
+::
 
-- **不做完整游戏画面的逐像素贴图复刻**：Outpost UI 提供可弹性伸缩、支持无障碍访问的通用 Web 界面控件，不包含任何解包或受版权保护的游戏原始美术资产与阵营徽记。
+- **不做完整游戏画面的逐像素贴图复刻**：专注提炼通用交互控件的几何结构、极性层次与反馈节律。
 - **不把单一框架 API 等同于设计系统**：React 的 `asChild` 或 `cva` 属于实现层手段；色彩语义、焦点可见性与状态反馈才是跨框架共享的规范。
 - **不承诺所有框架同步全量覆盖**：各框架的组件覆盖度相互独立，选用前请以对应框架目录下的已发布文档为准。
 
@@ -52,6 +54,16 @@ Outpost UI 解决的核心问题是**把视觉风格转化为可维护的工程�
 
 ## 阅读路线
 
-- **直接接入项目**：前往顶栏 [React 组件](/zh-cn/react/getting-started/installation) 完成安装与样式配置，随后查阅 [Button](/zh-cn/react/components/button) 等组件实现与 [设计规范](/zh-cn/theme/components/button)。
-- **理解视觉与主题定制**：依次阅读本栏目的 [视觉语言与原则](/zh-cn/guide/design-system/visual-language)、[Design Tokens](/zh-cn/guide/design-system/tokens) 与 [组件契约与可访问性](/zh-cn/guide/design-system/component-contract)。
-- **参与组件维护**：前往顶栏 [开发文档](/zh-cn/development/workflow) 查看新组件流程、命名解耦准则与已知陷阱。
+::card-group
+  :::card{title="快速接入项目" icon="i-simple-icons-react" to="/zh-cn/react/getting-started/installation"}
+  完成 `@outpost-ui/react` 安装与 Tailwind CSS v4 样式配置，查阅组件实现与交互演示。
+  :::
+
+  :::card{title="理解视觉与主题定制" icon="i-lucide-palette" to="/zh-cn/guide/design-system/visual-language"}
+  深入了解双极性工业表面、三层 OKLCH 语义 Token 以及跨框架无障碍契约。
+  :::
+
+  :::card{title="参与组件维护" icon="i-lucide-wrench" to="/zh-cn/development/workflow"}
+  查看新组件演进闭环、命名最小作用域准则以及跨包构建踩坑归档。
+  :::
+::

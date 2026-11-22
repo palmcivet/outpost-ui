@@ -56,14 +56,14 @@ description: Nuxt 4、Docus 5、Nuxt Content v3、Tailwind CSS v4 与跨包 Reac
 ### 8. `nuxt generate` 静态预渲染必须配置 `site.url`
 - **现象**：本地 `nuxt dev` 正常，但执行 `pnpm build`（`nuxt generate`）时 Sitemap 与元数据预渲染阶段报错中断。
 - **根因**：`@nuxtjs/sitemap` 与 OG 相关模块在纯静态构建时需要明确的站点绝对域名来拼接规范链接。
-- **解决方式**：在 `packages/docs/nuxt.config.ts` 中显式配置 `site: { url: "https://outpost-ui.dev", name: "Outpost UI" }`。
+- **解决方式**：在 `packages/docs/nuxt.config.ts` 中显式配置 `site: { url: "https://palmcivet.github.io/outpost-ui", name: "Outpost UI" }`。
 - **验证点**：执行 `pnpm --filter @outpost-ui/docs build` 可完整生成静态产物且退出码为 `0`。
 
 ### 9. Biome Markdown 格式化会破坏 MDC 组件块语法
-- **现象**：对包含 MDC 语法（如 `::u-page-section` 后紧跟 `---` 属性块）的文档执行 `biome format` 后，组件块被改写为 `## ::u-page-section` 且内部 `---` 被转义为 `\---`，导致页面渲染损坏。
+- **现象**：对包含 MDC 语法（如 `::u-page-section` 后紧跟 `---` 属性块或嵌套 `:::` 槽位）的文档执行 `biome format` 后，组件块被改写为 `## ::u-page-section` 且内部 `---` 被转义为 `\---`，导致页面渲染损坏。
 - **根因**：Biome 按标准 CommonMark 解析 Markdown，将文本行紧接 `---` 识别为 Setext 二级标题而非 MDC 组件属性头。
-- **解决方式**：在 `packages/docs/biome.json` 的 `files.includes` 中保留 `"!content"` 排除站点内容目录（对含复杂 MDC 块的文档同理留意）。
-- **验证点**：执行 `pnpm lint` 与 `pnpm format` 不会篡改 `packages/docs/content/` 下的 MDC 结构。
+- **解决方式**：在根级 `biome.json` 的 `files.includes` 中排除所有包含 MDC 的文档目录（`!packages/docs/content`、`!packages/*/docs`、`!packages/*/src/components/**/*.md`）。
+- **验证点**：执行 `pnpm lint` 与 `pnpm format` 不会篡改各包文档下的 MDC 结构。
 
 ### 10. `html` 设置 `overflow-x: clip` 会导致打开搜索弹窗时吸顶导航栏消失
 - **现象**：在长文档页向下滚动后点击搜索框（或按下快捷键唤起搜索 Modal），原本吸顶（`position: sticky; top: 0`）的顶栏与侧栏瞬间跳回页面最顶部并从视口消失。

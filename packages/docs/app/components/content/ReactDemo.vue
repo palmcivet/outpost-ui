@@ -45,7 +45,7 @@ if (import.meta.server) {
 
 const initialMarkup = markup.value;
 
-const container = ref<HTMLElement | null>(null);
+const container = useTemplateRef<HTMLDivElement>("container");
 let root: Root | null = null;
 
 onMounted(() => {
@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     data-slot="demo"
-    class="my-8 rounded-op-lg border border-op-border bg-op-bg bg-op-grid p-6 text-op-fg"
+    class="my-5 rounded-op-lg border border-op-border bg-op-bg bg-op-grid p-6 text-op-fg"
   >
     <!-- eslint-disable-next-line vue/no-v-html -- prerendered React tree -->
     <div

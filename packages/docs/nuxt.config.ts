@@ -1,3 +1,5 @@
+import { dirname, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import "@nuxt/content";
 import "@nuxt/fonts";
 import "docus";
@@ -7,7 +9,9 @@ import {
   LOCALE_SUFFIX_RE,
   NUXT_I18N_LOCALES,
 } from "./i18n.config";
-import { TOP_NAV_BUNDLE_ICONS, TOP_NAV_SECTIONS } from "./navigation.config";
+import { TOP_NAV_SECTIONS } from "./navigation.config";
+
+const repoRootDir = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 type DocusSiteConfig = NuxtConfig & {
   [key: string]: unknown;
@@ -58,14 +62,16 @@ const config = {
     },
     clientBundle: {
       scan: {
-        globInclude: ["app/**/*.{vue,ts}", "content/**/*.md"],
+        globInclude: [
+          "app/**/*.{vue,ts}",
+          "navigation.config.ts",
+          "content/**/*.md",
+          "../*/docs/**/*.md",
+          "../*/src/components/**/*.md",
+        ],
       },
-      icons: [
-        ...TOP_NAV_BUNDLE_ICONS,
-        "lucide:code-xml",
-        "lucide:compass",
-        "lucide:chevrons-up-down",
-      ],
+      // Dynamic social icon constructed from `app.config.ts` (`socials.nuxt`).
+      icons: ["simple-icons:nuxt"],
     },
   },
 
@@ -109,10 +115,17 @@ const config = {
   },
 
   hooks: {
-    "content:file:afterParse"({ content, collection }) {
+    "content:file:afterParse"({ file, content, collection }) {
       if (!collection.name.startsWith("docs")) return;
       if (typeof content.stem !== "string" || typeof content.path !== "string")
         return;
+
+      if (file.path && file.extension !== ".yml") {
+        content.repoPath = relative(repoRootDir, file.path).replaceAll(
+          "\\",
+          "/",
+        );
+      }
 
       // 1. Strip the content-language suffix (`.cn`, `.en`).
       let stem = content.stem.replace(LOCALE_SUFFIX_RE, "");

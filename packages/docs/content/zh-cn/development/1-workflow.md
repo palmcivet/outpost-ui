@@ -1,6 +1,6 @@
 ---
 title: 维护流程与验收清单
-description: 组件从设计采样到上线的工程闭环、文档边界与踩坑记录规范。
+description: 组件从设计采样到上线的工程闭环、文档编写约定与踩坑记录规范。
 ---
 
 面向 Outpost UI 的维护者，专门沉淀在组件实现、跨包构建与文档站运维中已经验证过的工程决策与踩坑经验，避免后续迭代在同一处反复试错。
@@ -16,11 +16,38 @@ description: 组件从设计采样到上线的工程闭环、文档边界与踩�
 
 推进一个新组件落地时，按以下五个步骤执行闭环：
 
-1. **视觉测量与规范提炼**：依据客观几何比例与色彩对比度完成脱敏归纳，将跨框架通用的组件绘制与使用规范沉淀至 `packages/theme/src/components/<name>/<name>.cn.md`。
-2. **Token 先行**：在 `packages/theme/src/tokens.css` 的 `@theme` 中补齐或校准所需 `--*-op-*` 语义变量，确认不存在裸露视觉字面量后再进入组件编码。
-3. **框架目录内聚落地**：在 `packages/react/src/components/<name>/` 下维护组件本体（`<name>.tsx`）、单测（`<name>.test.tsx`）、演示（`<name>.demo.tsx`）与用法文档（`<name>.cn.md`），并在 `src/index.ts` 与 `src/demos.ts` 完成导出与注册。
-4. **交互与极端内容验收**：逐项核验键盘导航、焦点环可见性、禁用态阻断、超长文案与纯图标模式。
-5. **反哺上游与归档经验**：将通用规则同步回 [设计系统](/zh-cn/guide/design-system/component-contract)；若遇到隐蔽的框架或构建坑位，按下方模板归档至本栏目。
+::steps{level="3"}
+
+### 视觉测量与规范提炼
+
+依据客观几何比例与色彩对比度完成脱敏归纳，将跨框架通用的组件绘制与使用规范同步沉淀至 `packages/theme/src/components/<name>/<name>.{cn,en}.md`。
+
+### Token 先行
+
+在 `packages/theme/src/tokens.css` 的 `@theme` 中补齐或校准所需 `--*-op-*` 语义变量，确认不存在裸露视觉字面量后再进入组件编码。
+
+### 框架目录内聚落地
+
+在 `packages/react/src/components/<name>/` 下维护组件本体（`<name>.tsx`）、单测（`<name>.test.tsx`）、演示（`<name>.demo.tsx`）与双语实现文档（`<name>.{cn,en}.md`），并在 `src/index.ts` 与 `src/demos.ts` 完成导出与注册。
+
+### 交互与极端内容验收
+
+逐项核验键盘导航、焦点环可见性、禁用态阻断、超长文案与纯图标模式。
+
+### 反哺上游与归档经验
+
+将通用规则同步回 [组件契约与可访问性](/zh-cn/guide/design-system/component-contract)；若遇到隐蔽的框架或构建坑位，按下方模板归档至本栏目。
+
+::
+
+## Docus 文档编写约定
+
+撰写组件与指南文档时，充分利用 Docus 与 Nuxt UI 内置的 MDC 组件以保持交互与视觉统一：
+
+- **演示与源码 Tab 切换**：使用 `::tabs` 配合 `:::tabs-item{icon="i-lucide-eye" label="预览"}` 与 `:::tabs-item{icon="i-lucide-code" label="代码"}` 切换交互舞台与源码，且「代码」页签展示的 TSX 必须与 `*.demo.tsx` 的实际渲染结构、属性及交互状态严格一一对应。
+- **属性 API 列表**：组件 Props 统一使用 `::field-group` 与 `::field{name="..." type="..."}` 编写，清晰区分属性名、类型签名与默认值说明。
+- **多包管理器与多文件对照**：安装命令使用 `::code-group{sync="pm"}` 提供 `pnpm` / `npm` / `yarn` / `bun` 标签切换；独立代码块加上 `[filename]` 标头以自动渲染文件类型图标。
+- **流程、提示与按键**：顺序流程使用 `::steps`，关键规范约束使用 `::note` / `::tip` / `::warning`，快捷键与无障碍按键说明使用 `:kbd{value="Tab"}`。
 
 ## 组件上线验收清单
 

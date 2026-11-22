@@ -14,6 +14,7 @@ const contentRootDir = resolve(__dirname, "content");
 const packagesRootDir = resolve(__dirname, "..");
 
 const docsSchema = z.object({
+  repoPath: z.string().optional(),
   links: z
     .array(
       z.object({

@@ -8,15 +8,12 @@ import {
 
 export type { FrameworkSlug };
 
-export interface FrameworkDropdownOption {
+export interface FrameworkTabItem {
   label: string;
-  description: string;
+  value: FrameworkSlug;
   icon: string;
-  to?: string;
   disabled?: boolean;
-  type: "checkbox";
-  checked: boolean;
-  onSelect?: () => void;
+  hint?: string;
 }
 
 const FRAMEWORK_SECTIONS = TOP_NAV_SECTIONS.flatMap((section) =>
@@ -122,12 +119,21 @@ function withActiveComponentPath(
   });
 }
 
-export function useFrameworkTabs() {
-  const route = useRoute();
-  const { locale } = useDocusI18n();
-  const navigation =
-    inject<Ref<ContentNavigationItem[] | null | undefined>>("navigation");
+const FRAMEWORK_TABS_KEY = Symbol("docs:framework-tabs");
 
+interface FrameworkTabsDeps {
+  route: ReturnType<typeof useRoute>;
+  locale: ReturnType<typeof useDocusI18n>["locale"];
+  preferredFramework: Ref<FrameworkSlug>;
+  navigation: Ref<ContentNavigationItem[] | null | undefined> | undefined;
+}
+
+function createFrameworkTabs({
+  route,
+  locale,
+  preferredFramework,
+  navigation,
+}: FrameworkTabsDeps) {
   const isZh = computed(() => String(locale.value).startsWith("zh"));
   const localeCode = computed<DocLocaleCode>(() =>
     isZh.value ? "zh-cn" : "en",
@@ -146,11 +152,6 @@ export function useFrameworkTabs() {
       }
     },
     { immediate: true },
-  );
-
-  const preferredFramework = useState<FrameworkSlug>(
-    "docs:preferred-framework",
-    () => "react",
   );
 
   const currentSectionSlug = computed(() => extractSectionSlug(route.path));
@@ -217,6 +218,13 @@ export function useFrameworkTabs() {
     COMPONENT_LIBRARY_SECTIONS.has(currentSectionSlug.value),
   );
 
+  const currentFrameworkMeta = computed(
+    () =>
+      FRAMEWORK_SECTIONS.find(
+        (item) => item.slug === activeFrameworkSlug.value,
+      ) ?? DEFAULT_FRAMEWORK_META,
+  );
+
   /**
    * Project the current route onto `targetFramework` (`react` | `vue`) using
    * real paths only. Returns `undefined` when the framework package has not
@@ -239,39 +247,29 @@ export function useFrameworkTabs() {
     return knownPaths.value.has(projected) ? projected : fallback;
   }
 
-  const currentFrameworkMeta = computed(
-    () =>
-      FRAMEWORK_SECTIONS.find(
-        (item) => item.slug === activeFrameworkSlug.value,
-      ) ?? DEFAULT_FRAMEWORK_META,
-  );
-
-  /** Fumadocs-style dropdown items for `DocsAsideLeftTop.vue`. */
-  const frameworkDropdownItems = computed<FrameworkDropdownOption[][]>(() => [
+  /** Compact `USelect` options for `DocsFrameworkSelect.vue`. */
+  const frameworkTabs = computed<FrameworkTabItem[]>(() =>
     FRAMEWORK_SECTIONS.map((meta) => {
-      const targetUrl = resolveFrameworkTarget(meta.slug);
-      const available = Boolean(targetUrl);
-
+      const available = Boolean(resolveFrameworkTarget(meta.slug));
       return {
         label: meta.label,
-        description: available
-          ? meta.packageName
-          : isZh.value
-            ? `${meta.packageName} · 规划中`
-            : `${meta.packageName} · Planned`,
+        value: meta.slug,
         icon: meta.icon,
-        to: targetUrl,
         disabled: !available,
-        type: "checkbox" as const,
-        checked: activeFrameworkSlug.value === meta.slug,
-        onSelect: available
-          ? () => {
-              preferredFramework.value = meta.slug;
-            }
-          : undefined,
+        hint: available ? undefined : isZh.value ? "规划中" : "Planned",
       };
     }),
-  ]);
+  );
+
+  function selectFramework(slug: string) {
+    if (slug !== "react" && slug !== "vue") return;
+    const target = resolveFrameworkTarget(slug);
+    if (!target) return;
+    preferredFramework.value = slug;
+    if (target !== route.path) {
+      navigateTo(target);
+    }
+  }
 
   /**
    * Primary header links driven strictly by `TOP_NAV_SECTIONS` order.
@@ -302,8 +300,6 @@ export function useFrameworkTabs() {
 
     return result;
   });
-
-  const mobileItems = items;
 
   /**
    * Sidebar tree: when viewing `/<locale>/theme/components/<name>` (a component
@@ -371,12 +367,54 @@ export function useFrameworkTabs() {
   });
 
   return {
+    isZh,
     items,
-    mobileItems,
     isComponentLibrarySection,
     currentFrameworkMeta,
-    frameworkDropdownItems,
+    activeFrameworkSlug,
+    frameworkTabs,
+    selectFramework,
     activeSidebarNavigation,
     componentDocTabs,
   };
+}
+
+type FrameworkTabsState = ReturnType<typeof createFrameworkTabs>;
+
+export function useFrameworkTabs(): FrameworkTabsState {
+  const nuxtApp = useNuxtApp();
+  const route = useRoute();
+  const { locale } = useDocusI18n();
+  const preferredFramework = useState<FrameworkSlug>(
+    "docs:preferred-framework",
+    () => "react",
+  );
+
+  const store = nuxtApp as unknown as Record<
+    symbol,
+    FrameworkTabsState | undefined
+  >;
+  if (store[FRAMEWORK_TABS_KEY]) {
+    return store[FRAMEWORK_TABS_KEY];
+  }
+
+  const navigation = inject<
+    Ref<ContentNavigationItem[] | null | undefined> | undefined
+  >("navigation", undefined);
+
+  const scope = effectScope(true);
+  const state = scope.run(() =>
+    createFrameworkTabs({
+      route,
+      locale,
+      preferredFramework,
+      navigation,
+    }),
+  ) as FrameworkTabsState;
+  nuxtApp.vueApp.onUnmount(() => {
+    scope.stop();
+  });
+
+  store[FRAMEWORK_TABS_KEY] = state;
+  return state;
 }

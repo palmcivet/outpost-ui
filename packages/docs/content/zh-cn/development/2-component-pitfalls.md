@@ -18,7 +18,7 @@ description: 组件开发阶段围绕语义 Token、多态渲染、Tailwind v4 �
 - **根因**：在函数参数解构阶段直接写了 `type = "button"`，导致属性在进入 `Slot` 合并前就已经被无条件赋值。
 - **解决方式**：保持解构参数中的 `type` 为 `undefined`，仅在 `!asChild`（即渲染原生 `<button>`）时回退默认 `type`：
 
-```tsx
+```tsx [button.tsx]
 const Comp = asChild ? Slot : "button";
 
 return (
@@ -37,7 +37,7 @@ return (
 - **根因**：Tailwind CSS v4 默认忽略 `node_modules`，且不会自动从编译后的 `.js` 产物推断类名来源。
 - **解决方式**：在 `packages/react/src/styles.css` 中显式保留相对 `dist/` 生效的 `@source` 声明：
 
-```css
+```css [packages/react/src/styles.css]
 @import "./tokens.css";
 @import "./base.css";
 @source "./**/*.js";

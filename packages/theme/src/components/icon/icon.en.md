@@ -1,5 +1,4 @@
 ---
-
 title: Icon
 description: Cross-framework specification for SVG icon scale, stroke geometry, polarity inheritance, and accessibility.
 ---
@@ -14,13 +13,13 @@ description: Cross-framework specification for SVG icon scale, stroke geometry, 
 
 ## 2. Size Scale & Host Pairing
 
-| Size Tier      | Dimensions  | Recommended Host Pairing                                                    |
-| -------------- | ----------- | --------------------------------------------------------------------------- |
-| `xs`           | `12 × 12px` | Compact inline tags and auxiliary status markers                            |
-| `sm`           | `14 × 14px` | Small capsules (`32px`), `icon-sm` buttons, and `24px` concentric discs     |
+| Size Tier | Dimensions | Recommended Host Pairing |
+| --- | --- | --- |
+| `xs` | `12 × 12px` | Compact inline tags and auxiliary status markers |
+| `sm` | `14 × 14px` | Small capsules (`32px`), `icon-sm` buttons, and `24px` concentric discs |
 | `md` (default) | `16 × 16px` | Medium buttons (`40px`), list action rows, and `28px–36px` concentric discs |
-| `lg`           | `20 × 20px` | Large circular buttons (`icon-lg`) and standalone panel header actions      |
-| `xl`           | `24 × 24px` | Primary navigation entries, empty states, and onboarding feature cards      |
+| `lg` | `20 × 20px` | Large circular buttons (`icon-lg`) and standalone panel header actions |
+| `xl` | `24 × 24px` | Primary navigation entries, empty states, and onboarding feature cards |
 
 ## 3. Tone & Polarity Inheritance
 
@@ -28,6 +27,10 @@ description: Cross-framework specification for SVG icon scale, stroke geometry, 
 - **Explicit semantic tones (`fg` / `muted` / `accent` / `notify`)**: When rendered standalone alongside body text, bind directly to `--color-op-*` semantic foreground tokens; raw color literals are forbidden.
 
 ## 4. Accessibility Contract
+
+::note
+Dual-mode accessibility contract: hide icons when accompanied by visible copy, and expose explicit `role="img"` + `aria-label` when conveying standalone meaning.
+::
 
 - **Decorative mode (default)**: When an icon accompanies visible text inside a button or menu item, hide it from assistive technology (`aria-hidden="true"`, `focusable="false"`) to prevent redundant announcements.
 - **Semantic mode**: When an icon conveys standalone meaning without adjacent text, expose `role="img"` and an explicit `aria-label` while stripping any underlying `aria-hidden` attribute.

@@ -31,7 +31,7 @@ description: 跨框架共享的组件分类、交互状态矩阵、无障碍基�
 ## 可访问性基线
 
 1. **原生语义优先**：优先基于原生 HTML 交互元素（如 `<button>`、`<input>`）或成熟的复合无障碍原语构建，不拿无语义 `<div>` 拼凑按钮或弹窗。
-2. **完整键盘闭环**：所有指针可完成的交互都必须支持标准键盘操作（如 `Tab` 移动焦点、`Enter` / `Space` 激活、`Escape` 关闭覆盖层）。
+2. **完整键盘闭环**：所有指针可完成的交互都必须支持标准键盘操作（如 :kbd{value="Tab"} 移动焦点、:kbd{value="Enter"} / :kbd{value="Space"} 激活、:kbd{value="Escape"} 关闭覆盖层）。
 3. **无文本控件命名**：纯图标按钮（如 `size="icon"`）必须显式传入 `aria-label` 或关联可见标签，确保读屏软件能准确播报用途。
 4. **安全的多态渲染**：当组件支持将样式与行为合并到子元素（如链接 `<a>`）时，不得向非按钮宿主强行注入冗余的 `type="button"` 属性。
 
@@ -42,4 +42,6 @@ description: 跨框架共享的组件分类、交互状态矩阵、无障碍基�
 - **根槽位标识**：组件根元素统一挂载 `data-slot="<component-name>"`（例如 `data-slot="button"`），不绑定任何私有品牌类名前缀。
 - **关键变体与局部极性映射**：影响视觉层级与布局的核心变体以 `data-*` 属性暴露在宿主元素上（例如 `data-variant`、`data-size`、`data-block`），局部面板极性统一使用标准 `data-theme="light"` / `data-theme="dark"`，使样式覆盖与单测无需脆弱地耦合内部原子类名。
 
-查看具体组件的绘制规范、在线交互演示与各框架属性表，请从顶栏进入 [React 组件](/zh-cn/react/components/button)。
+::tip{to="/zh-cn/react/components/button"}
+前往 **React 组件 · Button** 查阅具体的绘制规范、在线交互演示与属性列表。
+::

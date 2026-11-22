@@ -1,5 +1,4 @@
 ---
-
 title: Indicator
 description: Cross-framework specification for the 45° concentric diamond structure, radar pulse animation, and host anchor offsets.
 ---
@@ -14,14 +13,17 @@ description: Cross-framework specification for the 45° concentric diamond struc
 
 When `Indicator` wraps a target control and anchors to a corner (top-right by default), select the offset preset matching the host silhouette so the marker neither floats detached nor overlaps label copy:
 
-| Offset Preset | Host Silhouette                  | Calibrated Anchor Position                                                  |
-| ------------- | -------------------------------- | --------------------------------------------------------------------------- |
-| `default`     | Small-radius cards, tabs, badges | Outer corner vertex (protruding `4px` past the corner)                      |
-| `capsule`     | Full-pill stadium buttons        | Pulled inward along the upper-right shoulder above the concentric icon disc |
-| `circular`    | Round icon-only buttons          | Tangent to the `45°` arc of the circle                                      |
+| Offset Preset | Host Silhouette | Calibrated Anchor Position |
+| --- | --- | --- |
+| `default` | Small-radius cards, tabs, badges | Outer corner vertex (protruding `4px` past the corner) |
+| `capsule` | Full-pill stadium buttons | Pulled inward along the upper-right shoulder above the concentric icon disc |
+| `circular` | Round icon-only buttons | Tangent to the `45°` arc of the circle |
 
 ## 3. Usage Guidelines & Behavioral Contract
 
 - **Restrained radar pulse**: Enable `pulse` only for actionable unread notices or claimable rewards requiring immediate attention; static filter markers or low-priority badges should set `pulse={false}` to render a calm two-layer static diamond.
-- **Hide without unmounting**: Clearing an unread state must remove only the marker node itself — never unmount or remount the wrapped button or tab, preserving keyboard focus and transition state.
 - **Reduced motion support**: When the operating system requests `prefers-reduced-motion: reduce`, automatically suppress the expanding radar wave and fall back to the crisp static concentric diamond.
+
+::warning
+**Hide without unmounting**: Clearing an unread state must remove only the marker node itself — never unmount or remount the wrapped button or tab, preserving keyboard focus and transition state.
+::

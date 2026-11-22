@@ -3,7 +3,11 @@ title: Design Tokens
 description: 三层 Token 架构、OKLCH 语义变量清单与样式入口约定。
 ---
 
-在 Outpost UI 中，Design Tokens 是连接设计规范与各框架实现的唯一视觉契约。**任何视觉参数必须先定义为 Token，再由组件变体引用；组件代码中严禁出现 `#fff`、`12px`、`rgba(...)` 或任意像素方括号字面量。**
+在 Outpost UI 中，Design Tokens 是连接设计规范与各框架实现的唯一视觉契约。
+
+::warning
+任何视觉参数必须先定义为语义 Token，再由组件变体引用；组件代码中严禁出现 `#fff`、`12px`、`rgba(...)` 或任意像素方括号字面量。
+::
 
 ## 命名空间与三层架构
 
@@ -64,5 +68,18 @@ Token 按抽象职责划分为三层，形成单向依赖：
 
 ## 样式入口与局部极性切换
 
-- **完整组件样式入口（`@outpost-ui/react/styles.css`）**：包含 Token 定义、基础极性规则与 `@source` 组件类名扫描声明，适合基于 Tailwind CSS v4 的业务应用直接引入。
-- **纯主题与基础极性入口（`@outpost-ui/theme/styles.css` / `@outpost-ui/theme/tokens.css`）**：仅声明 `@theme` 变量与 `[data-theme="light"]` / `[data-theme="dark"]` 局部极性规则，不重复引入 `tailwindcss`，供跨框架组件包与文档站外壳共用。
+按接入层级选择对应的 CSS 入口：
+
+::code-group
+
+```css [app.css (React)]
+@import "tailwindcss";
+@import "@outpost-ui/react/styles.css";
+```
+
+```css [theme.css (Theme)]
+/* 仅声明 @theme 变量与 [data-theme="light" | "dark"] 规则，不重复引入 tailwindcss */
+@import "@outpost-ui/theme/styles.css";
+```
+
+::

@@ -66,8 +66,3 @@ export const TOP_NAV_SECTIONS: readonly TopNavSectionConfig[] = [
 export const TOP_NAV_BY_SLUG = new Map(
   TOP_NAV_SECTIONS.map((section) => [section.slug, section]),
 );
-
-/** Convert `i-lucide-book-open` -> `lucide:book-open` for `@nuxt/icon` client bundle. */
-export const TOP_NAV_BUNDLE_ICONS = TOP_NAV_SECTIONS.map((section) =>
-  section.icon.replace(/^i-(simple-icons|lucide)-/, "$1:"),
-);

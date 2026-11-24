@@ -1,0 +1,16 @@
+{
+  "nav": {
+    "guide": "指南",
+    "react": "React 组件",
+    "vue": "Vue 组件",
+    "development": "开发文档"
+  },
+  "framework": {
+    "select": "切换组件框架",
+    "planned": "规划中"
+  },
+  "componentDocs": {
+    "implementation": "组件实现",
+    "specification": "设计规范"
+  }
+}

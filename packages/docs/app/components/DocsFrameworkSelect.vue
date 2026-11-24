@@ -1,9 +1,9 @@
 <script setup lang="ts">
+const { t } = useDocusI18n();
 const {
   activeFrameworkSlug,
   currentFrameworkMeta,
   frameworkTabs,
-  isZh,
   selectFramework,
 } = useFrameworkTabs();
 </script>
@@ -13,7 +13,7 @@ const {
     :model-value="activeFrameworkSlug"
     :items="frameworkTabs"
     :icon="currentFrameworkMeta.icon"
-    :aria-label="isZh ? '切换组件框架' : 'Select framework'"
+    :aria-label="t('framework.select')"
     color="neutral"
     variant="soft"
     size="sm"

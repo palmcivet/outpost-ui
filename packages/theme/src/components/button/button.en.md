@@ -47,23 +47,23 @@ Filled capsules layer a low-contrast (`5%–6%` opacity) organic horizontal cont
 
 ## 2. Variant Semantics & Usage Guidelines
 
-| Variant | Bound Surface & Foreground Tokens | Intended Scenario | Anti-Pattern |
-| --- | --- | --- | --- |
-| `default` | `--color-op-porcelain` / `--color-op-porcelain-fg` | Standard high-frequency actions (navigation, entry points, claiming) | — |
-| `primary` | `--color-op-accent` / `--color-op-accent-fg` | Single primary confirmation, highlight, or high-priority callout | Never place multiple signal-yellow primary buttons side by side |
-| `secondary` | `--color-op-tactical` / `--color-op-tactical-fg` | Secondary actions alongside primary controls (clear, delete read) | — |
-| `ghost` | Transparent / `--color-op-fg`, hover `--color-op-ghost-hover` | Panel header actions and low-weight triggers in compact toolbars | Outer halo disabled by default |
-| `link` | Transparent / `--color-op-link`, hover underline | Inline navigational jumps within descriptive copy | Do not use for primary form submission |
+| Variant     | Bound Surface & Foreground Tokens                             | Intended Scenario                                                    | Anti-Pattern                                                    |
+| ----------- | ------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `default`   | `--color-op-porcelain` / `--color-op-porcelain-fg`            | Standard high-frequency actions (navigation, entry points, claiming) | —                                                               |
+| `primary`   | `--color-op-accent` / `--color-op-accent-fg`                  | Single primary confirmation, highlight, or high-priority callout     | Never place multiple signal-yellow primary buttons side by side |
+| `secondary` | `--color-op-tactical` / `--color-op-tactical-fg`              | Secondary actions alongside primary controls (clear, delete read)    | —                                                               |
+| `ghost`     | Transparent / `--color-op-fg`, hover `--color-op-ghost-hover` | Panel header actions and low-weight triggers in compact toolbars     | Outer halo disabled by default                                  |
+| `link`      | Transparent / `--color-op-link`, hover underline              | Inline navigational jumps within descriptive copy                    | Do not use for primary form submission                          |
 
 ## 3. Size Scale & Mixed Toolbar Alignment
 
 Capsule buttons provide three height tiers paired with exact height-matched circular icon-only sizes so mixed horizontal toolbars align flush from top to bottom:
 
-| Tier | Height / Dimensions | Font Size | Matched Circular Size |
-| --- | --- | --- | --- |
-| Small (`sm`) | `32px` | `12px` | `icon-sm` (`32 × 32px`) |
-| Medium (`md`, default) | `40px` | `14px` | `icon` (`40 × 40px`) |
-| Large (`lg`) | `48px` | `16px` | `icon-lg` (`48 × 48px`) |
+| Tier                   | Height / Dimensions | Font Size | Matched Circular Size   |
+| ---------------------- | ------------------- | --------- | ----------------------- |
+| Small (`sm`)           | `32px`              | `12px`    | `icon-sm` (`32 × 32px`) |
+| Medium (`md`, default) | `40px`              | `14px`    | `icon` (`40 × 40px`)    |
+| Large (`lg`)           | `48px`              | `16px`    | `icon-lg` (`48 × 48px`) |
 
 ## 4. State Matrix & Accessibility Baseline
 

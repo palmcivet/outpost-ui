@@ -13,11 +13,11 @@ description: Cross-framework specification for the 45° concentric diamond struc
 
 When `Indicator` wraps a target control and anchors to a corner (top-right by default), select the offset preset matching the host silhouette so the marker neither floats detached nor overlaps label copy:
 
-| Offset Preset | Host Silhouette | Calibrated Anchor Position |
-| --- | --- | --- |
-| `default` | Small-radius cards, tabs, badges | Outer corner vertex (protruding `4px` past the corner) |
-| `capsule` | Full-pill stadium buttons | Pulled inward along the upper-right shoulder above the concentric icon disc |
-| `circular` | Round icon-only buttons | Tangent to the `45°` arc of the circle |
+| Offset Preset | Host Silhouette                  | Calibrated Anchor Position                                                  |
+| ------------- | -------------------------------- | --------------------------------------------------------------------------- |
+| `default`     | Small-radius cards, tabs, badges | Outer corner vertex (protruding `4px` past the corner)                      |
+| `capsule`     | Full-pill stadium buttons        | Pulled inward along the upper-right shoulder above the concentric icon disc |
+| `circular`    | Round icon-only buttons          | Tangent to the `45°` arc of the circle                                      |
 
 ## 3. Usage Guidelines & Behavioral Contract
 

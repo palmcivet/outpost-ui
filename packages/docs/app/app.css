@@ -8,6 +8,7 @@
 
 @source "./components/**/*.vue";
 @source "./layouts/**/*.vue";
+@source "./pages/**/*.vue";
 @source "../../react/src/components/**/*.tsx";
 @source not "../../react/src/**/*.test.tsx";
 

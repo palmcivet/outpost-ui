@@ -13,13 +13,13 @@ description: Cross-framework specification for SVG icon scale, stroke geometry, 
 
 ## 2. Size Scale & Host Pairing
 
-| Size Tier | Dimensions | Recommended Host Pairing |
-| --- | --- | --- |
-| `xs` | `12 × 12px` | Compact inline tags and auxiliary status markers |
-| `sm` | `14 × 14px` | Small capsules (`32px`), `icon-sm` buttons, and `24px` concentric discs |
+| Size Tier      | Dimensions  | Recommended Host Pairing                                                    |
+| -------------- | ----------- | --------------------------------------------------------------------------- |
+| `xs`           | `12 × 12px` | Compact inline tags and auxiliary status markers                            |
+| `sm`           | `14 × 14px` | Small capsules (`32px`), `icon-sm` buttons, and `24px` concentric discs     |
 | `md` (default) | `16 × 16px` | Medium buttons (`40px`), list action rows, and `28px–36px` concentric discs |
-| `lg` | `20 × 20px` | Large circular buttons (`icon-lg`) and standalone panel header actions |
-| `xl` | `24 × 24px` | Primary navigation entries, empty states, and onboarding feature cards |
+| `lg`           | `20 × 20px` | Large circular buttons (`icon-lg`) and standalone panel header actions      |
+| `xl`           | `24 × 24px` | Primary navigation entries, empty states, and onboarding feature cards      |
 
 ## 3. Tone & Polarity Inheritance
 

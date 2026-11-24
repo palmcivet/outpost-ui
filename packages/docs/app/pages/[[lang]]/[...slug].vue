@@ -112,9 +112,13 @@ const editLink = computed(() =>
             :active="tab.active"
             color="neutral"
             variant="soft"
-            active-class="bg-accented/60 text-highlighted"
-            inactive-class="text-muted hover:text-default"
-            :class="['group', idx > 0 && 'border-l border-muted']"
+            :class="[
+              'group cursor-default',
+              idx > 0 && 'border-l border-muted',
+              tab.active
+                ? 'bg-accented/60 text-highlighted'
+                : 'text-muted hover:text-default',
+            ]"
             :ui="{
               leadingIcon: [
                 'size-3.5 transition-colors',
@@ -132,6 +136,7 @@ const editLink = computed(() =>
           size="sm"
           color="neutral"
           variant="soft"
+          class="cursor-default"
           v-bind="link"
         />
 

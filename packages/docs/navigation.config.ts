@@ -1,12 +1,9 @@
-import type { DOC_LOCALES } from "./i18n.config";
-
-export type DocLocaleCode = (typeof DOC_LOCALES)[number]["code"];
 export type FrameworkSlug = "react" | "vue";
 
 export interface TopNavSectionConfig {
   slug: string;
   icon: string;
-  labels: Record<DocLocaleCode, string>;
+  labelKey: string;
   framework?: {
     slug: FrameworkSlug;
     label: string;
@@ -16,24 +13,18 @@ export interface TopNavSectionConfig {
 
 /**
  * Single source of truth for top-level navigation menu items.
- * Array order strictly controls header menu order (`指南` -> `React 组件` -> `开发文档`).
+ * Array order strictly controls header menu order.
  */
 export const TOP_NAV_SECTIONS: readonly TopNavSectionConfig[] = [
   {
     slug: "guide",
     icon: "i-lucide-book-open",
-    labels: {
-      "zh-cn": "指南",
-      en: "Guide",
-    },
+    labelKey: "nav.guide",
   },
   {
     slug: "react",
     icon: "i-simple-icons-react",
-    labels: {
-      "zh-cn": "React 组件",
-      en: "React Components",
-    },
+    labelKey: "nav.react",
     framework: {
       slug: "react",
       label: "React",
@@ -43,10 +34,7 @@ export const TOP_NAV_SECTIONS: readonly TopNavSectionConfig[] = [
   {
     slug: "vue",
     icon: "i-simple-icons-vuedotjs",
-    labels: {
-      "zh-cn": "Vue 组件",
-      en: "Vue Components",
-    },
+    labelKey: "nav.vue",
     framework: {
       slug: "vue",
       label: "Vue",
@@ -56,10 +44,7 @@ export const TOP_NAV_SECTIONS: readonly TopNavSectionConfig[] = [
   {
     slug: "development",
     icon: "i-lucide-wrench",
-    labels: {
-      "zh-cn": "开发文档",
-      en: "Development",
-    },
+    labelKey: "nav.development",
   },
 ];
 

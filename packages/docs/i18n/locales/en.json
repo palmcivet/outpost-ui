@@ -1,0 +1,16 @@
+{
+  "nav": {
+    "guide": "Guide",
+    "react": "React Components",
+    "vue": "Vue Components",
+    "development": "Development"
+  },
+  "framework": {
+    "select": "Select framework",
+    "planned": "Planned"
+  },
+  "componentDocs": {
+    "implementation": "Implementation",
+    "specification": "Specification"
+  }
+}

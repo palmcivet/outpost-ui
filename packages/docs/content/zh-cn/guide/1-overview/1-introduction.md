@@ -45,25 +45,25 @@ Outpost UI 提供可弹性伸缩、支持无障碍访问的通用 Web 界面原�
 
 组件在演进过程中按以下四个阶段管理预期：
 
-| 状态 | 含义 |
-| --- | --- |
-| **计划中** | 设计意图与分类已确认，尚未进入编码或规范定稿。 |
-| **开发中** | DOM 结构、交互细节或视觉 Token 仍在采样与校准阶段。 |
-| **实验性** | 已可安装试用，但变体命名或边缘交互仍可能随反馈调整。 |
-| **稳定** | 已完成单测、交互演示、中英文组件文档与无障碍验收，可用于常规项目。 |
+| 状态       | 含义                                                               |
+| ---------- | ------------------------------------------------------------------ |
+| **计划中** | 设计意图与分类已确认，尚未进入编码或规范定稿。                     |
+| **开发中** | DOM 结构、交互细节或视觉 Token 仍在采样与校准阶段。                |
+| **实验性** | 已可安装试用，但变体命名或边缘交互仍可能随反馈调整。               |
+| **稳定**   | 已完成单测、交互演示、中英文组件文档与无障碍验收，可用于常规项目。 |
 
 ## 阅读路线
 
 ::card-group
-  :::card{title="快速接入项目" icon="i-simple-icons-react" to="/zh-cn/react/getting-started/installation"}
-  完成 `@outpost-ui/react` 安装与 Tailwind CSS v4 样式配置，查阅组件实现与交互演示。
-  :::
+:::card{title="快速接入项目" icon="i-simple-icons-react" to="/zh-cn/react/getting-started/installation"}
+完成 `@outpost-ui/react` 安装与 Tailwind CSS v4 样式配置，查阅组件实现与交互演示。
+:::
 
-  :::card{title="理解视觉与主题定制" icon="i-lucide-palette" to="/zh-cn/guide/design-system/visual-language"}
-  深入了解双极性工业表面、三层 OKLCH 语义 Token 以及跨框架无障碍契约。
-  :::
+:::card{title="理解视觉与主题定制" icon="i-lucide-palette" to="/zh-cn/guide/design-system/visual-language"}
+深入了解双极性工业表面、三层 OKLCH 语义 Token 以及跨框架无障碍契约。
+:::
 
-  :::card{title="参与组件维护" icon="i-lucide-wrench" to="/zh-cn/development/workflow"}
-  查看新组件演进闭环、命名最小作用域准则以及跨包构建踩坑归档。
-  :::
+:::card{title="参与组件维护" icon="i-lucide-wrench" to="/zh-cn/development/workflow"}
+查看新组件演进闭环、命名最小作用域准则以及跨包构建踩坑归档。
+:::
 ::

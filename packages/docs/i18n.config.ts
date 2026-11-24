@@ -24,6 +24,7 @@ export const NUXT_I18N_LOCALES = DOC_LOCALES.map(
     code,
     name,
     language,
+    file: `${code}.json`,
   }),
 );
 

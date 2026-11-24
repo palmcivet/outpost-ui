@@ -1,6 +1,5 @@
 import type { ContentNavigationItem } from "@nuxt/content";
 import {
-  type DocLocaleCode,
   type FrameworkSlug,
   TOP_NAV_BY_SLUG,
   TOP_NAV_SECTIONS,
@@ -70,7 +69,7 @@ function sectionRoot(path: string): string {
 
 function normalizeRootNavigation(
   raw: ContentNavigationItem[] | null | undefined,
-  localeCode: DocLocaleCode,
+  t: (key: string) => string,
 ): ContentNavigationItem[] | undefined {
   if (!raw?.length) return undefined;
 
@@ -80,7 +79,7 @@ function normalizeRootNavigation(
     const def = TOP_NAV_BY_SLUG.get(slug);
     if (!def) return item;
 
-    const title = def.labels[localeCode];
+    const title = t(def.labelKey);
     const icon = def.icon;
     if (item.title === title && item.icon === icon) return item;
 
@@ -124,6 +123,7 @@ const FRAMEWORK_TABS_KEY = Symbol("docs:framework-tabs");
 interface FrameworkTabsDeps {
   route: ReturnType<typeof useRoute>;
   locale: ReturnType<typeof useDocusI18n>["locale"];
+  t: ReturnType<typeof useDocusI18n>["t"];
   preferredFramework: Ref<FrameworkSlug>;
   navigation: Ref<ContentNavigationItem[] | null | undefined> | undefined;
 }
@@ -131,22 +131,18 @@ interface FrameworkTabsDeps {
 function createFrameworkTabs({
   route,
   locale,
+  t,
   preferredFramework,
   navigation,
 }: FrameworkTabsDeps) {
-  const isZh = computed(() => String(locale.value).startsWith("zh"));
-  const localeCode = computed<DocLocaleCode>(() =>
-    isZh.value ? "zh-cn" : "en",
-  );
-
   // Synchronize Docus's shared `navigation` tree with `TOP_NAV_SECTIONS` so
   // breadcrumbs, mobile bar, and search dialog share the exact same titles,
   // icons, and ordering without scattered root `.navigation.yml` files.
   watch(
-    [() => navigation?.value, localeCode],
-    ([raw, loc]) => {
+    [() => navigation?.value, locale],
+    ([raw]) => {
       if (!navigation) return;
-      const normalized = normalizeRootNavigation(raw, loc);
+      const normalized = normalizeRootNavigation(raw, t);
       if (normalized) {
         navigation.value = normalized;
       }
@@ -256,7 +252,7 @@ function createFrameworkTabs({
         value: meta.slug,
         icon: meta.icon,
         disabled: !available,
-        hint: available ? undefined : isZh.value ? "规划中" : "Planned",
+        hint: available ? undefined : t("framework.planned"),
       };
     }),
   );
@@ -291,7 +287,7 @@ function createFrameworkTabs({
 
       result.push({
         slug: def.slug,
-        label: def.labels[localeCode.value],
+        label: t(def.labelKey),
         icon: def.icon,
         to: getFirstPagePath(section),
         active,
@@ -352,13 +348,13 @@ function createFrameworkTabs({
 
     return [
       {
-        label: isZh.value ? "组件实现" : "Implementation",
+        label: t("componentDocs.implementation"),
         icon: "i-lucide-code-xml",
         to: implPath,
         active: section !== "theme",
       },
       {
-        label: isZh.value ? "设计规范" : "Specification",
+        label: t("componentDocs.specification"),
         icon: "i-lucide-compass",
         to: specPath,
         active: section === "theme",
@@ -367,7 +363,6 @@ function createFrameworkTabs({
   });
 
   return {
-    isZh,
     items,
     isComponentLibrarySection,
     currentFrameworkMeta,
@@ -384,7 +379,7 @@ type FrameworkTabsState = ReturnType<typeof createFrameworkTabs>;
 export function useFrameworkTabs(): FrameworkTabsState {
   const nuxtApp = useNuxtApp();
   const route = useRoute();
-  const { locale } = useDocusI18n();
+  const { locale, t } = useDocusI18n();
   const preferredFramework = useState<FrameworkSlug>(
     "docs:preferred-framework",
     () => "react",
@@ -407,6 +402,7 @@ export function useFrameworkTabs(): FrameworkTabsState {
     createFrameworkTabs({
       route,
       locale,
+      t,
       preferredFramework,
       navigation,
     }),

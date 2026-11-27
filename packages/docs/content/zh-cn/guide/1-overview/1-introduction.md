@@ -63,7 +63,7 @@ Outpost UI 提供可弹性伸缩、支持无障碍访问的通用 Web 界面原�
 深入了解双极性工业表面、三层 OKLCH 语义 Token 以及跨框架无障碍契约。
 :::
 
-:::card{title="参与组件维护" icon="i-lucide-wrench" to="/zh-cn/development/workflow"}
+:::card{title="参与组件维护" icon="i-lucide-wrench" to="/zh-cn/development/pitfalls/theme-and-components"}
 查看新组件演进闭环、命名最小作用域准则以及跨包构建踩坑归档。
 :::
 ::

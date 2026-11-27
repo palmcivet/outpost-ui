@@ -28,7 +28,7 @@ Read Guide
 ::::u-page-card{icon="i-simple-icons-react" title="React Components" description="Installation, Tailwind CSS v4 entrypoints, interactive bilingual demos, and props APIs." to="/en/react/getting-started/installation"}
 ::::
 
-::::u-page-card{icon="i-lucide-wrench" title="Development" description="Component workflow, token and polymorphic rendering pitfalls, and documentation build notes." to="/en/development/workflow"}
+::::u-page-card{icon="i-lucide-wrench" title="Development" description="Modular engineering pitfalls across theme tokens, SSR demo hydration, and Docus navigation." to="/en/development/pitfalls/theme-and-components"}
 ::::
 :::
 ::

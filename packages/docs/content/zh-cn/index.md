@@ -28,7 +28,7 @@ Outpost UI
 ::::u-page-card{icon="i-simple-icons-react" title="React 组件" description="基于 React 19、Tailwind CSS v4 与 CVA 构建，支持同组件独立路径切换组件实现与设计规范。" to="/zh-cn/react/getting-started/installation"}
 ::::
 
-::::u-page-card{icon="i-lucide-wrench" title="开发文档" description="组件演进闭环、命名最小作用域与多态组件实现陷阱，以及文档站构建踩坑归档。" to="/zh-cn/development/workflow"}
+::::u-page-card{icon="i-lucide-wrench" title="开发文档" description="按模块归档的主题与组件实现陷阱、跨框架 SSR 构建链路及 Docus 排版踩坑记录。" to="/zh-cn/development/pitfalls/theme-and-components"}
 ::::
 :::
 ::

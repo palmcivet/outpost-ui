@@ -42,9 +42,9 @@ export function IndicatorVariantsDemo() {
 :::
 ::
 
-## Wrapping Capsule & Circular Controls
+## Wrapping Controls
 
-Dedicated `offset` geometry presets align the diamond marker cleanly to different host silhouettes: `capsule` settles onto the upper-right shoulder of stadium buttons, while `circular` hugs the `45°` tangent of round `size="icon"` buttons. Click the buttons below to toggle unread markers dynamically.
+Use `offset="capsule"` for stadium buttons and `offset="circular"` for round `size="icon"` buttons. Click the buttons below to toggle unread markers.
 
 ::tabs
 :::tabs-item{icon="i-lucide-eye" label="Preview"}
@@ -130,15 +130,15 @@ Defaults to `"top-right"`. Corner anchor when wrapping a child element.
 :::
 
 :::field{name="offset" type='"default" | "capsule" | "circular"'}
-Defaults to `"default"`. Anchor offset preset calibrated for rectangular, capsule, or circular hosts.
+Defaults to `"default"`. Anchor offset preset for rectangular, capsule, or circular hosts.
 :::
 
 :::field{name="show" type="boolean"}
-Defaults to `true`. Controls marker visibility without unmounting wrapped children.
+Defaults to `true`. Toggles marker visibility without unmounting wrapped children.
 :::
 
 :::field{name="pulse" type="boolean"}
-Defaults to `true`. Emits the expanding concentric diamond radar wave (`prefers-reduced-motion` safe).
+Defaults to `true`. Emits the expanding diamond radar wave (`prefers-reduced-motion` safe).
 :::
 
 :::field{name="label" type="string"}

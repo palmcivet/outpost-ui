@@ -42,9 +42,9 @@ export function IndicatorVariantsDemo() {
 :::
 ::
 
-## 包裹挂载（胶囊按钮与侧栏圆钮）
+## 包裹挂载
 
-针对不同轮廓宿主提供 `offset` 几何预设：`capsule` 适配全圆角胶囊右肩（如「收取信用」），`circular` 贴合正圆按钮 `45°` 切线（如侧边导航「公告」）。点击下方按钮可体验未读角标的动态清除与恢复。
+使用 `offset="capsule"` 对齐胶囊按钮右肩，`offset="circular"` 贴合正圆按钮 `45°` 切线。点击下方按钮可切换未读状态。
 
 ::tabs
 :::tabs-item{icon="i-lucide-eye" label="预览"}
@@ -112,30 +112,30 @@ export function IndicatorAttachmentsDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "accent" | "muted"'}
-默认 `"default"`。控制菱形色彩语气（信号橙、信号黄、静默灰）。
+默认 `"default"`。菱形色彩语气（信号橙、信号黄、静默灰）。
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg"'}
-默认 `"md"`。控制实心菱形核心几何尺寸。
+默认 `"md"`。实心菱形核心尺寸。
 :::
 
 :::field{name="placement" type='"top-right" | "top-left" | "bottom-right" | "bottom-left"'}
-默认 `"top-right"`。包裹子元素时的角落挂载方位。
+默认 `"top-right"`。包裹子元素时的挂载角落。
 :::
 
 :::field{name="offset" type='"default" | "capsule" | "circular"'}
-默认 `"default"`。针对小圆角矩形、胶囊按钮与正圆按钮校准的锚点偏移预设。
+默认 `"default"`。针对矩形、胶囊与正圆宿主校准的偏移预设。
 :::
 
 :::field{name="show" type="boolean"}
-默认 `true`。控制提示角标显隐；包裹模式下切换为 `false` 仅隐藏角标自身，不会卸载子元素。
+默认 `true`。切换为 `false` 仅隐藏角标自身，不卸载子元素。
 :::
 
 :::field{name="pulse" type="boolean"}
-默认 `true`。是否播放向外扩散渐隐的同心菱形雷达波纹（自动遵循系统 `prefers-reduced-motion` 偏好）。
+默认 `true`。播放外扩菱形雷达波纹（自动遵循 `prefers-reduced-motion`）。
 :::
 
 :::field{name="label" type="string"}
-读屏状态播报文本；传入时自动标记 `role="status"`。
+读屏状态文本；传入时自动标记 `role="status"`。
 :::
 ::

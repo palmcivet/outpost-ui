@@ -1,6 +1,6 @@
 ---
 title: Icon
-description: Unified SVG icon primitive normalizing dimensions, semantic tones, and accessibility across community icon libraries and built-in industrial glyphs.
+description: Unified SVG icon primitive normalizing dimensions, semantic tones, and accessibility.
 ---
 
 ## Sizes & Tones
@@ -182,26 +182,26 @@ export function IconSearchDemo() {
 
 ::field-group
 :::field{name="icon" type="ComponentType<SVGProps<SVGSVGElement>>"}
-Community (`lucide-react`) or built-in industrial SVG glyph component (`CloseIcon`, `CreditIcon`, `DiamondIcon`).
+Community (`lucide-react`) or built-in SVG glyph component (`CloseIcon`, `CreditIcon`, `DiamondIcon`).
 :::
 
 :::field{name="size" type='"xs" | "sm" | "md" | "lg" | "xl"'}
-Defaults to `"md"`. Controls the icon size scale (`12px` to `24px`).
+Defaults to `"md"`. Icon size scale (`12px`–`24px`).
 :::
 
 :::field{name="tone" type='"current" | "fg" | "muted" | "accent" | "notify"'}
-Defaults to `"current"`. Semantic color binding; inherits parent `currentColor` by default.
+Defaults to `"current"`. Semantic color tone; inherits `currentColor` by default.
 :::
 
 :::field{name="label" type="string"}
-Accessible name; when omitted, `aria-hidden="true"` is applied automatically for decorative rendering.
+Accessible name; sets `aria-hidden="true"` when omitted.
 :::
 
 :::field{name="asChild" type="boolean"}
-Defaults to `false`. Merges size and accessibility attributes onto a single custom `<svg>` child.
+Defaults to `false`. Merges attributes onto a single child `<svg>`.
 :::
 ::
 
 ::tip
-Leave `label` omitted when an icon sits beside visible button or menu text so screen readers do not announce duplicate labels.
+Omit `label` when an icon sits beside visible text to prevent duplicate announcements.
 ::

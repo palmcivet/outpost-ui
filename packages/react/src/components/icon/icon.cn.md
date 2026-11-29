@@ -1,6 +1,6 @@
 ---
 title: Icon
-description: 统一尺寸、色彩语气与无障碍语义的图标原语，集成社区图标库与内置工业几何符号。
+description: 统一尺寸、色彩语气与无障碍语义的图标原语。
 ---
 
 ## 尺寸与语气
@@ -174,26 +174,26 @@ export function IconSearchDemo() {
 
 ::field-group
 :::field{name="icon" type="ComponentType<SVGProps<SVGSVGElement>>"}
-传入 `lucide-react` 图标或组件库内置工业几何符号组件（`CloseIcon`、`CreditIcon`、`DiamondIcon`）。
+`lucide-react` 图标或内置符号组件（`CloseIcon`、`CreditIcon`、`DiamondIcon`）。
 :::
 
 :::field{name="size" type='"xs" | "sm" | "md" | "lg" | "xl"'}
-默认 `"md"`。控制图标像素尺寸阶梯（`12px` 至 `24px`）。
+默认 `"md"`。像素尺寸阶梯（`12px`–`24px`）。
 :::
 
 :::field{name="tone" type='"current" | "fg" | "muted" | "accent" | "notify"'}
-默认 `"current"`。绑定颜色语义，默认跟随父元素 `currentColor` 自动适配表面极性。
+默认 `"current"`。绑定语义前景色，默认继承父级 `currentColor`。
 :::
 
 :::field{name="label" type="string"}
-可读无障碍名称；省略时默认标记 `aria-hidden="true"` 作为纯装饰图形处理。
+可读无障碍名称；省略时默认设置 `aria-hidden="true"`。
 :::
 
 :::field{name="asChild" type="boolean"}
-默认 `false`。将尺寸与无障碍属性合并至单一自定义 `<svg>` 子节点。
+默认 `false`。将尺寸与无障碍属性合并至单一 `<svg>` 子节点。
 :::
 ::
 
 ::tip
-当图标嵌套在已包含可见文案的 `Button` 或菜单项中时，保持 `label` 留空即可避免读屏软件重复播报。
+图标与可见文案并排时，省略 `label` 以避免读屏重复播报。
 ::

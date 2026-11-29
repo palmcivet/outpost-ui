@@ -23,15 +23,12 @@ const COPY = {
       disabled: "未就绪状态",
     },
     anatomy: {
-      lightPanelTitle: "浅色功能面板 · 端接引导线与同心圆徽章",
       blacklist: "黑名单",
       friendRequests: "好友申请",
-      darkHudTitle: "深色 HUD 工具栏 · 极性反转与正圆强调钮",
       claimAll: "全部收取",
       deleteRead: "删除已读",
       favoriteMailLabel: "收藏邮件",
       deleteMail: "删除邮件",
-      indicatorTitle: "组合 Indicator 同心菱形提示（点击按钮切换状态）",
       claimCredits: "收取信用",
       claimedReset: "已收取（点击重置）",
       creditRulesLabel: "信用规则说明",
@@ -57,16 +54,12 @@ const COPY = {
       disabled: "Disabled",
     },
     anatomy: {
-      lightPanelTitle: "Light Panel · Connector Line & Concentric Icon Disc",
       blacklist: "Blacklist",
       friendRequests: "Friend Requests",
-      darkHudTitle: "Dark HUD Toolbar · Polarity Inversion & Circular Accent",
       claimAll: "Claim All",
       deleteRead: "Delete Read",
       favoriteMailLabel: "Favorite mail",
       deleteMail: "Delete Mail",
-      indicatorTitle:
-        "Paired with Indicator Diamond Marker (click button to toggle)",
       claimCredits: "Claim Credits",
       claimedReset: "Claimed (click to reset)",
       creditRulesLabel: "Credit rules",
@@ -130,58 +123,48 @@ export default {
   anatomy: ({ locale = "zh-cn" }) => {
     const t = COPY[locale].anatomy;
     return (
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4">
         <div
           data-theme="light"
-          className="rounded-op-md border border-op-border bg-op-panel p-4 text-op-panel-fg"
+          className="flex flex-wrap items-center gap-4 rounded-op-md border border-op-border bg-op-panel p-4 text-op-panel-fg"
         >
-          <div className="mb-3 text-xs font-medium opacity-75">
-            {t.lightPanelTitle}
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <Button line icon={<Icon icon={UserX} />} className="w-48">
-              {t.blacklist}
-            </Button>
-            <Button line icon={<Icon icon={Menu} />} className="w-48">
-              {t.friendRequests}
-            </Button>
-          </div>
+          <Button line icon={<Icon icon={UserX} />} className="w-48">
+            {t.blacklist}
+          </Button>
+          <Button line icon={<Icon icon={Menu} />} className="w-48">
+            {t.friendRequests}
+          </Button>
         </div>
 
         <div
           data-theme="dark"
-          className="rounded-op-md border border-op-border bg-op-hud p-4 text-op-hud-fg"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-op-md border border-op-border bg-op-hud p-4 text-op-hud-fg"
         >
-          <div className="mb-3 text-xs font-medium opacity-70">
-            {t.darkHudTitle}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="sm" line>
+              {t.claimAll}
+            </Button>
+            <Button size="sm" variant="secondary" line>
+              {t.deleteRead}
+            </Button>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <Button size="sm" line>
-                {t.claimAll}
-              </Button>
-              <Button size="sm" variant="secondary" line>
-                {t.deleteRead}
-              </Button>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button
-                size="icon-sm"
-                variant="primary"
-                aria-label={t.favoriteMailLabel}
-              >
-                <Icon icon={Star} fill="currentColor" />
-              </Button>
-              <Button
-                size="sm"
-                variant="secondary"
-                line
-                icon={<Icon icon={CloseIcon} />}
-                className="w-40"
-              >
-                {t.deleteMail}
-              </Button>
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              size="icon-sm"
+              variant="primary"
+              aria-label={t.favoriteMailLabel}
+            >
+              <Icon icon={Star} fill="currentColor" />
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              line
+              icon={<Icon icon={CloseIcon} />}
+              className="w-40"
+            >
+              {t.deleteMail}
+            </Button>
           </div>
         </div>
 
@@ -189,9 +172,6 @@ export default {
           data-theme="light"
           className="rounded-op-md border border-op-border bg-op-panel p-4 text-op-panel-fg"
         >
-          <div className="mb-3 text-xs font-medium opacity-75">
-            {t.indicatorTitle}
-          </div>
           <CreditNotificationDemo locale={locale} />
         </div>
 

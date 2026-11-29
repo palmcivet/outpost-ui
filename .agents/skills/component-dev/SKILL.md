@@ -1,57 +1,47 @@
 ---
 name: component-dev
-description: End-to-end workflow for adding or updating components and authoring bilingual Docus documentation across packages/theme, packages/react, and packages/vue. Use in development sessions when creating or iterating components, tokens, demos, unit tests, and docs.
+description: End-to-end workflow for adding or updating components, theme tokens, unit tests, interactive demos, and bilingual Docus documentation across packages/theme and framework packages. Use during authoring sessions when creating or iterating components and docs.
 ---
 
 # Component Development & Documentation Workflow
 
-Use this skill during development sessions when adding or updating components, design tokens, interactive demos, and bilingual documentation. (Code and architecture review is performed in a separate session via the `code-review` skill.)
+Use this skill during authoring sessions. Read the repository's specification documents as implementation references, and **do not invoke `code-review` automatically**—review is triggered explicitly by the user (recommended in a separate session).
 
-## Stage 1: Visual Measurement Input
+## Stage 0: Load Authoritative References
 
-1. If a visual measurement skill or analysis report is available in the local workspace (e.g. linked under `.cursor/skills/`), consult its objective color (OKLCH), layer anatomy, and geometric invariant outputs first.
-2. **Strict Repository Boundary**: Never copy reference screenshots into this repository, and never reference external repository names, local mount paths, or screenshot filenames anywhere in code, comments, or docs. High-level prose in user-facing docs may naturally mention that the visual language is inspired by _Arknights: Endfield_, while package scopes and code identifiers stay strictly trademark-free.
+Before writing code or prose, read the canonical specifications instead of guessing conventions:
 
-## Stage 2: Shared Tokens & Cross-Framework Specification (`packages/theme/`)
+- **Tokens & Polarity**: `packages/docs/content/zh-cn/guide/2-design-system/2-tokens.md`
+- **Accessibility & DOM Contract**: `packages/docs/content/zh-cn/guide/2-design-system/3-component-contract.md`
+- **Component, Demo & Test Conventions**: `packages/docs/content/zh-cn/development/1-conventions/1-component-and-testing.md`
+- **ASD-STE100 Authoring & MDC Parity**: `packages/docs/content/zh-cn/development/1-conventions/2-docs-and-authoring.md`
+- **Known Pitfalls (when touching build/SSR/MDC)**: `packages/docs/content/zh-cn/development/2-pitfalls/`
 
-1. **Token-First (`packages/theme/src/tokens.css`)**:
-   - Define all colors, radii, shadows, concentric spacing offsets, animations, and inline SVG textures inside `@theme` under the `--*-op-*` namespace.
-   - Use CSS `light-dark()` for adaptive canvas, surface, border, halo, ghost/link foreground, and focus tokens so controls maintain crisp contrast across both light panels (`[data-theme="light"]`) and dark HUDs (`[data-theme="dark"]`).
-2. **Bilingual Component Specification (`packages/theme/src/components/<name>/<name>.{cn,en}.md`)**:
-   - Document how the component is drawn (layered anatomy, geometric formulas, polarity symmetry, token bindings) and how it is used (variant semantics, size pairing, state matrix, accessibility baseline) in a framework-agnostic manner.
-   - Maintain complete, equivalent Chinese (`.cn.md`) and English (`.en.md`) specifications.
+## Stage 1: Visual Measurement Input (Optional)
 
-## Stage 3: Framework Component Implementation (`packages/react/src/components/<name>/`)
+1. If an external visual measurement skill is linked locally under `.cursor/skills/`, read its OKLCH color, layer anatomy, and geometric invariant outputs first.
+2. Enforce strict repository isolation per `1-component-and-testing.md` (zero copied screenshots or external path/repo references).
 
-1. **Colocated Files**:
-   - Maintain `index.ts`, `<name>.tsx`, `<name>.test.tsx`, `<name>.demo.tsx`, `<name>.cn.md`, and `<name>.en.md`.
-   - Export public symbols in `packages/react/src/index.ts` and register demos in `packages/react/src/demos.ts`.
-2. **Variant & DOM Contract**:
-   - Never use raw color or pixel literals (`#fff`, `12px`, `rgba(...)`, `oklch(...)`, or arbitrary brackets like `h-[42px]`) in component code.
-   - Register any new non-color `@theme` namespaces (`--background-image-op-*`, `--radius-op-*`, `--shadow-op-*`, `--spacing-op-*`) in `packages/react/src/lib/cn.ts` via `extendTailwindMerge` so `cn()` never strips surface colors.
-   - Export both `<Component>` and `<component>Variants` (`cva`), typing props via `ComponentProps<"..."> & VariantProps<typeof ...Variants>`.
-   - Attach `data-slot="<name>"` to the root element and expose primary variants via `data-*` attributes (`data-variant`, `data-size`, etc.).
-   - Follow scope-minimal naming: never prefix exported components, bespoke glyphs (`CloseIcon`, `CreditIcon`, `DiamondIcon`), DOM hooks, or state keys with brand or external IP names.
-3. **Safe Polymorphism (`asChild`)**:
-   - In `asChild` mode (`@radix-ui/react-slot`), never inject `type="button"` onto non-button hosts (`<a>`), and ensure `<Slot>` always receives a single React element child even when optional inner decorations are active.
-   - Keep demo-only icon packages (`lucide-react`) in `devDependencies` and `deps.alwaysBundle` in `packages/react/tsdown.config.ts`.
+## Stage 2: Shared Tokens & Specification (`packages/theme/`)
 
-## Stage 4: Bilingual Documentation & Docus Native Features
+1. Define required `--*-op-*` tokens in `packages/theme/src/tokens.css` following `2-tokens.md`.
+2. Author or update bilingual cross-framework specifications in `packages/theme/src/components/<name>/<name>.{cn,en}.md` (geometry, formulas, token bindings, variants, sizes, state matrix, and accessibility).
 
-1. **Route & Language Parity**:
-   - Every document owns a distinct, query-string-free path (`/zh-cn/react/components/<name>`, `/zh-cn/theme/components/<name>`).
-   - Component usage docs, API reference, and design specifications must be authored in full for both Chinese (`.cn.md`) and English (`.en.md`).
-2. **Maximize Docus & Nuxt UI MDC Capabilities**:
-   - **Preview / Code Tabs**: Wrap every interactive demo in `::tabs` with `:::tabs-item{icon="i-lucide-eye" label="预览" | "Preview"}` (`::::react-demo{demo="<name>/<key>"}`) and `:::tabs-item{icon="i-lucide-code" label="代码" | "Code"}`. The TSX code block must match the actual structure, props, and interactive state rendered by `*.demo.tsx` 1-to-1.
-   - **Props API**: Use `::field-group` and `::field{name="..." type="..."}` rather than hand-rolled tables for component props.
-   - **Code Groups & Filenames**: Use `::code-group{sync="pm"}` for package manager commands and attach `[filename]` headers to standalone code blocks.
-   - **Callouts, Steps & Keys**: Use `::steps` for sequential workflows, `::note` / `::tip` / `::warning` for callouts, and `:kbd{value="Tab"}` for keyboard keys (never use unparsed `$$...$$` math blocks).
-   - **Top-Level MDC Formatting**: Write MDC block colons (`::`, `:::`, `::::`) flush-left with inline attributes (`{key="value"}`) so `biome format` formats Markdown cleanly without escaping.
+## Stage 3: Framework Implementation (`packages/<framework>/src/components/<name>/`)
 
-## Stage 5: Pre-Handoff Verification
+1. Create or update colocated `index.ts`, `<name>.tsx`, `<name>.test.tsx`, `<name>.demo.tsx`, `<name>.cn.md`, and `<name>.en.md`, and register exports in package `src/index.ts` and `src/demos.ts`.
+2. Follow all variant, `extendTailwindMerge`, polymorphic, bilingual `COPY[locale]` demo, SSR bundling (`tsdown.config.ts`), and non-brittle unit test rules defined in `3-component-contract.md` and `1-component-and-testing.md`.
 
-Before concluding the development session and handing off to a separate review session, run:
+## Stage 4: Bilingual Documentation (`*.{cn,en}.md`)
+
+1. Author `.cn.md` and `.en.md` following the ASD-STE100, layout-first, flush-left MDC, and structural 1-to-1 demo parity rules in `2-docs-and-authoring.md`.
+
+## Stage 5: Pre-Handoff Gate
+
+1. Run the workspace verification pipeline and resolve any failures:
 
 ```bash
 pnpm format && pnpm lint && pnpm test && pnpm check && pnpm build
 ```
+
+2. Stop after handoff—do not auto-run a review pass. Remind the user they can explicitly run `/code-review` in a fresh session when ready.

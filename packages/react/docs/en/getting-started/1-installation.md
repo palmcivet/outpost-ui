@@ -13,8 +13,6 @@ description: Install and configure Outpost UI in a React project.
 
 ## Install the Package
 
-Install `@outpost-ui/react` with your preferred package manager (optionally pair with `lucide-react` for general functional icons):
-
 ::code-group{sync="pm"}
 
 ```bash [pnpm]
@@ -37,24 +35,16 @@ bun add @outpost-ui/react
 
 ## Import Styles
 
-Component styles are built on Tailwind CSS v4 and bundle `@outpost-ui/theme` semantic tokens, polarity rules, and `@source` class scanning directives out of the box:
-
 ```css [app.css]
 @import "tailwindcss";
 @import "@outpost-ui/react/styles.css";
 ```
 
 ::tip
-If your host shell already imports `tailwindcss` separately and only needs design variables plus `[data-theme]` polarity helpers, load the standalone theme stylesheet instead:
-
-```css [theme.css]
-@import "@outpost-ui/theme/styles.css";
-```
+If your host already imports `tailwindcss`, import `@import "@outpost-ui/theme/styles.css";` for standalone tokens and `[data-theme]` rules.
 ::
 
 ## Usage
-
-Import and compose primitives directly in your React components:
 
 ```tsx [App.tsx]
 import { Button, Icon, Indicator } from "@outpost-ui/react";

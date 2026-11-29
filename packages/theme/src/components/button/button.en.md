@@ -32,11 +32,11 @@ Keep the `2px` halo clearance truly transparent so underlying surfaces show thro
 **Three-way concentric inset**: The trailing circular disc maintains equal top, bottom, and right clearance: `inset = (H - D) / 2`.
 ::
 
-| Tier | Capsule Height `H` | Disc Diameter `D` | Clearance `inset`                  | Polarity Inversion                             |
-| ---- | ------------------ | ----------------- | ---------------------------------- | ---------------------------------------------- |
-| `sm` | `32px`             | `24px`            | `4px` (`--spacing-op-cap-sm: 3px`) | `default`: charcoal disc + porcelain glyph     |
-| `md` | `40px`             | `28px`            | `6px` (`--spacing-op-cap-md: 5px`) | `secondary`: porcelain disc + charcoal glyph   |
-| `lg` | `48px`             | `36px`            | `6px` (`--spacing-op-cap-md: 5px`) | `primary`: charcoal disc + signal-yellow glyph |
+| Tier | Capsule Height `H` | Disc Diameter `D` | Clearance `inset`                   | Polarity Inversion                             |
+| ---- | ------------------ | ----------------- | ----------------------------------- | ---------------------------------------------- |
+| `sm` | `32px`             | `24px`            | `4px` (`3px` padding inside border) | `default`: charcoal disc + porcelain glyph     |
+| `md` | `40px`             | `28px`            | `6px` (`5px` padding inside border) | `secondary`: porcelain disc + charcoal glyph   |
+| `lg` | `48px`             | `36px`            | `6px` (`5px` padding inside border) | `primary`: charcoal disc + signal-yellow glyph |
 
 ## Variant Semantics & Design Origin
 

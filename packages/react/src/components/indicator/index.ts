@@ -1,6 +1,8 @@
 export {
   Indicator,
+  type IndicatorOffset,
+  type IndicatorPlacement,
   type IndicatorProps,
-  indicatorAnchorVariants,
-  indicatorVariants,
+  type IndicatorSize,
+  type IndicatorVariant,
 } from "./indicator";

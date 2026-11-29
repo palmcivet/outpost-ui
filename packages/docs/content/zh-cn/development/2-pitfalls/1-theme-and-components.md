@@ -1,21 +1,21 @@
 ---
 title: 主题与组件实现
-description: 语义 Token、tailwind-merge 命名空间、多态渲染、Tailwind v4 扫描与最小命名作用域踩坑记录。
+description: 语义 Token、@layer components 特异性纪律、多态渲染与最小命名作用域踩坑记录。
 ---
 
-## 变体混入裸值导致主题失控
+## 组件样式混入裸色值导致主题极性失控
 
-- **现象**：组件在亮暗切换或全局调色时出现色差与圆角不一致。
-- **根因**：在 `cva` 中写死了 `#fff`、`12px`、`rgba(...)` 或任意值方括号，绕过了语义 Token。
-- **解决方式**：先在 `packages/theme/src/tokens.css` 的 `@theme` 定义 `--*-op-*` 变量，再通过语义工具类（`bg-op-surface`、`rounded-op-pill`）引用。
-- **验证点**：检索 `src/components/`，确认零裸色值与零像素方括号。
+- **现象**：组件在亮暗切换或局部 `[data-theme]` 嵌套时出现色差与圆角不一致。
+- **根因**：在样式中写死了 `#fff`、`rgba(...)` 或裸 `oklch(...)` 字面量，绕过了语义 Token。
+- **解决方式**：先在 `packages/theme/src/tokens.css` 的 `@theme` 定义 `--*-op-*` 变量（极性切换统一走 `light-dark()`），再由 `packages/theme/src/components/<name>/<name>.css` 引用。
+- **验证点**：检索 `packages/theme/src/components/` 与 `packages/*/src/components/`，确认零裸色值与零任意值方括号。
 
-## `tailwind-merge` 将背景纹理误判为背景色并吞掉底色
+## `@layer components` 复合选择器特异性压制焦点环或触发降序告警
 
-- **现象**：同时声明 `"bg-op-porcelain bg-op-topo-light"` 时，按钮静态底色完全透明，仅悬停时才出现底色。
-- **根因**：默认 `twMerge` 将非渐变 `bg-*` 一律归入 `bg-color` 冲突组，后面的 `bg-op-topo-light` 会剔除前面的 `bg-op-porcelain`。
-- **解决方式**：在 `packages/react/src/lib/cn.ts` 中通过 `extendTailwindMerge` 显式注册 `bg-image`、`radius`、`shadow`、`spacing` 自定义组。
-- **验证点**：单测按空白切分 `class` 词元，断言 `bg-op-porcelain` 与 `bg-op-topo-light` 同时保留。
+- **现象**：带外轮廓（`data-halo="true"`）的按钮在键盘聚焦并同时悬停时，`:hover` 外环颜色覆盖了 `:focus-visible` 高对比焦点环，或触发 Biome `noDescendingSpecificity` 报错。
+- **根因**：`[data-slot="button"][data-halo="true"]:hover`（特异性 `0,3,0`）高于后续的 `[data-slot="button"]:focus-visible`（特异性 `0,2,0`）。
+- **解决方式**：辅助布尔钩子统一包裹 `:where([data-halo="true"])` 保持零额外特异性，并将 `:focus-visible` 置于 `:hover` 之后；同时所有组件规则统一包裹在 `@layer components` 内，使业务侧传入的 `@layer utilities` 工具类无需 `tailwind-merge` 即可天然覆盖默认样式。
+- **验证点**：`pnpm lint` 零 CSS 特异性告警，且 `:focus-visible` 在悬停态下始终保持 `2px` `--color-op-focus` 焦点环。
 
 ## `asChild` 多态模式污染 `<a>` 宿主
 
@@ -36,26 +36,12 @@ return (
 
 - **验证点**：单测同时断言默认 `<button>` 含 `type="button"`、`asChild` 包裹 `<a>` 不含 `type`。
 
-## Tailwind CSS v4 消费端丢失组件工具类
+## 样式逻辑滞留特定框架包导致跨框架重复抄写
 
-- **现象**：外部项目引入 `@outpost-ui/react/styles.css` 后，Token 存在但组件布局类未生成。
-- **根因**：Tailwind v4 默认忽略 `node_modules`，不会自动扫描编译后的 `.js` 产物。
-- **解决方式**：在 `packages/react/src/styles.css` 保留相对 `dist/` 生效的 `@source` 指令：
-
-```css [packages/react/src/styles.css]
-@import "./tokens.css";
-@import "./base.css";
-@source "./**/*.js";
-```
-
-- **验证点**：检查 `dist/styles.css` 含 `@source "./**/*.js";`。
-
-## 测试耦合内部原子类名顺序
-
-- **现象**：仅调整工具类顺序，单测或外部样式覆盖即失效。
-- **根因**：断言直接匹配了完整 `className` 字符串。
-- **解决方式**：根元素固定标记 `data-slot="<name>"`，关键变体映射为 `data-variant`、`data-size`、`data-halo`。
-- **验证点**：单测通过 `data-slot`、`data-*` 或词元集合断言。
+- **现象**：新增框架包（如 `vue` 或 `nsh`）时，不得不把上百行变体类名、同心收口内距与 `12` 宫格锚点矩阵逐字复制一遍，且 `data-variant` 单测无法发现漏写的样式类。
+- **根因**：几何公式与状态矩阵写在特定框架的 JS 运行时（如 `cva`）内，而非绑定在 DOM 契约上。
+- **解决方式**：将全部绘制规则收敛至 `packages/theme/src/components/<name>/<name>.css`（`@layer components`），直接由 `data-slot`、`data-variant`、`data-size` 与原生 HTML/ARIA 属性驱动；各框架包仅输出语义 DOM 结构。
+- **验证点**：框架包 `src/components/` 零工具类拼接逻辑，单测验证 `data-slot` / `data-*` 与主题 CSS 契约一一对应。
 
 ## 在模块或属性层级硬编码品牌前缀
 
@@ -64,4 +50,4 @@ return (
 - **解决方式**：遵循**命名最小作用域原则**：
   - **仅全局扁平层加前缀**：npm 包作用域（`@outpost-ui/*`）与 CSS `@theme` 变量/动画（`--*-op-*`）。
   - **模块与属性层不加前缀**：组件与图形按职责命名（`Button`、`CloseIcon`、`CreditIcon`、`DiamondIcon`）；局部极性用 `[data-theme="light" | "dark"]`；演示直接组合标准 Tailwind 工具类。
-- **验证点**：检索 `packages/react/src` 导出符号与 DOM 属性，确认除 `op-*` 样式类外零品牌前缀。
+- **验证点**：检索框架包导出符号与 DOM 属性，确认除 `op-*` 样式类外零品牌前缀。

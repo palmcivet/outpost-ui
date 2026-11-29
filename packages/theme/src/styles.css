@@ -1,2 +1,5 @@
 @import "./tokens.css";
 @import "./base.css";
+@import "./components/icon/icon.css";
+@import "./components/button/button.css";
+@import "./components/indicator/indicator.css";

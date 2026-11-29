@@ -1,65 +1,34 @@
 import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ComponentType, SVGProps } from "react";
-import { cn } from "@/lib/cn";
 
-export const iconVariants = cva(
-  "inline-block shrink-0 select-none align-middle",
-  {
-    variants: {
-      size: {
-        xs: "size-3",
-        sm: "size-3.5",
-        md: "size-4",
-        lg: "size-5",
-        xl: "size-6",
-      },
-      tone: {
-        current: "text-current",
-        fg: "text-op-fg",
-        muted: "text-op-fg-muted",
-        accent: "text-op-accent",
-        notify: "text-op-notify",
-      },
-    },
-    defaultVariants: {
-      size: "md",
-      tone: "current",
-    },
-  },
-);
+export type IconSize = "xs" | "sm" | "md" | "lg" | "xl";
+
+export type IconTone = "current" | "fg" | "muted" | "accent" | "notify";
 
 export type IconGlyph = ComponentType<SVGProps<SVGSVGElement>>;
 
-export type IconProps = ComponentProps<"svg"> &
-  VariantProps<typeof iconVariants> & {
-    /** Community or built-in SVG icon component (e.g. from `lucide-react`). */
-    icon?: IconGlyph;
-    /** Accessible name. Omit for decorative icons to keep `aria-hidden="true"`. */
-    label?: string;
-    /** Merge icon classes and accessibility attributes onto a single SVG child. */
-    asChild?: boolean;
-  };
+export type IconProps = ComponentProps<"svg"> & {
+  /** Community or built-in SVG icon component (e.g. from `lucide-react`). */
+  icon?: IconGlyph;
+  size?: IconSize;
+  tone?: IconTone;
+  /** Accessible name. Omit for decorative icons to keep `aria-hidden="true"`. */
+  label?: string;
+  /** Merge icon attributes onto a single SVG child. */
+  asChild?: boolean;
+};
 
 const SvgSlot = Slot as unknown as ComponentType<ComponentProps<"svg">>;
 
 export function Icon({
   icon: IconComponent,
-  size,
-  tone,
+  size = "md",
+  tone = "current",
   label,
   asChild = false,
-  className,
   children,
   ...props
 }: IconProps) {
-  const resolvedSize = size ?? "md";
-  const resolvedTone = tone ?? "current";
-  const classes = cn(
-    iconVariants({ size: resolvedSize, tone: resolvedTone }),
-    className,
-  );
-
   const a11yProps = label
     ? ({
         role: "img",
@@ -75,9 +44,8 @@ export function Icon({
     return (
       <SvgSlot
         data-slot="icon"
-        data-size={resolvedSize}
-        data-tone={resolvedTone}
-        className={classes}
+        data-size={size}
+        data-tone={tone}
         {...a11yProps}
         {...props}
       >
@@ -90,9 +58,8 @@ export function Icon({
     return (
       <IconComponent
         data-slot="icon"
-        data-size={resolvedSize}
-        data-tone={resolvedTone}
-        className={classes}
+        data-size={size}
+        data-tone={tone}
         {...a11yProps}
         {...props}
       />
@@ -112,9 +79,8 @@ export function Icon({
       aria-hidden={label ? undefined : (props["aria-hidden"] ?? true)}
       focusable={label ? undefined : "false"}
       data-slot="icon"
-      data-size={resolvedSize}
-      data-tone={resolvedTone}
-      className={classes}
+      data-size={size}
+      data-tone={tone}
       {...props}
     >
       {children}

@@ -111,10 +111,6 @@
   --radius-op-lg: 0.5rem;
   --radius-op-pill: 9999px;
 
-  /* Concentric capsule right-cap insets: (H - D) / 2 minus 1px border */
-  --spacing-op-cap-sm: 0.1875rem;
-  --spacing-op-cap-md: 0.3125rem;
-
   /* Tactile inner-highlight bevel + elevation shadows */
   --shadow-op-btn-light:
     inset 0 1px 0 oklch(1 0 0 / 0.95), 0 3px 10px oklch(0 0 0 / 0.18);

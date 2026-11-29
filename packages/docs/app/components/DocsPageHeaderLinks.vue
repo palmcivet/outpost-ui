@@ -4,23 +4,14 @@ const requestUrl = useRequestURL();
 const runtimeConfig = useRuntimeConfig();
 const { t } = useDocusI18n();
 
-const appBaseURL = runtimeConfig.app?.baseURL || "/";
-const rawPrefix =
+const basePrefix = (runtimeConfig.app?.baseURL || "/").replace(/\/+$/, "");
+const rawPrefix = (
   (runtimeConfig.public.agentDiscovery as { rawPrefix?: string } | undefined)
-    ?.rawPrefix || "/raw";
+    ?.rawPrefix || "/raw"
+).replace(/\/+$/, "");
 
-function joinPath(...segments: string[]): string {
-  const joined = segments
-    .filter(Boolean)
-    .join("/")
-    .replace(/\/+/g, "/");
-  return joined.startsWith("/") ? joined : `/${joined}`;
-}
-
-const rawPath = computed(() => `${joinPath(rawPrefix, route.path)}.md`);
-const markdownLink = computed(
-  () => `${requestUrl.origin}${joinPath(appBaseURL, rawPath.value)}`,
-);
+const rawUrl = computed(() => `${basePrefix}${rawPrefix}${route.path}.md`);
+const markdownLink = computed(() => `${requestUrl.origin}${rawUrl.value}`);
 
 const copied = ref(false);
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
@@ -69,7 +60,7 @@ const items = computed(() => [
 ]);
 
 async function copyPage() {
-  const page = await $fetch<string>(rawPath.value);
+  const page = await $fetch<string>(rawUrl.value);
   await writeClipboard(page);
 }
 </script>

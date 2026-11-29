@@ -12,7 +12,7 @@ describe("Icon", () => {
     expect(html).toContain('data-size="md"');
     expect(html).toContain('data-tone="current"');
     expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain("size-4");
+    expect(html).toContain('focusable="false"');
   });
 
   it("exposes role=img and aria-label when label is provided", () => {
@@ -27,8 +27,8 @@ describe("Icon", () => {
     expect(html).toContain('role="img"');
     expect(html).toContain('aria-label="关闭面板"');
     expect(html).not.toContain('aria-hidden="true"');
-    expect(html).toContain("size-5");
-    expect(html).toContain("text-op-notify");
+    expect(html).toContain('data-size="lg"');
+    expect(html).toContain('data-tone="notify"');
   });
 
   it("supports asChild and raw SVG path children", () => {
@@ -41,7 +41,7 @@ describe("Icon", () => {
     );
     expect(slotted).toContain('data-slot="icon"');
     expect(slotted).toContain('data-custom="1"');
-    expect(slotted).toContain("size-6");
+    expect(slotted).toContain('data-size="xl"');
 
     const raw = renderToStaticMarkup(
       createElement(
@@ -51,6 +51,6 @@ describe("Icon", () => {
       ),
     );
     expect(raw).toContain("<path");
-    expect(raw).toContain("size-3.5");
+    expect(raw).toContain('data-size="sm"');
   });
 });

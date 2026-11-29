@@ -41,7 +41,7 @@ bun add @outpost-ui/react
 ```
 
 ::tip
-若宿主已单独引入 `tailwindcss`，只需加载设计变量与 `[data-theme]` 极性规则，可改为引入 `@import "@outpost-ui/theme/styles.css";`。
+`@outpost-ui/react/styles.css` 等价重导出了 `@outpost-ui/theme/styles.css`（包含全部 `--*-op-*` 变量、`[data-theme]` 极性规则与 `@layer components` 组件契约样式），多框架混用时只需引入一次。
 ::
 
 ## 使用组件

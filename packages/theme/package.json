@@ -10,6 +10,7 @@
     "src"
   ],
   "exports": {
+    "./components/*/*.css": "./src/components/*/*.css",
     "./tokens.css": "./src/tokens.css",
     "./base.css": "./src/base.css",
     "./styles.css": "./src/styles.css",

@@ -12,11 +12,11 @@ export interface DemoProps {
 export type DemoRenderer = (props: DemoProps) => ReactNode;
 export type ComponentDemos = Record<string, DemoRenderer>;
 
-const componentDemos: Record<string, ComponentDemos> = {
+const componentDemos = {
   button: buttonDemos,
   icon: iconDemos,
   indicator: indicatorDemos,
-};
+} satisfies Record<string, ComponentDemos>;
 
 /**
  * React component demos consumed by the documentation site.
@@ -32,5 +32,3 @@ export const demoRegistry: Record<string, DemoRenderer> = Object.fromEntries(
     ]),
   ),
 );
-
-export type DemoKey = keyof typeof demoRegistry;

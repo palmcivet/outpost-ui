@@ -23,10 +23,10 @@ Read the repository's single-source specification documents to ground every chec
 
 Audit all touched files against the loaded baselines across four dimensions:
 
-1. **Accessibility & Polymorphic Contract** (`3-component-contract.md`): Semantic primitives, keyboard loop, `:focus-visible` contrast, non-text/status labeling, `motion-reduce:hidden`, polymorphic host safety, and `data-slot` / `data-*` hooks.
+1. **Accessibility & Polymorphic Contract** (`3-component-contract.md`): Semantic primitives, keyboard loop, `:focus-visible` contrast, non-text/status labeling, `prefers-reduced-motion: reduce` handling, polymorphic host safety, and `data-slot` / `data-*` hooks.
 2. **Docs Site Shell & SSR Determinism** (`2-docs-and-authoring.md` §4 & `2-pitfalls/`): Deterministic SSR state/singletons, lifecycle cleanup of timers and imperative roots, single-source config (`navigation.config.ts`, `useGitHubConfig()`), and restraint on custom Docus overrides.
 3. **ASD-STE100 Clarity, Scope Metadata & Demo Parity** (`2-docs-and-authoring.md`): Matching `scope` (`"atomic" | "domain"`) frontmatter across theme and framework `.cn.md` / `.en.md` files, `:origin-badge{origin="..."}` badges restricted to design-system guides and `packages/theme/` specifications (keeping implementation demos and `::field` APIs badge-free), zero hardcoded numeric prefixes (`1.`, `1.1`) in Markdown headings, zero filler prose under headings or redundant demo banners, scannable STE100 structure (`::field` starting with default value in `1–2` sentences), flush-left MDC syntax, `.cn.md` / `.en.md` completeness, and structural 1-to-1 parity between live demos and Markdown code blocks.
-4. **Token Purity, De-duplication & Test Resilience** (`2-tokens.md` & `1-component-and-testing.md`): Zero raw literals or arbitrary brackets, complete `extendTailwindMerge` registration, scope-minimal naming, icon primitive reuse, dead-code removal, and non-brittle unit tests.
+4. **Token Purity, CSS Contract & Test Resilience** (`2-tokens.md` & `1-component-and-testing.md`): Zero raw color literals or arbitrary brackets, component drawing rules consolidated in `packages/theme/src/components/<name>/<name>.css` under `@layer components`, scope-minimal naming, icon primitive reuse, dead-code removal, and non-brittle unit tests.
 
 ## Step 3: Report, Remediate & Verify
 

@@ -1,13 +1,15 @@
 import type { ContentNavigationItem } from "@nuxt/content";
 import {
+  COMPONENT_LIBRARY_SECTIONS,
+  DEFAULT_FRAMEWORK_META,
+  FRAMEWORK_SECTIONS,
   type FrameworkSlug,
+  isFrameworkSlug,
   TOP_NAV_BY_SLUG,
   TOP_NAV_SECTIONS,
 } from "../../navigation.config";
 
 export type { FrameworkSlug };
-
-export type ComponentScope = "atomic" | "domain";
 
 export interface FrameworkTabItem {
   label: string;
@@ -17,36 +19,7 @@ export interface FrameworkTabItem {
   hint?: string;
 }
 
-const FRAMEWORK_SECTIONS = TOP_NAV_SECTIONS.flatMap((section) =>
-  section.framework
-    ? [
-        {
-          slug: section.framework.slug,
-          label: section.framework.label,
-          packageName: section.framework.packageName,
-          icon: section.icon,
-        },
-      ]
-    : [],
-);
-
-const DEFAULT_FRAMEWORK_META = {
-  slug: "react" as FrameworkSlug,
-  label: "React",
-  packageName: "@outpost-ui/react",
-  icon: "i-simple-icons-react",
-};
-
-const FRAMEWORK_SLUGS = new Set<string>(
-  FRAMEWORK_SECTIONS.map((section) => section.slug),
-);
-
-const COMPONENT_LIBRARY_SECTIONS = new Set<string>([
-  ...FRAMEWORK_SLUGS,
-  "theme",
-]);
-
-const TOP_SECTION_ORDER_INDEX = new Map(
+const TOP_SECTION_ORDER_INDEX = new Map<string, number>(
   TOP_NAV_SECTIONS.map((section, index) => [section.slug, index]),
 );
 
@@ -237,7 +210,7 @@ function createFrameworkTabs({
   watch(
     currentSectionSlug,
     (slug) => {
-      if (slug === "react" || slug === "vue") {
+      if (isFrameworkSlug(slug)) {
         preferredFramework.value = slug;
       }
     },
@@ -273,17 +246,25 @@ function createFrameworkTabs({
 
   const frameworkSections = computed(() =>
     rawSections.value.filter((item) =>
-      FRAMEWORK_SLUGS.has(extractSectionSlug(item.path)),
+      isFrameworkSlug(extractSectionSlug(item.path)),
     ),
   );
 
   const activeFrameworkSlug = computed<FrameworkSlug>(() => {
     const slug = currentSectionSlug.value;
-    if (slug === "react" || slug === "vue") return slug;
+    if (isFrameworkSlug(slug)) return slug;
+
     const hasPreferred = frameworkSections.value.some(
       (item) => extractSectionSlug(item.path) === preferredFramework.value,
     );
-    return hasPreferred ? preferredFramework.value : "react";
+    if (hasPreferred) return preferredFramework.value;
+
+    const firstAvailable = extractSectionSlug(
+      frameworkSections.value[0]?.path ?? "",
+    );
+    return isFrameworkSlug(firstAvailable)
+      ? firstAvailable
+      : DEFAULT_FRAMEWORK_META.slug;
   });
 
   const activeFrameworkSection = computed(
@@ -304,9 +285,8 @@ function createFrameworkTabs({
   );
 
   /**
-   * Project the current route onto `targetFramework` (`react` | `vue`) using
-   * real paths only. Returns `undefined` when the framework package has not
-   * been added to the workspace yet.
+   * Project the current route onto `targetSlug` using real paths only.
+   * Returns `undefined` when the framework package has not been added yet.
    */
   function resolveFrameworkTarget(
     targetSlug: FrameworkSlug,
@@ -340,7 +320,7 @@ function createFrameworkTabs({
   );
 
   function selectFramework(slug: string) {
-    if (slug !== "react" && slug !== "vue") return;
+    if (!isFrameworkSlug(slug)) return;
     const target = resolveFrameworkTarget(slug);
     if (!target) return;
     preferredFramework.value = slug;
@@ -359,7 +339,7 @@ function createFrameworkTabs({
       const section = sectionBySlug.value.get(def.slug);
       if (!section) continue;
 
-      const isFramework = Boolean(def.framework);
+      const isFramework = "frameworkLabel" in def;
       const active =
         route.path === section.path ||
         route.path.startsWith(`${section.path}/`) ||
@@ -406,22 +386,23 @@ function createFrameworkTabs({
   });
 
   /**
-   * Component-level path pair when on a component route.
+   * Component-level path pair when on any framework or theme component route.
    */
   const componentDocTabs = computed(() => {
-    const match = route.path.match(
-      /^\/([^/]+)\/(react|vue|theme)\/components\/([^/]+)$/,
-    );
+    const match = route.path.match(/^\/([^/]+)\/([^/]+)\/components\/([^/]+)$/);
     if (!match?.[1] || !match[2] || !match[3]) return undefined;
 
     const [, loc, section, compSlug] = match;
-    const preferredImpl = `/${loc}/${activeFrameworkSlug.value}/components/${compSlug}`;
-    const fallbackReactImpl = `/${loc}/react/components/${compSlug}`;
-    const implPath = knownPaths.value.has(preferredImpl)
-      ? preferredImpl
-      : knownPaths.value.has(fallbackReactImpl)
-        ? fallbackReactImpl
-        : undefined;
+    if (!COMPONENT_LIBRARY_SECTIONS.has(section)) return undefined;
+
+    const candidateFrameworks = new Set<FrameworkSlug>([
+      activeFrameworkSlug.value,
+      ...FRAMEWORK_SECTIONS.map((fw) => fw.slug),
+    ]);
+    const implPath = Array.from(
+      candidateFrameworks,
+      (fwSlug) => `/${loc}/${fwSlug}/components/${compSlug}`,
+    ).find((candidate) => knownPaths.value.has(candidate));
 
     const specPath = `/${loc}/theme/components/${compSlug}`;
     const hasSpec = knownPaths.value.has(specPath);
@@ -464,7 +445,7 @@ export function useFrameworkTabs(): FrameworkTabsState {
   const { locale, t } = useDocusI18n();
   const preferredFramework = useState<FrameworkSlug>(
     "docs:preferred-framework",
-    () => "react",
+    () => DEFAULT_FRAMEWORK_META.slug,
   );
 
   const store = nuxtApp as unknown as Record<

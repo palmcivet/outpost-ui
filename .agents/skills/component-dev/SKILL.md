@@ -22,16 +22,16 @@ Before writing code or prose, read the canonical specifications instead of guess
 1. If an external visual measurement skill is linked locally under `.cursor/skills/`, read its OKLCH color, layer anatomy, and geometric invariant outputs first.
 2. Enforce strict repository isolation per `1-component-and-testing.md` (zero copied screenshots or external path/repo references).
 
-## Stage 2: Shared Tokens & Specification (`packages/theme/`)
+## Stage 2: Shared Tokens, Contract CSS & Specification (`packages/theme/`)
 
 1. Determine the component's granularity (`scope: "atomic" | "domain"`) and variant-level design origins (`Game Canon`, `Extrapolated`, `Web Utility`) per `3-component-contract.md`.
-2. Define required `--*-op-*` tokens in `packages/theme/src/tokens.css` following `2-tokens.md`.
+2. Define required `--*-op-*` tokens in `packages/theme/src/tokens.css` following `2-tokens.md`, author the framework-agnostic `@layer components` stylesheet in `packages/theme/src/components/<name>/<name>.css` keyed strictly on `[data-slot]` / `data-*` / native HTML & ARIA states, and import it from `packages/theme/src/styles.css`.
 3. Author or update bilingual cross-framework specifications in `packages/theme/src/components/<name>/<name>.{cn,en}.md` (including `scope` in frontmatter, unnumbered headings, geometry, formulas, token bindings, `:origin-badge{origin="canon" | "extrapolated" | "web-utility"}` in specification origin tables/lists, sizes, state matrix, and accessibility).
 
 ## Stage 3: Framework Implementation (`packages/<framework>/src/components/<name>/`)
 
 1. Create or update colocated `index.ts`, `<name>.tsx`, `<name>.test.tsx`, `<name>.demo.tsx`, `<name>.cn.md`, and `<name>.en.md`, and register flat, tree-shakeable exports in package `src/index.ts` and `src/demos.ts` (both `atomic` and `domain` components share the flat `src/components/<name>/` directory and `src/index.ts` entrypoint).
-2. Follow all variant, `extendTailwindMerge`, polymorphic, bilingual `COPY[locale]` demo, SSR bundling (`tsdown.config.ts`), and non-brittle unit test rules defined in `3-component-contract.md` and `1-component-and-testing.md`.
+2. Keep framework components as thin semantic DOM + ARIA adapters emitting `data-slot` / `data-*` hooks (zero duplicated utility recipes, `cva`, or `tailwind-merge`), and follow all polymorphic, bilingual `COPY[locale]` demo, SSR bundling (`tsdown.config.ts`), and non-brittle unit test rules defined in `3-component-contract.md` and `1-component-and-testing.md`.
 
 ## Stage 4: Bilingual Documentation (`*.{cn,en}.md`)
 

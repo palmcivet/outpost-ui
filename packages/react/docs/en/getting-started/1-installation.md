@@ -41,7 +41,7 @@ bun add @outpost-ui/react
 ```
 
 ::tip
-If your host already imports `tailwindcss`, import `@import "@outpost-ui/theme/styles.css";` for standalone tokens and `[data-theme]` rules.
+`@outpost-ui/react/styles.css` re-exports `@outpost-ui/theme/styles.css` (`--*-op-*` tokens, `[data-theme]` polarity scopes, and `@layer components` contract styles) — import either entrypoint once per app.
 ::
 
 ## Usage

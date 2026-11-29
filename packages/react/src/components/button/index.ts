@@ -1,6 +1,6 @@
 export {
   Button,
   type ButtonProps,
-  buttonIconVariants,
-  buttonVariants,
+  type ButtonSize,
+  type ButtonVariant,
 } from "./button";

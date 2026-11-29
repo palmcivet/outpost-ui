@@ -15,11 +15,7 @@ export default defineConfig({
     // Inline demo-only community icons as pure ESM so the docs SSR prerenderer
     // never resolves `lucide-react`'s CJS fallback in Nitro `.mjs` chunks.
     alwaysBundle: ["lucide-react"],
+    onlyBundle: ["lucide-react"],
   },
-  // Plain CSS is shipped as-is from @outpost-ui/theme + local Tailwind source hook.
-  copy: [
-    { from: "src/styles.css", to: "dist" },
-    { from: "../theme/src/tokens.css", to: "dist" },
-    { from: "../theme/src/base.css", to: "dist" },
-  ],
+  copy: [{ from: "src/styles.css", to: "dist" }],
 });

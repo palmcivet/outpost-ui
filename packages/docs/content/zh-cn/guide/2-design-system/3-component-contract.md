@@ -39,12 +39,12 @@ description: 跨框架组件分类、状态矩阵、无障碍基线与 data-slot
 1. **原生语义优先**：使用 `<button>`、`<input>` 或成熟无障碍原语，禁止用无语义 `<div>` 伪造交互控件。
 2. **完整键盘闭环与焦点可见性**：支持 :kbd{value="Tab"} 移动焦点、:kbd{value="Enter"} / :kbd{value="Space"} 激活、:kbd{value="Escape"} 关闭浮层；`:focus-visible` 在亮暗极性下均呈现高对比焦点环（`--color-op-focus`），禁止出现无可见替代态的裸 `outline-none`。
 3. **非文本控件与状态命名**：纯图标按钮（`size="icon*"`）必须传入 `aria-label`；装饰性图标默认 `aria-hidden="true"`，传入 `label` 时切换为 `role="img"` + `aria-label`；带语义文本的状态指示器暴露 `role="status"`。
-4. **减少动态效果**：持续循环动效统一附带 `motion-reduce:hidden`。
+4. **减少动态效果**：持续循环动效统一在 `@outpost-ui/theme` 中通过 `@media (prefers-reduced-motion: reduce)` 自动关闭。
 5. **多态属性安全**：透传属性至子宿主（如 `asChild`）时必须传入单一宿主元素，且在渲染为 `<a>` 等非按钮宿主时严禁注入 `type="button"`。
 
-## DOM 结构与测试暴露契约
+## DOM 结构与样式/测试契约
 
-- **根槽位钩子**：组件根元素固定挂载 `data-slot="<component-name>"`（子槽位如 `data-slot="button-icon"`）。
+- **根槽位钩子**：组件根元素固定挂载 `data-slot="<component-name>"`（子槽位如 `data-slot="button-line"`、`data-slot="button-icon"`），直接驱动 `@outpost-ui/theme` 中 `@layer components` 的跨框架样式与单测断言。
 - **变体与极性属性**：核心变体映射为 `data-variant`、`data-size`、`data-halo` 等属性；局部容器极性统一使用 `data-theme="light"` / `data-theme="dark"`。
 
 ::tip{to="/zh-cn/react/components/button"}

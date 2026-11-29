@@ -29,4 +29,4 @@ description: 独立路由、ASD-STE100 精简写作、MDC 演示对齐及文档�
 
 - **SSR 与水合确定性**：跨组件共享状态统一使用 `useState`、`useAsyncData` 与挂载在应用实例上的 `effectScope` 单例（如 `useFrameworkTabs`），禁止在每个组件实例中重复注册全局 `watch`。
 - **副作用与根节点回收**：定时器及命令式渲染根节点（如 `createRoot` / `hydrateRoot`）必须在 `onScopeDispose` 或 `onBeforeUnmount` 中完整卸载清理。
-- **单一配置源与覆写克制**：顶栏导航与仓库链接元数据唯一来源于 `navigation.config.ts` 与 `useGitHubConfig()`；`packages/docs/app/` 下的局部覆写优先复用 Docus / Nuxt UI 内置组件，避免重复实现基础原语。
+- **单一配置源与覆写克制**：顶栏导航、多框架包元信息（自动驱动 `content.config.ts` 集合挂载与侧栏/规范页签路由投影）及仓库链接元数据唯一来源于 `navigation.config.ts` 与 `useGitHubConfig()`；`packages/docs/app/` 下的局部覆写优先复用 Docus / Nuxt UI 内置组件，避免重复实现基础原语。

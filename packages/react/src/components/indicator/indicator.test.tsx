@@ -10,8 +10,9 @@ describe("Indicator", () => {
     expect(html).toContain('data-variant="default"');
     expect(html).toContain('data-size="md"');
     expect(html).toContain('data-pulse="true"');
+    expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('data-slot="indicator-ping"');
-    expect(html).toContain("bg-op-notify");
+    expect(html).not.toContain("data-placement");
   });
 
   it("returns null when standalone show=false, but preserves wrapped children", () => {
@@ -33,7 +34,7 @@ describe("Indicator", () => {
     expect(wrappedHidden).not.toContain('data-slot="indicator-marker"');
   });
 
-  it("anchors onto wrapped elements with capsule and circular offsets", () => {
+  it("anchors onto wrapped elements with placement, offset, and status semantics", () => {
     const capsule = renderToStaticMarkup(
       createElement(
         Indicator,
@@ -41,8 +42,10 @@ describe("Indicator", () => {
         createElement("button", { type: "button" }, "收取信用"),
       ),
     );
+    expect(capsule).toContain('data-placement="top-right"');
+    expect(capsule).toContain('data-offset="capsule"');
+    expect(capsule).toContain('data-show="true"');
     expect(capsule).toContain('data-slot="indicator-marker"');
-    expect(capsule).toContain("right-2.5");
     expect(capsule).toContain('role="status"');
     expect(capsule).toContain('aria-label="待领取奖励"');
     expect(capsule).not.toContain('data-slot="indicator-ping"');

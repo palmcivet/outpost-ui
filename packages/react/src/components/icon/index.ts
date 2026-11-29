@@ -5,5 +5,6 @@ export {
   Icon,
   type IconGlyph,
   type IconProps,
-  iconVariants,
+  type IconSize,
+  type IconTone,
 } from "./icon";

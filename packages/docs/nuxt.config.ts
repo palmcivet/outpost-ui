@@ -28,10 +28,10 @@ const TOP_SECTION_ORDER: Record<string, string> = {
   ...Object.fromEntries(
     TOP_NAV_SECTIONS.map((section, index) => [
       section.slug,
-      `${index + 1}-${section.slug}`,
+      `${String(index + 1).padStart(2, "0")}-${section.slug}`,
     ]),
   ),
-  theme: "9-theme",
+  theme: "99-theme",
 };
 
 const config = {
@@ -42,7 +42,7 @@ const config = {
   },
 
   site: {
-    url: "https://palmcivet.github.io/outpost-ui",
+    url: "https://palmcivet.github.io",
     name: "Outpost UI",
   },
 

@@ -1,6 +1,6 @@
 /*
  * Docus appends this file to its Tailwind entry. Do not import `tailwindcss`
- * again. Component tokens stay in the React package; this file themes the
+ * again. Shared tokens live in `@outpost-ui/theme`; this file themes the
  * documentation chrome after Nuxt's docs (green, Inter, Outfit). Demo stages
  * follow the active light/dark color mode via `tokens.css` `light-dark()` tokens.
  */
@@ -9,8 +9,7 @@
 @source "./components/**/*.vue";
 @source "./layouts/**/*.vue";
 @source "./pages/**/*.vue";
-@source "../../react/src/components/**/*.tsx";
-@source not "../../react/src/**/*.test.tsx";
+@source "../../*/src/components/**/*.demo.*";
 
 @theme static {
   --font-sans:

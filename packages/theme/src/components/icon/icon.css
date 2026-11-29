@@ -1,0 +1,62 @@
+/*
+ * Cross-framework Icon contract styles (`[data-slot="icon"]`).
+ *
+ * Framework-agnostic: any SVG element carrying `data-slot="icon"` plus optional
+ * `data-size` and `data-tone` attributes receives identical scale and polarity.
+ */
+@layer components {
+  [data-slot="icon"] {
+    display: inline-block;
+    flex-shrink: 0;
+    user-select: none;
+    vertical-align: middle;
+    width: 1rem;
+    height: 1rem;
+    color: currentColor;
+  }
+
+  [data-slot="icon"][data-size="xs"] {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  [data-slot="icon"][data-size="sm"] {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  [data-slot="icon"][data-size="md"] {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  [data-slot="icon"][data-size="lg"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  [data-slot="icon"][data-size="xl"] {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  [data-slot="icon"][data-tone="current"] {
+    color: currentColor;
+  }
+
+  [data-slot="icon"][data-tone="fg"] {
+    color: var(--color-op-fg);
+  }
+
+  [data-slot="icon"][data-tone="muted"] {
+    color: var(--color-op-fg-muted);
+  }
+
+  [data-slot="icon"][data-tone="accent"] {
+    color: var(--color-op-accent);
+  }
+
+  [data-slot="icon"][data-tone="notify"] {
+    color: var(--color-op-notify);
+  }
+}

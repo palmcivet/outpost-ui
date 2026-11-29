@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import {
   type DemoLocale,
-  type DemoProps,
+  type DemoRenderer,
   demoRegistry,
 } from "@outpost-ui/react/demos";
-import { createElement, type ReactNode } from "react";
+import { createElement } from "react";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 
 const props = defineProps<{
@@ -17,13 +17,13 @@ const demoLocale = computed<DemoLocale>(() =>
   String(locale.value).toLowerCase().startsWith("en") ? "en" : "zh-cn",
 );
 
-function resolveEntry(name: string): (props: DemoProps) => ReactNode {
+function resolveEntry(name: string): DemoRenderer {
   const entry = demoRegistry[name];
   if (!entry) {
     const known = Object.keys(demoRegistry).join(", ") || "none";
     throw new Error(`Unknown React demo: ${name}. Registered: ${known}`);
   }
-  return entry as (props: DemoProps) => ReactNode;
+  return entry;
 }
 
 function buildElement() {

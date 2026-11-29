@@ -1,8 +1,8 @@
 export {
   Button,
   type ButtonProps,
-  buttonIconVariants,
-  buttonVariants,
+  type ButtonSize,
+  type ButtonVariant,
 } from "@/components/button";
 export {
   CloseIcon,
@@ -11,12 +11,14 @@ export {
   Icon,
   type IconGlyph,
   type IconProps,
-  iconVariants,
+  type IconSize,
+  type IconTone,
 } from "@/components/icon";
 export {
   Indicator,
+  type IndicatorOffset,
+  type IndicatorPlacement,
   type IndicatorProps,
-  indicatorAnchorVariants,
-  indicatorVariants,
+  type IndicatorSize,
+  type IndicatorVariant,
 } from "@/components/indicator";
-export { cn } from "@/lib/cn";

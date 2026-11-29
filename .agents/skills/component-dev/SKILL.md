@@ -24,17 +24,19 @@ Before writing code or prose, read the canonical specifications instead of guess
 
 ## Stage 2: Shared Tokens & Specification (`packages/theme/`)
 
-1. Define required `--*-op-*` tokens in `packages/theme/src/tokens.css` following `2-tokens.md`.
-2. Author or update bilingual cross-framework specifications in `packages/theme/src/components/<name>/<name>.{cn,en}.md` (geometry, formulas, token bindings, variants, sizes, state matrix, and accessibility).
+1. Determine the component's granularity (`scope: "atomic" | "domain"`) and variant-level design origins (`Game Canon`, `Extrapolated`, `Web Utility`) per `3-component-contract.md`.
+2. Define required `--*-op-*` tokens in `packages/theme/src/tokens.css` following `2-tokens.md`.
+3. Author or update bilingual cross-framework specifications in `packages/theme/src/components/<name>/<name>.{cn,en}.md` (including `scope` in frontmatter, unnumbered headings, geometry, formulas, token bindings, `:origin-badge{origin="canon" | "extrapolated" | "web-utility"}` in specification origin tables/lists, sizes, state matrix, and accessibility).
 
 ## Stage 3: Framework Implementation (`packages/<framework>/src/components/<name>/`)
 
-1. Create or update colocated `index.ts`, `<name>.tsx`, `<name>.test.tsx`, `<name>.demo.tsx`, `<name>.cn.md`, and `<name>.en.md`, and register exports in package `src/index.ts` and `src/demos.ts`.
+1. Create or update colocated `index.ts`, `<name>.tsx`, `<name>.test.tsx`, `<name>.demo.tsx`, `<name>.cn.md`, and `<name>.en.md`, and register flat, tree-shakeable exports in package `src/index.ts` and `src/demos.ts` (both `atomic` and `domain` components share the flat `src/components/<name>/` directory and `src/index.ts` entrypoint).
 2. Follow all variant, `extendTailwindMerge`, polymorphic, bilingual `COPY[locale]` demo, SSR bundling (`tsdown.config.ts`), and non-brittle unit test rules defined in `3-component-contract.md` and `1-component-and-testing.md`.
 
 ## Stage 4: Bilingual Documentation (`*.{cn,en}.md`)
 
-1. Author `.cn.md` and `.en.md` following the ASD-STE100, layout-first, flush-left MDC, and structural 1-to-1 demo parity rules in `2-docs-and-authoring.md`.
+1. Ensure both `.cn.md` and `.en.md` declare matching `scope` (`"atomic" | "domain"`) in frontmatter.
+2. Author `.cn.md` and `.en.md` following the ASD-STE100, unnumbered headings, layout-first, flush-left MDC, and structural 1-to-1 demo parity rules in `2-docs-and-authoring.md`.
 
 ## Stage 5: Pre-Handoff Gate
 

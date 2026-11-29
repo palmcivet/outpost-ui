@@ -1,6 +1,7 @@
 ---
 title: Button
 description: 具备胶囊几何、分离双层外环、弹性端接引导线与同心反转圆章的基础操作按钮。
+scope: atomic
 ---
 
 ## 变体
@@ -201,7 +202,7 @@ export function ButtonSizesDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "primary" | "secondary" | "ghost" | "link"'}
-默认 `"default"`。表面极性与视觉层级。
+默认 `"default"`。`"default"` / `"primary"` / `"secondary"` 还原游戏内胶囊表面，`"ghost"` / `"link"` 为面向 Web 工具栏与行内跳转的扩展变体。
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"'}

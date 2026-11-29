@@ -1,6 +1,7 @@
 ---
 title: Icon
 description: Unified SVG icon primitive normalizing dimensions, semantic tones, and accessibility.
+scope: atomic
 ---
 
 ## Sizes & Tones
@@ -182,7 +183,7 @@ export function IconSearchDemo() {
 
 ::field-group
 :::field{name="icon" type="ComponentType<SVGProps<SVGSVGElement>>"}
-Community (`lucide-react`) or built-in SVG glyph component (`CloseIcon`, `CreditIcon`, `DiamondIcon`).
+Defaults to `undefined`. Accepts built-in in-game industrial glyphs (`CloseIcon`, `CreditIcon`, `DiamondIcon`) or community (`lucide-react`) SVG components.
 :::
 
 :::field{name="size" type='"xs" | "sm" | "md" | "lg" | "xl"'}

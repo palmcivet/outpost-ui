@@ -127,6 +127,17 @@ const config = {
         );
       }
 
+      if (typeof content.scope === "string" && content.navigation !== false) {
+        const navMeta =
+          typeof content.navigation === "object" && content.navigation !== null
+            ? (content.navigation as Record<string, unknown>)
+            : {};
+        content.navigation = {
+          ...navMeta,
+          scope: content.scope,
+        };
+      }
+
       // 1. Strip the content-language suffix (`.cn`, `.en`).
       let stem = content.stem.replace(LOCALE_SUFFIX_RE, "");
 

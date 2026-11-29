@@ -1,17 +1,18 @@
 ---
 title: Icon
 description: Cross-framework specification for SVG icon scale, stroke geometry, polarity inheritance, and accessibility.
+scope: atomic
 ---
 
-## 1. Glyph Geometry & Classification
+## Glyph Geometry & Design Origin
 
-- **General functional icons**: `24 × 24` vector icons with `1.75px–2px` stroke weights and crisp terminals.
-- **Built-in industrial glyphs** (named strictly by geometric/functional role):
+- **Built-in industrial glyphs** :origin-badge{origin="canon"}: Distilled 1:1 from in-game controls and named strictly by geometric/functional role:
   - `CloseIcon`: Four `45°` `butt`-capped strokes (`2.8px`) leaving a center square gap.
   - `CreditIcon`: Orthogonal folded `F` mark with a short left crossbar (`square` caps).
   - `DiamondIcon`: Outer `45°` diamond wireframe enclosing a solid inner diamond core.
+- **General functional icon wrapper** :origin-badge{origin="extrapolated"}: Normalizes `24 × 24` community vector icons (`1.75px–2px` stroke weights) into a five-step scale and semantic tones.
 
-## 2. Size Scale & Host Pairing
+## Size Scale & Host Pairing
 
 | Tier           | Dimensions  | Host Pairing                                            |
 | -------------- | ----------- | ------------------------------------------------------- |
@@ -21,12 +22,12 @@ description: Cross-framework specification for SVG icon scale, stroke geometry, 
 | `lg`           | `20 × 20px` | `icon-lg` buttons (`48px`), panel header actions        |
 | `xl`           | `24 × 24px` | Primary navigation entries and empty states             |
 
-## 3. Semantic Tones
+## Semantic Tones
 
 - `current` (default): Inherits `currentColor` across porcelain, tactical dark, and inverted disc surfaces.
 - `fg` / `muted` / `accent` / `notify`: Binds to `--color-op-*` foreground tokens when standalone.
 
-## 4. Dual-Mode Accessibility
+## Dual-Mode Accessibility
 
 - **Decorative mode (`label` omitted)**: Applies `aria-hidden="true"` and `focusable="false"`.
 - **Semantic mode (`label` provided)**: Applies `role="img"` and `aria-label` while stripping inner `aria-hidden`.

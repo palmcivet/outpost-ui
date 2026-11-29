@@ -13,8 +13,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const contentRootDir = resolve(__dirname, "content");
 const packagesRootDir = resolve(__dirname, "..");
 
+export const COMPONENT_SCOPES = ["atomic", "domain"] as const;
+
 const docsSchema = z.object({
   repoPath: z.string().optional(),
+  scope: z.enum(COMPONENT_SCOPES).optional(),
   links: z
     .array(
       z.object({

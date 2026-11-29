@@ -1,11 +1,12 @@
 ---
 title: Button
 description: Cross-framework specification for capsule geometry, detached halo rings, flexible connector lines, and concentric icon discs.
+scope: atomic
 ---
 
-## 1. Visual Anatomy & Drawing Laws
+## Visual Anatomy & Drawing Laws
 
-### 1.1 Stadium Silhouette & Detached Halo
+### Stadium Silhouette & Detached Halo
 
 - **Primary silhouette**: Full stadium rounding (`--radius-op-pill`: `9999px`) with a `1px` solid border.
 - **Detached outer halo**: `2px` transparent clearance surrounded by a `1px` contour ring (`outline: 1px solid var(--color-op-halo-*); outline-offset: 2px;`).
@@ -15,17 +16,17 @@ description: Cross-framework specification for capsule geometry, detached halo r
 Keep the `2px` halo clearance truly transparent so underlying surfaces show through — never fake it with an opaque `box-shadow`.
 ::
 
-### 1.2 Top Inner Highlight & Micro-Texture
+### Top Inner Highlight & Micro-Texture
 
 - **Bevel & shadow**: Porcelain surfaces combine a `1px` inner top highlight (`inset 0 1px 0 oklch(1 0 0 / 0.95)`) with a soft drop shadow (`--shadow-op-btn-light`).
 - **Topographic overlay**: Layer `--background-image-op-topo-*` (`5%–6%` opacity) over `background-color` so hover/active states transition fill lightness without flickering the texture.
 
-### 1.3 Flexible Left Connector Line
+### Flexible Left Connector Line
 
 - Built from **left dot (`4px`) + hairline (`1px`) + right dot (`4px`)** (`•━━━━━━•`) using `currentColor` at `30%–50%` opacity.
 - **Elastic alignment**: Uses `flex: 1` with a minimum width floor to absorb label length differences across fixed-width sibling buttons.
 
-### 1.4 Polarity-Inverted Concentric Icon Disc
+### Polarity-Inverted Concentric Icon Disc
 
 ::note
 **Three-way concentric inset**: The trailing circular disc maintains equal top, bottom, and right clearance: `inset = (H - D) / 2`.
@@ -37,17 +38,17 @@ Keep the `2px` halo clearance truly transparent so underlying surfaces show thro
 | `md` | `40px`             | `28px`            | `6px` (`--spacing-op-cap-md: 5px`) | `secondary`: porcelain disc + charcoal glyph   |
 | `lg` | `48px`             | `36px`            | `6px` (`--spacing-op-cap-md: 5px`) | `primary`: charcoal disc + signal-yellow glyph |
 
-## 2. Variant Semantics
+## Variant Semantics & Design Origin
 
-| Variant     | Surface & Foreground Tokens                                   | Intended Scenario                        | Constraint                     |
-| ----------- | ------------------------------------------------------------- | ---------------------------------------- | ------------------------------ |
-| `default`   | `--color-op-porcelain` / `--color-op-porcelain-fg`            | Standard high-frequency actions          | —                              |
-| `primary`   | `--color-op-accent` / `--color-op-accent-fg`                  | Single primary confirmation or highlight | Max one per action group       |
-| `secondary` | `--color-op-tactical` / `--color-op-tactical-fg`              | Secondary or batch cleanup actions       | —                              |
-| `ghost`     | Transparent / `--color-op-fg`, hover `--color-op-ghost-hover` | Header and compact toolbar triggers      | Outer halo disabled by default |
-| `link`      | Transparent / `--color-op-link`, hover underline              | Inline text navigation                   | Do not use for form submission |
+| Variant     | Design Origin                        | Surface & Foreground Tokens                                                                         | Intended Scenario                        | Constraint                        |
+| ----------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------- |
+| `default`   | :origin-badge{origin="canon"}        | `--color-op-porcelain` / `--color-op-porcelain-fg`                                                  | Standard high-frequency actions          | —                                 |
+| `primary`   | :origin-badge{origin="canon"}        | `--color-op-accent` / `--color-op-accent-fg`                                                        | Single primary confirmation or highlight | Max one per action group          |
+| `secondary` | :origin-badge{origin="canon"}        | `--color-op-tactical` / `--color-op-tactical-fg`                                                    | Secondary or batch cleanup actions       | —                                 |
+| `ghost`     | :origin-badge{origin="extrapolated"} | Transparent / `--color-op-fg`, hover `--color-op-ghost-hover`                                       | Compact toolbar and table header actions | Outer halo disabled by default    |
+| `link`      | :origin-badge{origin="web-utility"}  | Transparent / `--color-op-link`, resting `1px` rule (`--color-op-link-underline`), hover solid line | Inline text and route navigation         | Halo disabled; no form submission |
 
-## 3. Size Scale
+## Size Scale
 
 | Tier           | Capsule Height | Font Size | Matched Circular Size   |
 | -------------- | -------------- | --------- | ----------------------- |
@@ -55,7 +56,7 @@ Keep the `2px` halo clearance truly transparent so underlying surfaces show thro
 | `md` (default) | `40px`         | `14px`    | `icon` (`40 × 40px`)    |
 | `lg`           | `48px`         | `16px`    | `icon-lg` (`48 × 48px`) |
 
-## 4. States & Accessibility
+## States & Accessibility
 
 - **Default**: Establishes surface polarity, top inner highlight, and detached halo.
 - **Hover**: Elevates surface lightness and halo contrast without layout shift.

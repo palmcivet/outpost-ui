@@ -3,7 +3,7 @@ title: Introduction
 description: Design origin, naming rationale, and architectural positioning of Outpost UI.
 ---
 
-Outpost UI is a cross-framework design system and UI component library distilled from the industrial sci-fi controls of _Arknights: Endfield_.
+Outpost UI is a cross-framework, Web-native design system and UI component library distilled from the industrial sci-fi controls of _Arknights: Endfield_. Components are organized by granularity (`atomic` vs. `domain`) in the documentation while keeping a flat, tree-shakeable ESM export surface.
 
 ::card-group
 :::card{title="React Components" icon="i-simple-icons-react" to="/en/react/getting-started/installation"}

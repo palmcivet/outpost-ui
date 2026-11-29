@@ -12,5 +12,14 @@
   "componentDocs": {
     "implementation": "组件实现",
     "specification": "设计规范"
+  },
+  "componentScope": {
+    "atomic": "原子组件",
+    "domain": "业务组件"
+  },
+  "designOrigin": {
+    "canon": "原生复刻",
+    "extrapolated": "工业推演",
+    "web-utility": "Web 原语"
   }
 }

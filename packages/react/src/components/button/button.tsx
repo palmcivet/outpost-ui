@@ -35,7 +35,11 @@ export const buttonVariants = cva(
         ],
         ghost:
           "border-transparent bg-transparent text-op-fg hover:bg-op-ghost-hover active:bg-op-ghost-active",
-        link: "border-transparent bg-transparent text-op-link underline-offset-4 hover:underline",
+        link: [
+          "border-transparent bg-transparent text-op-link",
+          "underline decoration-1 underline-offset-4 decoration-op-link-underline",
+          "hover:text-op-link-hover hover:decoration-current active:opacity-80",
+        ],
       },
       size: {
         sm: "h-8 px-3.5 gap-1.5 text-xs",

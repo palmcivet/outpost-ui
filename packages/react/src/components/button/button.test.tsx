@@ -52,6 +52,14 @@ describe("Button", () => {
     expect(ghost).toContain('data-halo="false"');
     expect(extractClassList(ghost)).not.toContain("outline-1");
 
+    const link = render({ variant: "link" });
+    const linkClasses = extractClassList(link);
+    expect(link).toContain('data-halo="false"');
+    expect(linkClasses).toContain("text-op-link");
+    expect(linkClasses).toContain("decoration-op-link-underline");
+    expect(linkClasses).toContain("hover:text-op-link-hover");
+    expect(linkClasses).not.toContain("outline-1");
+
     const rowButton = render({ halo: false });
     expect(rowButton).toContain('data-halo="false"');
     expect(extractClassList(rowButton)).not.toContain("outline-op-halo-light");

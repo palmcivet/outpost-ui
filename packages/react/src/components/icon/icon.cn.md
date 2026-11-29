@@ -1,6 +1,7 @@
 ---
 title: Icon
 description: 统一尺寸、色彩语气与无障碍语义的图标原语。
+scope: atomic
 ---
 
 ## 尺寸与语气
@@ -174,7 +175,7 @@ export function IconSearchDemo() {
 
 ::field-group
 :::field{name="icon" type="ComponentType<SVGProps<SVGSVGElement>>"}
-`lucide-react` 图标或内置符号组件（`CloseIcon`、`CreditIcon`、`DiamondIcon`）。
+默认不传入。支持游戏内提炼的内置几何符号（`CloseIcon`、`CreditIcon`、`DiamondIcon`）与 `lucide-react` 社区图标。
 :::
 
 :::field{name="size" type='"xs" | "sm" | "md" | "lg" | "xl"'}

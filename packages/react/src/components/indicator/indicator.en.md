@@ -1,6 +1,7 @@
 ---
 title: Indicator
 description: 45° concentric signal-orange diamond notification and status indicator with radar pulse wave.
+scope: atomic
 ---
 
 ## Variants & Inline Mode
@@ -118,7 +119,7 @@ export function IndicatorAttachmentsDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "accent" | "muted"'}
-Defaults to `"default"`. Color tone (signal orange, signal yellow, muted gray).
+Defaults to `"default"`. `"default"` (signal orange) reproduces the in-game unread marker; `"accent"` (signal yellow) and `"muted"` (gray) are Web extensions for status lists.
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg"'}

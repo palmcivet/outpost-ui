@@ -1,6 +1,7 @@
 ---
 title: Button
 description: Capsule action button with detached halo rings, flexible terminal-node connector lines, and polarity-inverted concentric icon discs.
+scope: atomic
 ---
 
 ## Variants
@@ -201,7 +202,7 @@ export function ButtonSizesDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "primary" | "secondary" | "ghost" | "link"'}
-Defaults to `"default"`. Surface polarity and visual hierarchy.
+Defaults to `"default"`. `"default"` / `"primary"` / `"secondary"` reproduce in-game capsule surfaces; `"ghost"` / `"link"` are Web extensions for compact toolbars and inline links.
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"'}

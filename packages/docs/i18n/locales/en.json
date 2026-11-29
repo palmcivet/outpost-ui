@@ -12,5 +12,14 @@
   "componentDocs": {
     "implementation": "Implementation",
     "specification": "Specification"
+  },
+  "componentScope": {
+    "atomic": "Atomic Components",
+    "domain": "Domain Components"
+  },
+  "designOrigin": {
+    "canon": "Game Canon",
+    "extrapolated": "Extrapolated",
+    "web-utility": "Web Utility"
   }
 }

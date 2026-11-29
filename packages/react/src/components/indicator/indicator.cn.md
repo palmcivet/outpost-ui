@@ -1,6 +1,7 @@
 ---
 title: Indicator
 description: 基于 45° 同心信号橙菱形与扩散雷达波纹的未读/待办状态提示组件。
+scope: atomic
 ---
 
 ## 变体与内联模式
@@ -112,7 +113,7 @@ export function IndicatorAttachmentsDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "accent" | "muted"'}
-默认 `"default"`。菱形色彩语气（信号橙、信号黄、静默灰）。
+默认 `"default"`。`"default"`（信号橙）还原游戏内未读角标，`"accent"`（信号黄）与 `"muted"`（静默灰）为面向 Web 状态列表推演的扩展色阶。
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg"'}

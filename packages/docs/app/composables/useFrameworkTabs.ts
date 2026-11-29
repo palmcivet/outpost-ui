@@ -7,6 +7,8 @@ import {
 
 export type { FrameworkSlug };
 
+export type ComponentScope = "atomic" | "domain";
+
 export interface FrameworkTabItem {
   label: string;
   value: FrameworkSlug;
@@ -67,6 +69,73 @@ function sectionRoot(path: string): string {
   return `/${path.split("/").filter(Boolean).slice(0, 2).join("/")}`;
 }
 
+function isComponentGroupPath(path: string): boolean {
+  return path.endsWith("/components") || path.endsWith("/components#domain");
+}
+
+function normalizeComponentGroups(
+  children: ContentNavigationItem[] | undefined,
+  t: (key: string) => string,
+): ContentNavigationItem[] | undefined {
+  if (!children?.length) return undefined;
+
+  const compGroups = children.filter((group) =>
+    isComponentGroupPath(group.path),
+  );
+  if (!compGroups.length) return undefined;
+
+  const baseGroup = compGroups[0];
+  if (!baseGroup) return undefined;
+  const basePath = baseGroup.path.replace(/#domain$/, "");
+
+  const allComponents = compGroups.flatMap((group) => group.children ?? []);
+  const atomicItems = allComponents.filter((comp) => comp.scope !== "domain");
+  const domainItems = allComponents.filter((comp) => comp.scope === "domain");
+
+  const nextCompGroups: ContentNavigationItem[] = [];
+  if (atomicItems.length) {
+    nextCompGroups.push({
+      ...baseGroup,
+      title: t("componentScope.atomic"),
+      path: basePath,
+      children: atomicItems,
+    });
+  }
+  if (domainItems.length) {
+    nextCompGroups.push({
+      ...baseGroup,
+      title: t("componentScope.domain"),
+      path: `${basePath}#domain`,
+      children: domainItems,
+    });
+  }
+
+  const groupsUnchanged =
+    compGroups.length === nextCompGroups.length &&
+    compGroups.every(
+      (group, idx) =>
+        group.title === nextCompGroups[idx]?.title &&
+        group.path === nextCompGroups[idx]?.path &&
+        group.children?.length === nextCompGroups[idx]?.children?.length,
+    );
+
+  if (groupsUnchanged) return undefined;
+
+  const result: ContentNavigationItem[] = [];
+  let inserted = false;
+  for (const child of children) {
+    if (isComponentGroupPath(child.path)) {
+      if (!inserted) {
+        result.push(...nextCompGroups);
+        inserted = true;
+      }
+    } else {
+      result.push(child);
+    }
+  }
+  return result;
+}
+
 function normalizeRootNavigation(
   raw: ContentNavigationItem[] | null | undefined,
   t: (key: string) => string,
@@ -77,14 +146,27 @@ function normalizeRootNavigation(
   const enriched = raw.map((item) => {
     const slug = extractSectionSlug(item.path);
     const def = TOP_NAV_BY_SLUG.get(slug);
-    if (!def) return item;
+    const nextTitle = def ? t(def.labelKey) : item.title;
+    const nextIcon = def ? def.icon : item.icon;
+    const nextChildren = COMPONENT_LIBRARY_SECTIONS.has(slug)
+      ? normalizeComponentGroups(item.children, t)
+      : undefined;
 
-    const title = t(def.labelKey);
-    const icon = def.icon;
-    if (item.title === title && item.icon === icon) return item;
+    if (
+      item.title === nextTitle &&
+      item.icon === nextIcon &&
+      nextChildren === undefined
+    ) {
+      return item;
+    }
 
     changed = true;
-    return { ...item, title, icon };
+    return {
+      ...item,
+      title: nextTitle,
+      icon: nextIcon,
+      ...(nextChildren ? { children: nextChildren } : {}),
+    };
   });
 
   const sorted = [...enriched].sort((a, b) => {

@@ -32,7 +32,15 @@
     oklch(0.25 0.005 260 / 0.16),
     oklch(0.95 0.004 260 / 0.2)
   );
-  --color-op-link: light-dark(oklch(0.3 0.01 260), oklch(0.92 0.195 102));
+  --color-op-link: light-dark(oklch(0.28 0.008 260), oklch(0.92 0.195 102));
+  --color-op-link-hover: light-dark(
+    oklch(0.18 0.01 260),
+    oklch(0.96 0.185 102)
+  );
+  --color-op-link-underline: light-dark(
+    oklch(0.28 0.008 260 / 0.35),
+    oklch(0.92 0.195 102 / 0.4)
+  );
 
   /* Porcelain light control surface */
   --color-op-porcelain: light-dark(

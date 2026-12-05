@@ -96,36 +96,6 @@
       --_cap-fg: var(--color-op-tactical-fg);
     }
 
-    &[data-variant="link"] {
-      --_btn-bg: transparent;
-      --_btn-bg-hover: transparent;
-      --_btn-bg-active: transparent;
-      --_btn-bg-image: none;
-      --_btn-fg: var(--color-op-link);
-      --_btn-border: transparent;
-      --_btn-shadow: none;
-      --_btn-shadow-active: none;
-      --_btn-halo-w: 0px;
-      --_btn-halo: var(--color-op-halo-accent);
-      --_btn-halo-hover: var(--color-op-halo-accent-hover);
-      --_cap-bg: var(--color-op-ghost-hover);
-      --_cap-fg: var(--color-op-link);
-
-      text-decoration-line: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-      text-decoration-color: var(--color-op-link-underline);
-
-      &:hover {
-        color: var(--color-op-link-hover);
-        text-decoration-color: currentColor;
-      }
-
-      &:active:not(:disabled, [aria-disabled="true"]) {
-        opacity: 0.8;
-      }
-    }
-
     &[data-halo="true"] {
       --_btn-halo-w: 1px;
     }
@@ -175,8 +145,45 @@
     }
 
     /* Exact three-way concentric right-cap clearance: (H - D) / 2 minus 1px border */
-    &:has(> [data-slot="op-button-icon"]) {
+    &:not([data-variant="link"]):has(> [data-slot="op-button-icon"]) {
       padding-inline-end: calc((var(--_btn-h) - var(--_cap-size)) / 2 - 1px);
+    }
+
+    /* After size rules so capsule height, padding, and weight do not reapply. */
+    &[data-variant="link"] {
+      --_btn-bg: transparent;
+      --_btn-bg-hover: transparent;
+      --_btn-bg-active: transparent;
+      --_btn-bg-image: none;
+      --_btn-fg: var(--color-op-link);
+      --_btn-border: transparent;
+      --_btn-shadow: none;
+      --_btn-shadow-active: none;
+      --_btn-halo-w: 0px;
+      --_btn-halo: var(--color-op-halo-accent);
+      --_btn-halo-hover: var(--color-op-halo-accent-hover);
+      --_cap-bg: var(--color-op-ghost-hover);
+      --_cap-fg: var(--color-op-link);
+
+      height: auto;
+      padding-inline: 0.125rem;
+      font-weight: 400;
+      line-height: inherit;
+      white-space: normal;
+      user-select: text;
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--color-op-link-underline);
+
+      &:hover {
+        color: var(--color-op-link-hover);
+        text-decoration-color: currentColor;
+      }
+
+      &:active:not(:disabled, [aria-disabled="true"]) {
+        opacity: 0.8;
+      }
     }
 
     &:hover {

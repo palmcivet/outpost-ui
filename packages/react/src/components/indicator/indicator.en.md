@@ -119,7 +119,7 @@ export function IndicatorAttachmentsDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "accent" | "muted"'}
-Defaults to `"default"`. `"default"` (signal orange) reproduces the in-game unread marker; `"accent"` (signal yellow) and `"muted"` (gray) are Web extensions for status lists.
+Defaults to `"default"`. `"default"` (signal orange) reproduces the in-game unread marker; `"accent"` (signal yellow) and `"muted"` (gray) extrapolate palette steps for status lists.
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg"'}

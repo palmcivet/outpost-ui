@@ -113,7 +113,7 @@ export function IndicatorAttachmentsDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "accent" | "muted"'}
-默认 `"default"`。`"default"`（信号橙）还原游戏内未读角标，`"accent"`（信号黄）与 `"muted"`（静默灰）为面向 Web 状态列表推演的扩展色阶。
+默认 `"default"`。`"default"`（信号橙）还原游戏内未读角标；`"accent"`（信号黄）与 `"muted"`（静默灰）复用色板外推状态色阶。
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg"'}

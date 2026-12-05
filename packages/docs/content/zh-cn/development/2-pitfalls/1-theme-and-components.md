@@ -7,7 +7,7 @@ description: 语义 Token、@layer components 特异性纪律、多态渲染与�
 
 - **现象**：组件在亮暗切换或局部 `[data-theme]` 嵌套时出现色差与圆角不一致。
 - **根因**：在样式中写死了 `#fff`、`rgba(...)` 或裸 `oklch(...)` 字面量，绕过了语义 Token。
-- **解决方式**：变量值只写在 `packages/theme/src/tokens.css` 的 `--*-op-*` 自定义属性里（极性切换统一走 `light-dark()`）。需要 Tailwind 工具类时，在 `packages/theme/src/tailwind.css` 用 `@theme inline reference` 增加一行同名引用。组件样式只引用这些变量。
+- **解决方式**：变量值只写在 `packages/theme/src/tokens.css` 的 `--*-op-*` 自定义属性里。画布、可读前景与对比度走 `light-dark()`；材质填色与 `panel` / `hud` 写死绝对色。需要 Tailwind 工具类时，在 `packages/theme/src/tailwind.css` 用 `@theme inline reference` 增加一行同名引用。组件样式只引用这些变量。
 - **验证点**：检索 `packages/theme/src/components/` 与 `packages/*/src/components/`，确认零裸色值与零任意值方括号。
 
 ## `@layer components` 选择器特异性压制焦点环或显式子图标尺寸

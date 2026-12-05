@@ -45,7 +45,7 @@ description: 跨框架组件分类、状态矩阵、无障碍基线与 data-slot
 ## DOM 结构与样式/测试契约
 
 - **根槽位钩子**：`data-slot` 的值是页面级全局名字，统一使用 `op-` 前缀：根槽为 `op-<component-name>`（如 `op-button`），子槽为 `op-<component-name>-<part>`（如 `op-button-line`）。样式只匹配这个槽名，不再叠加 `data-variant` 来避开宿主组件。
-- **变体、布尔开关与极性属性**：离散变体映射为 `data-variant`、`data-size` 等属性；单向可选标记仅在激活时输出 `data-block="true"`。主题 CSS 已给出默认值的属性在默认值下省略：`halo` 仅在显式传入时输出 `data-halo`，包裹角标的 `offset` 仅在非 `default` 时输出 `data-offset`。禁止输出无样式消费的冗余 `data-*` 属性。局部容器极性统一使用 `data-theme="light"` / `data-theme="dark"`。
+- **变体、布尔开关与极性属性**：离散变体映射为 `data-variant`、`data-size` 等属性；单向可选标记仅在激活时输出 `data-block="true"`。主题 CSS 已给出默认值的属性在默认值下省略：`halo` 仅在显式传入时输出 `data-halo`，包裹角标的 `offset` 仅在非 `default` 时输出 `data-offset`。禁止输出无样式消费的冗余 `data-*` 属性。局部容器极性统一使用成对的 `data-theme="light"` + `bg-op-panel` / `text-op-panel-fg`，或 `data-theme="dark"` + `bg-op-hud` / `text-op-hud-fg`。
 
 ::tip{to="/zh-cn/react/components/button"}
 前往 **React 组件 · Button** 查看在线演示、跨端绘制规范与属性 API。

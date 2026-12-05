@@ -16,7 +16,7 @@ scope: atomic
 | --------------- | ------------------------------------ | -------------------------------------------------- | -------------------------------------- |
 | `default`       | :origin-badge{origin="canon"}        | `--color-op-notify` + `--shadow-op-notify`         | 未读通知与待领奖励角标                 |
 | `accent`        | :origin-badge{origin="extrapolated"} | `--color-op-accent` + `--shadow-op-btn-accent`     | 复用信号黄色板推演的焦点状态指示       |
-| `muted`         | :origin-badge{origin="extrapolated"} | `--color-op-fg-muted`                              | 面向 Web 常驻状态列表推演的已读静默态  |
+| `muted`         | :origin-badge{origin="extrapolated"} | `--color-op-fg-muted`                              | 复用次级前景色推演的已读静默态         |
 | `pulse={false}` | :origin-badge{origin="extrapolated"} | 关闭 `--animate-op-diamond-ping`，保留静态双层菱形 | 面向密集列表或静态筛选标记的降噪静态态 |
 
 ## 宿主轮廓锚点预设（`offset`）

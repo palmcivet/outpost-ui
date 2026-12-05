@@ -18,7 +18,7 @@ scope: atomic
 
 ### 顶部内高光与微纹理
 
-- **内高光与底影**：瓷白表面顶部内嵌 `1px` 亮白高光边（`inset 0 1px 0 oklch(1 0 0 / 0.95)`）并配柔和底影（`--shadow-op-btn-light`）。
+- **内高光与底影**：瓷白表面顶部内嵌 `1px` 亮白高光边（`inset 0 1px 0 oklch(1 0 0 / 0.95)`）并配柔和底影（`--shadow-op-btn-light`）。内高光保持恒定。落影色 `--color-op-elevation-light` 在夜间只提高不透明度。
 - **等高线纹理层**：在 `background-color` 之上独立叠加约 `5%–6%` 不透明度的横向等高线层（`--background-image-op-topo-*`），悬停与按下时仅过渡底色。
 
 ### 左侧弹性端接引导线
@@ -47,6 +47,8 @@ scope: atomic
 | `secondary` | :origin-badge{origin="canon"}        | `--color-op-tactical` / `--color-op-tactical-fg`                                             | 次级动作、批量清理等战术命令 | —                        |
 | `ghost`     | :origin-badge{origin="extrapolated"} | 透明底 / `--color-op-fg`，悬停 `--color-op-ghost-hover`                                      | 紧凑工具栏与表头触发器       | 默认关闭分离外环         |
 | `link`      | :origin-badge{origin="web-utility"}  | 透明底 / `--color-op-link`，静态 `1px` 刻度底线（`--color-op-link-underline`），悬停实线提亮 | 行内文本与路由跳转           | 默认关闭外环，禁用于提交 |
+
+- **行内度量**：`link` 不占用胶囊高度。高度随内容，行高继承正文，字重 `400`，水平内边距 `0.125rem`。文本可换行，且可选中。
 
 ## 尺寸阶梯
 

@@ -16,7 +16,7 @@ scope: atomic
 | --------------- | ------------------------------------ | ------------------------------------------------------ | --------------------------------------------- |
 | `default`       | :origin-badge{origin="canon"}        | `--color-op-notify` + `--shadow-op-notify`             | Unread notification and claimable reward mark |
 | `accent`        | :origin-badge{origin="extrapolated"} | `--color-op-accent` + `--shadow-op-btn-accent`         | Focus status marker extrapolated from accent  |
-| `muted`         | :origin-badge{origin="extrapolated"} | `--color-op-fg-muted`                                  | Persistent Web read-state list indicator      |
+| `muted`         | :origin-badge{origin="extrapolated"} | `--color-op-fg-muted`                                  | Read-state marker extrapolated from muted     |
 | `pulse={false}` | :origin-badge{origin="extrapolated"} | Disables `--animate-op-diamond-ping` on double diamond | Static marker for dense filter/status lists   |
 
 ## Host Anchor Presets (`offset`)

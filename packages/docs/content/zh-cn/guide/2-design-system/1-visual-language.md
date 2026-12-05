@@ -7,9 +7,16 @@ description: 双极性工业表面、分离外环、信号色体系与四步提�
 
 ### 双极性工业表面与材质恒定
 
-画布与容器跟随 Web 日/夜主题切换（`--color-op-bg` / `--color-op-surface` 分别映射浅灰功能面板与深色 HUD 终端），而核心交互控件保持物理材质恒定，支持通过 `data-theme` 局部锁定深色 HUD（`--color-op-hud`）与浅灰面板（`--color-op-panel`）：
+画布（`--color-op-bg` / `--color-op-surface`）跟随 Web 日/夜主题：日间为浅冷灰工业面板，夜间为深炭灰 HUD 终端。核心交互填色保持物理材质恒定。
 
-- **瓷白表面（`--color-op-porcelain`）**：用于高频主操作，在日/夜模式下均保持瓷白本色，顶部内嵌 `1px` 亮白高光边并微调外环与底影对比度，维持清晰立体浮起感。
+局部还原游戏内深浅穿插时，极性范围与绝对底板成对使用：
+
+- `data-theme="light"`、`bg-op-panel`、`text-op-panel-fg`
+- `data-theme="dark"`、`bg-op-hud`、`text-op-hud-fg`
+
+`data-theme` 把子树的 `color-scheme` 切到对应分支。`bg-op-panel` / `bg-op-hud` 把底板锁在绝对色上。
+
+- **瓷白表面（`--color-op-porcelain`）**：用于高频主操作，在日/夜模式下均保持瓷白本色。顶部内嵌 `1px` 亮白高光边保持恒定，外环与落影（`--color-op-elevation-*`）只提高对比度。
 - **战术深灰表面（`--color-op-tactical`）**：用于次级操作与设置承载行，表面叠加约 `5%` 不透明度的横向等高线微纹理。
 
 ### 信号色职责分离

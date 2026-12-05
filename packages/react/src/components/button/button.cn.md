@@ -202,7 +202,7 @@ export function ButtonSizesDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "primary" | "secondary" | "ghost" | "link"'}
-默认 `"default"`。`"default"` / `"primary"` / `"secondary"` 还原游戏内胶囊表面，`"ghost"` / `"link"` 为面向 Web 工具栏与行内跳转的扩展变体。
+默认 `"default"`。`"default"` / `"primary"` / `"secondary"` 还原游戏内胶囊表面；`"ghost"` 用于紧凑工具栏；`"link"` 以自动高度、字重 `400` 与 `0.125rem` 水平内边距保持行内跳转。
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"'}

@@ -202,7 +202,7 @@ export function ButtonSizesDemo() {
 
 ::field-group
 :::field{name="variant" type='"default" | "primary" | "secondary" | "ghost" | "link"'}
-Defaults to `"default"`. `"default"` / `"primary"` / `"secondary"` reproduce in-game capsule surfaces; `"ghost"` / `"link"` are Web extensions for compact toolbars and inline links.
+Defaults to `"default"`. `"default"` / `"primary"` / `"secondary"` reproduce in-game capsule surfaces; `"ghost"` fits compact toolbars; `"link"` keeps inline flow with auto height, weight `400`, and `0.125rem` inline padding.
 :::
 
 :::field{name="size" type='"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"'}

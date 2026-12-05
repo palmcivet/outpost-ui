@@ -3,8 +3,10 @@
  *
  * Zero build-tool or Tailwind compiler requirement: native browsers, Vite,
  * React, Vue, and `nsh` runtimes all consume these custom properties directly.
- * Semantic tokens use CSS `light-dark()` so controls and containers adapt
- * across light panels and dark HUD surfaces.
+ * Polarity follows `color-scheme` (`:root`, `.light` / `.dark`, `[data-theme]`):
+ * canvas and readable ink use `light-dark()`; material fills stay constant;
+ * halo, border, focus, and elevation only raise contrast; `panel` / `hud`
+ * stay absolute scene locks.
  */
 @layer theme {
   :root,
@@ -45,11 +47,8 @@
       oklch(0.92 0.195 102 / 0.4)
     );
 
-    /* Porcelain light control surface */
-    --color-op-porcelain: light-dark(
-      oklch(0.965 0.002 340),
-      oklch(0.945 0.003 340)
-    );
+    /* Porcelain light control surface — physical fill, constant across themes */
+    --color-op-porcelain: oklch(0.965 0.002 340);
     --color-op-porcelain-hover: oklch(0.985 0.002 340);
     --color-op-porcelain-active: oklch(0.9 0.004 340);
     --color-op-porcelain-fg: oklch(0.32 0.004 260);
@@ -114,15 +113,41 @@
     --radius-op-lg: 0.5rem;
     --radius-op-pill: 9999px;
 
+    /*
+     * Drop-shadow contrast. `light` / `dark` / `accent` name the material,
+     * not the theme. Inner bevel highlights stay constant inside the shadow
+     * lists; only these alphas rise on a dark canvas.
+     */
+    --color-op-elevation-light: light-dark(
+      oklch(0 0 0 / 0.18),
+      oklch(0 0 0 / 0.42)
+    );
+    --color-op-elevation-dark: light-dark(
+      oklch(0 0 0 / 0.28),
+      oklch(0 0 0 / 0.5)
+    );
+    --color-op-elevation-accent: light-dark(
+      oklch(0 0 0 / 0.22),
+      oklch(0 0 0 / 0.45)
+    );
+    --color-op-elevation-press: light-dark(
+      oklch(0 0 0 / 0.16),
+      oklch(0 0 0 / 0.36)
+    );
+
     /* Tactile inner-highlight bevel + elevation shadows */
     --shadow-op-btn-light:
-      inset 0 1px 0 oklch(1 0 0 / 0.95), 0 3px 10px oklch(0 0 0 / 0.18);
+      inset 0 1px 0 oklch(1 0 0 / 0.95),
+      0 3px 10px var(--color-op-elevation-light);
     --shadow-op-btn-dark:
-      inset 0 1px 0 oklch(1 0 0 / 0.12), 0 3px 10px oklch(0 0 0 / 0.28);
+      inset 0 1px 0 oklch(1 0 0 / 0.12),
+      0 3px 10px var(--color-op-elevation-dark);
     --shadow-op-btn-accent:
-      inset 0 1px 0 oklch(1 0 0 / 0.6), 0 3px 12px oklch(0 0 0 / 0.22);
+      inset 0 1px 0 oklch(1 0 0 / 0.6),
+      0 3px 12px var(--color-op-elevation-accent);
     --shadow-op-btn-press:
-      inset 0 1px 3px oklch(0 0 0 / 0.2), 0 1px 3px oklch(0 0 0 / 0.16);
+      inset 0 1px 3px oklch(0 0 0 / 0.2),
+      0 1px 3px var(--color-op-elevation-press);
     --shadow-op-notify: 0 0 8px oklch(0.7 0.195 48 / 0.5);
 
     /* Subtle topographic contour & schematic grid background textures */

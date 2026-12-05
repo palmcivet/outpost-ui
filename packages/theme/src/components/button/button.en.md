@@ -18,7 +18,7 @@ Keep the `2px` halo clearance truly transparent so underlying surfaces show thro
 
 ### Top Inner Highlight & Micro-Texture
 
-- **Bevel & shadow**: Porcelain surfaces combine a `1px` inner top highlight (`inset 0 1px 0 oklch(1 0 0 / 0.95)`) with a soft drop shadow (`--shadow-op-btn-light`).
+- **Bevel & shadow**: Porcelain surfaces combine a constant `1px` inner top highlight (`inset 0 1px 0 oklch(1 0 0 / 0.95)`) with a soft drop shadow (`--shadow-op-btn-light`). The drop color `--color-op-elevation-light` only raises its alpha on a dark canvas.
 - **Topographic overlay**: Layer `--background-image-op-topo-*` (`5%–6%` opacity) over `background-color` so hover/active states transition fill lightness without flickering the texture.
 
 ### Flexible Left Connector Line
@@ -47,6 +47,8 @@ Keep the `2px` halo clearance truly transparent so underlying surfaces show thro
 | `secondary` | :origin-badge{origin="canon"}        | `--color-op-tactical` / `--color-op-tactical-fg`                                                    | Secondary or batch cleanup actions       | —                                 |
 | `ghost`     | :origin-badge{origin="extrapolated"} | Transparent / `--color-op-fg`, hover `--color-op-ghost-hover`                                       | Compact toolbar and table header actions | Outer halo disabled by default    |
 | `link`      | :origin-badge{origin="web-utility"}  | Transparent / `--color-op-link`, resting `1px` rule (`--color-op-link-underline`), hover solid line | Inline text and route navigation         | Halo disabled; no form submission |
+
+- **Inline metrics**: `link` does not use the capsule height. Height follows the content, line height is inherited, weight is `400`, and inline padding is `0.125rem`. Text wraps and stays selectable.
 
 ## Size Scale
 

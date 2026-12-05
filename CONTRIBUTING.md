@@ -5,14 +5,14 @@
 ```
 .agents/skills/     Component development workflow skills for this repo
 packages/
-  theme/            cross-framework shared CSS/Tokens + component drawing and usage specs
-  react/            React components + tests + demos + docs
-    docs/           Docus site shell, rendering the component library and design specs at standalone paths
+  theme/            Cross-framework CSS tokens, `@layer components` styles, and drawing specs
+  react/            React semantic DOM/ARIA components + tests + demos + docs
+  docs/             Docus site shell, rendering framework implementations and design specs at standalone paths
 ```
 
 ## Development
 
-Requires Node.js 22.23.4+.
+Requires Node.js 22+.
 
 ```bash
 pnpm build    # Full build

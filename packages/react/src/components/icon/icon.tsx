@@ -22,7 +22,7 @@ const SvgSlot = Slot as unknown as ComponentType<ComponentProps<"svg">>;
 
 export function Icon({
   icon: IconComponent,
-  size = "md",
+  size,
   tone = "current",
   label,
   asChild = false,
@@ -43,7 +43,7 @@ export function Icon({
   if (asChild) {
     return (
       <SvgSlot
-        data-slot="icon"
+        data-slot="op-icon"
         data-size={size}
         data-tone={tone}
         {...a11yProps}
@@ -57,7 +57,7 @@ export function Icon({
   if (IconComponent) {
     return (
       <IconComponent
-        data-slot="icon"
+        data-slot="op-icon"
         data-size={size}
         data-tone={tone}
         {...a11yProps}
@@ -78,7 +78,7 @@ export function Icon({
       aria-label={label}
       aria-hidden={label ? undefined : (props["aria-hidden"] ?? true)}
       focusable={label ? undefined : "false"}
-      data-slot="icon"
+      data-slot="op-icon"
       data-size={size}
       data-tone={tone}
       {...props}

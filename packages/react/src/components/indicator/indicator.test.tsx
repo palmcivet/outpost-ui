@@ -6,16 +6,16 @@ import { Indicator } from "./index";
 describe("Indicator", () => {
   it("renders a standalone concentric diamond with radar ping by default", () => {
     const html = renderToStaticMarkup(createElement(Indicator));
-    expect(html).toContain('data-slot="indicator"');
+    expect(html).toContain('data-slot="op-indicator"');
     expect(html).toContain('data-variant="default"');
     expect(html).toContain('data-size="md"');
-    expect(html).toContain('data-pulse="true"');
     expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain('data-slot="indicator-ping"');
+    expect(html).toContain('data-slot="op-indicator-ping"');
     expect(html).not.toContain("data-placement");
+    expect(html).not.toContain("data-offset");
   });
 
-  it("returns null when standalone show=false, but preserves wrapped children", () => {
+  it("returns null when standalone show=false, and omits the default offset on wrappers", () => {
     const empty = renderToStaticMarkup(
       createElement(Indicator, { show: false }),
     );
@@ -30,11 +30,20 @@ describe("Indicator", () => {
     );
     expect(wrappedHidden).toContain("<button");
     expect(wrappedHidden).toContain("Inbox");
-    expect(wrappedHidden).toContain('data-show="false"');
-    expect(wrappedHidden).not.toContain('data-slot="indicator-marker"');
+    expect(wrappedHidden).not.toContain('data-slot="op-indicator-marker"');
+
+    const wrappedDefault = renderToStaticMarkup(
+      createElement(
+        Indicator,
+        undefined,
+        createElement("button", { type: "button" }, "Inbox"),
+      ),
+    );
+    expect(wrappedDefault).toContain('data-placement="top-right"');
+    expect(wrappedDefault).not.toContain("data-offset");
   });
 
-  it("anchors onto wrapped elements with placement, offset, and status semantics", () => {
+  it("anchors onto wrapped elements with an explicit offset and status semantics", () => {
     const capsule = renderToStaticMarkup(
       createElement(
         Indicator,
@@ -44,10 +53,9 @@ describe("Indicator", () => {
     );
     expect(capsule).toContain('data-placement="top-right"');
     expect(capsule).toContain('data-offset="capsule"');
-    expect(capsule).toContain('data-show="true"');
-    expect(capsule).toContain('data-slot="indicator-marker"');
+    expect(capsule).toContain('data-slot="op-indicator-marker"');
     expect(capsule).toContain('role="status"');
     expect(capsule).toContain('aria-label="待领取奖励"');
-    expect(capsule).not.toContain('data-slot="indicator-ping"');
+    expect(capsule).not.toContain('data-slot="op-indicator-ping"');
   });
 });

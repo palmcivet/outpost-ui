@@ -4,17 +4,17 @@ description: Token contract and CSS entrypoints for Outpost UI.
 ---
 
 ::warning
-Every visual parameter must be defined first as a semantic `--*-op-*` token in `@outpost-ui/theme` (using CSS `light-dark()` for adaptive polarity). Raw `#hex`, `12px`, `rgba(...)`, `oklch(...)`, and arbitrary `-[...]` brackets are forbidden in component code, and brand or external IP prefixes are restricted strictly to `@outpost-ui/*` package scopes and `--*-op-*` `@theme` variables.
+Every visual parameter must be defined first as a semantic `--*-op-*` custom property in `tokens.css` (using CSS `light-dark()` for adaptive polarity). Tailwind utilities are registered separately in `tailwind.css` with `@theme inline reference`. Raw `#hex`, `12px`, `rgba(...)`, `oklch(...)`, and arbitrary `-[...]` brackets are forbidden in component code. Brand or external IP prefixes stay on `@outpost-ui/*` package scopes and `--*-op-*` custom properties.
 ::
 
 ::code-group
 
-```css [app.css]
+```css [app.css (Tailwind v4 + React)]
 @import "tailwindcss";
 @import "@outpost-ui/react/styles.css";
 ```
 
-```css [theme.css]
+```css [styles.css (Standard CSS / Non-Tailwind Host)]
 @import "@outpost-ui/theme/styles.css";
 ```
 

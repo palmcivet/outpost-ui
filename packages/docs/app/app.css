@@ -4,7 +4,7 @@
  * documentation chrome after Nuxt's docs (green, Inter, Outfit). Demo stages
  * follow the active light/dark color mode via `tokens.css` `light-dark()` tokens.
  */
-@import "../../theme/src/styles.css";
+@import "../../theme/src/tailwind.css";
 
 @source "./components/**/*.vue";
 @source "./layouts/**/*.vue";

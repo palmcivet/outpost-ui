@@ -41,10 +41,6 @@ export function Button({
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot : "button";
-  const resolvedHalo =
-    halo ??
-    (variant === "default" || variant === "primary" || variant === "secondary");
-
   const isCapsuleSize = size === "sm" || size === "md" || size === "lg";
   const hasTrailingIcon = icon !== undefined && icon !== null && isCapsuleSize;
   const hasDecorations = (line && isCapsuleSize) || hasTrailingIcon;
@@ -52,13 +48,13 @@ export function Button({
   const decorateContent = (label: ReactNode) => (
     <>
       {line && isCapsuleSize && (
-        <span data-slot="button-line" aria-hidden="true" />
+        <span data-slot="op-button-line" aria-hidden="true" />
       )}
       {label !== undefined && label !== null && (
-        <span data-slot="button-label">{label}</span>
+        <span data-slot="op-button-label">{label}</span>
       )}
       {hasTrailingIcon && (
-        <span data-slot="button-icon" aria-hidden="true">
+        <span data-slot="op-button-icon" aria-hidden="true">
           {icon}
         </span>
       )}
@@ -77,10 +73,10 @@ export function Button({
 
   return (
     <Comp
-      data-slot="button"
+      data-slot="op-button"
       data-variant={variant}
       data-size={size}
-      data-halo={resolvedHalo ? "true" : "false"}
+      data-halo={halo === undefined ? undefined : halo ? "true" : "false"}
       data-block={block ? "true" : undefined}
       {...(asChild ? {} : { type: type ?? "button" })}
       {...props}

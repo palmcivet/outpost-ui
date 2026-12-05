@@ -1,82 +1,78 @@
 /*
- * Cross-framework Indicator contract styles (`[data-slot="indicator"]`).
+ * Cross-framework Indicator contract styles (`[data-slot="op-indicator"]`).
+ *
+ * Slot values carry the `op-` prefix because `data-slot` is a page-global name
+ * shared with host libraries. Selectors match that name alone.
  *
  * Drives both standalone 45° concentric diamonds (`:not([data-placement])`) and
- * anchored wrapper badges (`[data-placement]` + `[data-slot="indicator-marker"]`),
- * plus reduced-motion-safe radar wave rings (`[data-slot="indicator-ping"]`).
+ * anchored wrapper badges (`[data-placement]` + `[data-slot="op-indicator-marker"]`),
+ * plus reduced-motion-safe radar wave rings (`[data-slot="op-indicator-ping"]`).
  */
 @layer components {
-  [data-slot="indicator"] {
+  [data-slot="op-indicator"] {
     --_ind-size: 0.625rem;
     --_ind-color: var(--color-op-notify);
     --_ind-shadow: var(--shadow-op-notify);
-    --_ind-outline: color-mix(
-      in oklab,
-      var(--color-op-notify) 75%,
-      transparent
-    );
+    --_ind-outline-alpha: 75%;
     --_ind-y: -0.25rem;
     --_ind-x: -0.25rem;
+
+    &[data-variant="accent"] {
+      --_ind-color: var(--color-op-accent);
+      --_ind-shadow: var(--shadow-op-btn-accent);
+    }
+
+    &[data-variant="muted"] {
+      --_ind-color: var(--color-op-fg-muted);
+      --_ind-shadow: none;
+      --_ind-outline-alpha: 55%;
+    }
+
+    &[data-size="sm"] {
+      --_ind-size: 0.5rem;
+    }
+
+    &[data-size="lg"] {
+      --_ind-size: 0.75rem;
+    }
+
+    &[data-offset="capsule"] {
+      --_ind-x: 0.625rem;
+    }
+
+    &[data-offset="circular"] {
+      --_ind-y: 0px;
+      --_ind-x: 0px;
+    }
+
+    &:not([data-placement]) {
+      position: relative;
+      margin: 0.25rem;
+    }
+
+    &[data-placement] {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    &[data-placement^="top-"] > [data-slot="op-indicator-marker"] {
+      top: var(--_ind-y);
+    }
+    &[data-placement^="bottom-"] > [data-slot="op-indicator-marker"] {
+      bottom: var(--_ind-y);
+    }
+    &[data-placement$="-right"] > [data-slot="op-indicator-marker"] {
+      right: var(--_ind-x);
+    }
+    &[data-placement$="-left"] > [data-slot="op-indicator-marker"] {
+      left: var(--_ind-x);
+    }
   }
 
-  [data-slot="indicator"][data-variant="accent"] {
-    --_ind-color: var(--color-op-accent);
-    --_ind-shadow: var(--shadow-op-btn-accent);
-    --_ind-outline: color-mix(
-      in oklab,
-      var(--color-op-accent) 75%,
-      transparent
-    );
-  }
-
-  [data-slot="indicator"][data-variant="muted"] {
-    --_ind-color: var(--color-op-fg-muted);
-    --_ind-shadow: none;
-    --_ind-outline: color-mix(
-      in oklab,
-      var(--color-op-fg-muted) 55%,
-      transparent
-    );
-  }
-
-  [data-slot="indicator"][data-size="sm"] {
-    --_ind-size: 0.5rem;
-  }
-
-  [data-slot="indicator"][data-size="md"] {
-    --_ind-size: 0.625rem;
-  }
-
-  [data-slot="indicator"][data-size="lg"] {
-    --_ind-size: 0.75rem;
-  }
-
-  /* Host silhouette anchor offsets */
-  [data-slot="indicator"][data-offset="default"] {
-    --_ind-y: -0.25rem;
-    --_ind-x: -0.25rem;
-  }
-
-  [data-slot="indicator"][data-offset="capsule"] {
-    --_ind-y: -0.25rem;
-    --_ind-x: 0.625rem;
-  }
-
-  [data-slot="indicator"][data-offset="circular"] {
-    --_ind-y: 0px;
-    --_ind-x: 0px;
-  }
-
-  [data-slot="indicator"][data-placement] {
-    position: relative;
-    display: inline-flex;
-    flex-shrink: 0;
-  }
-
-  /* Shared 45° concentric diamond core */
   :is(
-    [data-slot="indicator"]:not([data-placement]),
-    [data-slot="indicator-marker"]
+    [data-slot="op-indicator"]:not([data-placement]),
+    [data-slot="op-indicator-marker"]
   ) {
     pointer-events: none;
     display: inline-block;
@@ -87,54 +83,29 @@
     background-color: var(--_ind-color);
     color: var(--_ind-color);
     box-shadow: var(--_ind-shadow);
-    outline: 1px solid var(--_ind-outline);
+    outline: 1px solid
+      color-mix(
+        in oklab,
+        var(--_ind-color) var(--_ind-outline-alpha),
+        transparent
+      );
     outline-offset: 2px;
   }
 
-  [data-slot="indicator"]:not([data-placement]) {
-    position: relative;
-    margin: 0.25rem;
-  }
-
-  [data-slot="indicator"][data-placement] > [data-slot="indicator-marker"] {
+  [data-slot="op-indicator"][data-placement]
+    > [data-slot="op-indicator-marker"] {
     position: absolute;
     z-index: 10;
   }
 
-  [data-slot="indicator"][data-placement="top-right"]
-    > [data-slot="indicator-marker"] {
-    top: var(--_ind-y);
-    right: var(--_ind-x);
-  }
-
-  [data-slot="indicator"][data-placement="top-left"]
-    > [data-slot="indicator-marker"] {
-    top: var(--_ind-y);
-    left: var(--_ind-x);
-  }
-
-  [data-slot="indicator"][data-placement="bottom-right"]
-    > [data-slot="indicator-marker"] {
-    bottom: var(--_ind-y);
-    right: var(--_ind-x);
-  }
-
-  [data-slot="indicator"][data-placement="bottom-left"]
-    > [data-slot="indicator-marker"] {
-    bottom: var(--_ind-y);
-    left: var(--_ind-x);
-  }
-
-  [data-slot="indicator-ping"] {
+  [data-slot="op-indicator-ping"] {
     pointer-events: none;
     position: absolute;
     inset: 0;
     border: 1px solid currentColor;
     animation: var(--animate-op-diamond-ping);
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    [data-slot="indicator-ping"] {
+    @media (prefers-reduced-motion: reduce) {
       display: none;
     }
   }

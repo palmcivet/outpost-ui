@@ -7,7 +7,7 @@ description: 跨端样式与规范同目录落点、薄语义 DOM 壳层、双�
 
 新增或迭代组件时，按无框架主题层与框架语义适配包分层落点：
 
-1. **跨端样式与绘制规范（`@outpost-ui/theme`）**：`packages/theme/src/components/<name>/` 同目录维护 `<name>.css`（置于 `@layer components`，完全由 `data-slot`、`data-*` 与原生 HTML/ARIA 状态驱动所有几何公式、状态矩阵与极性配色）与 `<name>.{cn,en}.md` 双语规范，并由 `packages/theme/src/styles.css` 汇总导出。`@outpost-ui/theme` 保持零 JS 构建与零框架运行时依赖。
+1. **跨端样式与绘制规范（`@outpost-ui/theme`）**：`tokens.css` 定义 100% 标准 W3C CSS 变量，`tailwind.css` 通过 `@theme inline reference` 零重复映射 Tailwind v4 工具类；`packages/theme/src/components/<name>/` 同目录维护 `<name>.css`（置于 `@layer components`，由 `data-slot="op-<name>"`（子槽 `op-<name>-<part>`）、`data-*` 与原生 HTML/ARIA 状态驱动全部几何公式、默认外环与极性配色）与 `<name>.{cn,en}.md` 双语规范，并由 `packages/theme/src/styles.css` 汇总导出。`@outpost-ui/theme` 保持零 JS 构建与零工具链强依赖。
 2. **框架组件同目录与扁平导出**：`packages/<framework>/src/components/<name>/`（如 `packages/react/src/components/<name>/`）同目录维护 `index.ts`、`<name>.tsx`、`<name>.test.tsx`、`<name>.demo.tsx`、`<name>.cn.md` 与 `<name>.en.md`，并在包根 `src/index.ts` 与 `src/demos.ts` 扁平注册。无论组件属于 `atomic`（原子组件）还是 `domain`（业务组件），均共享同一扁平源码目录与 ESM 根导出以支持原生 Tree-shaking，不在包导出层拆分二级路径。
 3. **外部资产零耦合**：严禁向本仓拷贝外部参考截图，禁止在代码、注释或文档中出现外部图鉴仓库名、本地挂载路径或截图文件名（公开介绍文案可正常说明设计灵感源自《明日方舟：终末地》）。
 
@@ -24,7 +24,7 @@ description: 跨端样式与规范同目录落点、薄语义 DOM 壳层、双�
 
 ## 防脆弱单测与验收门禁
 
-- **选择器契约**：单测仅围绕语义标签、`data-slot`、`data-*` 与 ARIA 属性断言，确保任意新框架实现只要满足同一套 DOM 契约即可直接复用 `@outpost-ui/theme` 整套样式与测试规范。
+- **选择器契约**：单测用字符串包含断言语义标签、`data-slot`、`data-*` 与 ARIA 属性，不解析 HTML，也不比对属性顺序。任意新框架满足同一 DOM 契约即可复用整套样式。
 - **必测覆盖面**：
   1. 默认变体与尺寸下的语义标签、`data-slot` 及 `data-*` 属性；
   2. 外部 `className` 透传及多态宿主类名合并；

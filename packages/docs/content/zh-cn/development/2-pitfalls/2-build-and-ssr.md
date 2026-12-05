@@ -35,7 +35,7 @@ description: pnpm 原生依赖、跨框架演示 SSR 预渲染水合、前置类
 
 - **现象**：在 `nuxt.config.ts` 的 `css` 数组中另起文件写 `@source` 时，演示工具类不生成。
 - **根因**：`css` 数组项会作为独立入口编译，脱离 Docus 主 Tailwind 上下文；而 `app/app.css` 会被自动拼接进主入口。
-- **解决方式**：`@source "../../*/src/components/**/*.demo.*";` 与 `@import "../../theme/src/styles.css";` 统一写在 `packages/docs/app/app.css` 中，且不重复 `@import "tailwindcss"`。
+- **解决方式**：`@source "../../*/src/components/**/*.demo.*";` 与 `@import "../../theme/src/tailwind.css";` 统一写在 `packages/docs/app/app.css` 中，且不重复 `@import "tailwindcss"`。
 - **验证点**：`[data-slot="demo"]` 在亮暗主题下样式均完整生效。
 
 ## `nuxt generate` 静态预渲染必须配置 `site.url`

@@ -9,7 +9,7 @@ description: op- 命名空间、三层 OKLCH 语义变量表与样式入口。
 
 ## 命名空间与三层分工
 
-遵循**命名最小作用域原则**：仅全局扁平层（npm 包作用域 `@outpost-ui/*` 与 CSS `@theme` 变量 `--*-op-*`）携带前缀，避免污染宿主项目的 `rounded-md`、`font-sans` 或 `--ui-*` 变量；组件与图标导出名、HTML 属性及状态键严禁硬编码品牌或外部 IP 前缀：
+遵循**命名最小作用域原则**：仅全局扁平层携带 `op-` 前缀，避免污染宿主项目的 `rounded-md`、`font-sans` 或 `--ui-*` 变量。这一层包括 npm 包作用域 `@outpost-ui/*`、CSS 自定义属性 `--*-op-*`，以及 `data-slot` 的值（`op-button`、`op-button-line`）。组件导出名、`data-variant` 与 `data-size` 不加前缀：
 
 1. **基础尺度**：色相、明度梯度、字重与圆角阶梯。
 2. **语义 Token**：表达画布、面板极性、控件表面、信号强调与分离外环，供组件变体直接绑定。
@@ -55,13 +55,15 @@ description: op- 命名空间、三层 OKLCH 语义变量表与样式入口。
 
 ::code-group
 
-```css [app.css (React)]
+```css [app.css (Tailwind v4 + React)]
 @import "tailwindcss";
 @import "@outpost-ui/react/styles.css";
 ```
 
-```css [theme.css (Theme Only)]
+```css [styles.css (纯标准 CSS / 无 Tailwind 宿主)]
 @import "@outpost-ui/theme/styles.css";
 ```
 
 ::
+
+变量值只写在 `packages/theme/src/tokens.css`。需要 `bg-op-*` 一类工具类时，在 `packages/theme/src/tailwind.css` 用 `@theme inline reference` 增加一行同名引用。纯 CSS 宿主只引入 `styles.css`。

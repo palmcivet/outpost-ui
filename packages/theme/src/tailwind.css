@@ -1,0 +1,69 @@
+/*
+ * Tailwind CSS v4 utility bridge for `@outpost-ui/theme`.
+ *
+ * Imports the standard CSS stylesheet (`styles.css`) and registers `op-*`
+ * variables via `@theme inline reference` so Tailwind generates `bg-op-*`,
+ * `rounded-op-*`, `shadow-op-*`, and `font-op-*` utilities without duplicating
+ * `:root` declarations. Non-Tailwind hosts can import `styles.css` directly.
+ */
+@import "./styles.css";
+
+@theme inline reference {
+  --color-op-bg: var(--color-op-bg);
+  --color-op-surface: var(--color-op-surface);
+  --color-op-panel: var(--color-op-panel);
+  --color-op-panel-fg: var(--color-op-panel-fg);
+  --color-op-hud: var(--color-op-hud);
+  --color-op-hud-fg: var(--color-op-hud-fg);
+  --color-op-border: var(--color-op-border);
+  --color-op-fg: var(--color-op-fg);
+  --color-op-fg-muted: var(--color-op-fg-muted);
+  --color-op-ghost-hover: var(--color-op-ghost-hover);
+  --color-op-ghost-active: var(--color-op-ghost-active);
+  --color-op-link: var(--color-op-link);
+  --color-op-link-hover: var(--color-op-link-hover);
+  --color-op-link-underline: var(--color-op-link-underline);
+  --color-op-porcelain: var(--color-op-porcelain);
+  --color-op-porcelain-hover: var(--color-op-porcelain-hover);
+  --color-op-porcelain-active: var(--color-op-porcelain-active);
+  --color-op-porcelain-fg: var(--color-op-porcelain-fg);
+  --color-op-porcelain-border: var(--color-op-porcelain-border);
+  --color-op-tactical: var(--color-op-tactical);
+  --color-op-tactical-hover: var(--color-op-tactical-hover);
+  --color-op-tactical-active: var(--color-op-tactical-active);
+  --color-op-tactical-fg: var(--color-op-tactical-fg);
+  --color-op-tactical-border: var(--color-op-tactical-border);
+  --color-op-accent: var(--color-op-accent);
+  --color-op-accent-hover: var(--color-op-accent-hover);
+  --color-op-accent-active: var(--color-op-accent-active);
+  --color-op-accent-fg: var(--color-op-accent-fg);
+  --color-op-accent-border: var(--color-op-accent-border);
+  --color-op-focus: var(--color-op-focus);
+  --color-op-notify: var(--color-op-notify);
+  --color-op-halo-light: var(--color-op-halo-light);
+  --color-op-halo-light-hover: var(--color-op-halo-light-hover);
+  --color-op-halo-dark: var(--color-op-halo-dark);
+  --color-op-halo-dark-hover: var(--color-op-halo-dark-hover);
+  --color-op-halo-accent: var(--color-op-halo-accent);
+  --color-op-halo-accent-hover: var(--color-op-halo-accent-hover);
+
+  --radius-op-sm: var(--radius-op-sm);
+  --radius-op-md: var(--radius-op-md);
+  --radius-op-lg: var(--radius-op-lg);
+  --radius-op-pill: var(--radius-op-pill);
+
+  --shadow-op-btn-light: var(--shadow-op-btn-light);
+  --shadow-op-btn-dark: var(--shadow-op-btn-dark);
+  --shadow-op-btn-accent: var(--shadow-op-btn-accent);
+  --shadow-op-btn-press: var(--shadow-op-btn-press);
+  --shadow-op-notify: var(--shadow-op-notify);
+
+  --background-image-op-topo-light: var(--background-image-op-topo-light);
+  --background-image-op-topo-dark: var(--background-image-op-topo-dark);
+  --background-image-op-grid: var(--background-image-op-grid);
+
+  --animate-op-diamond-ping: var(--animate-op-diamond-ping);
+
+  --font-op-sans: var(--font-op-sans);
+  --font-op-mono: var(--font-op-mono);
+}

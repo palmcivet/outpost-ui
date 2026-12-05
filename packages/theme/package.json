@@ -7,13 +7,14 @@
     "**/*.css"
   ],
   "files": [
-    "src"
+    "src/**/*.css"
   ],
   "exports": {
-    "./components/*/*.css": "./src/components/*/*.css",
+    "./components/*": "./src/components/*",
     "./tokens.css": "./src/tokens.css",
     "./base.css": "./src/base.css",
     "./styles.css": "./src/styles.css",
+    "./tailwind.css": "./src/tailwind.css",
     "./package.json": "./package.json"
   }
 }

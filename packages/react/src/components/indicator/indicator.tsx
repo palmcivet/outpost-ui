@@ -41,7 +41,7 @@ export function Indicator({
     : ({ "aria-hidden": true } as const);
 
   const pingNode = pulse ? (
-    <span data-slot="indicator-ping" aria-hidden="true" />
+    <span data-slot="op-indicator-ping" aria-hidden="true" />
   ) : null;
 
   if (children === undefined || children === null) {
@@ -49,10 +49,9 @@ export function Indicator({
 
     return (
       <span
-        data-slot="indicator"
+        data-slot="op-indicator"
         data-variant={variant}
         data-size={size}
-        data-pulse={pulse ? "true" : "false"}
         {...markerA11y}
         {...props}
       >
@@ -63,21 +62,16 @@ export function Indicator({
 
   return (
     <span
-      data-slot="indicator"
+      data-slot="op-indicator"
       data-variant={variant}
       data-size={size}
       data-placement={placement}
-      data-offset={offset}
-      data-show={show ? "true" : "false"}
+      data-offset={offset === "default" ? undefined : offset}
       {...props}
     >
       {children}
       {show && (
-        <span
-          data-slot="indicator-marker"
-          data-pulse={pulse ? "true" : "false"}
-          {...markerA11y}
-        >
+        <span data-slot="op-indicator-marker" {...markerA11y}>
           {pingNode}
         </span>
       )}

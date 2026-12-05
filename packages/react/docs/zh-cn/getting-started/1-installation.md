@@ -5,7 +5,7 @@ description: 在 React 项目中安装并配置 Outpost UI。
 
 ## 环境要求
 
-- **Node.js** `22.23.4+`
+- **Node.js** `22+`
 - **React** `19+`
 - **Tailwind CSS** `v4`
 
@@ -41,7 +41,7 @@ bun add @outpost-ui/react
 ```
 
 ::tip
-`@outpost-ui/react/styles.css` 等价重导出了 `@outpost-ui/theme/styles.css`（包含全部 `--*-op-*` 变量、`[data-theme]` 极性规则与 `@layer components` 组件契约样式），多框架混用时只需引入一次。
+`@outpost-ui/react/styles.css` 重导出了 `@outpost-ui/theme/tailwind.css`（包含标准 CSS Token、`[data-theme]` 极性规则、`@layer components` 组件契约样式及 Tailwind v4 `@theme inline reference` 映射）；若宿主不使用 Tailwind CSS，可直接引入纯标准样式表 `@outpost-ui/theme/styles.css`。
 ::
 
 ## 使用组件

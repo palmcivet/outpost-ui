@@ -1,62 +1,48 @@
 /*
- * Cross-framework Icon contract styles (`[data-slot="icon"]`).
+ * Cross-framework Icon contract styles (`[data-slot="op-icon"]`).
  *
- * Framework-agnostic: any SVG element carrying `data-slot="icon"` plus optional
- * `data-size` and `data-tone` attributes receives identical scale and polarity.
+ * Inherits `--_host-icon-size` from parent controls (defaulting to `1rem`) when
+ * `data-size` is omitted, while honoring explicit `data-size` and `data-tone`.
  */
 @layer components {
-  [data-slot="icon"] {
+  [data-slot="op-icon"] {
+    --_icon-size: var(--_host-icon-size, 1rem);
+
     display: inline-block;
     flex-shrink: 0;
     user-select: none;
     vertical-align: middle;
-    width: 1rem;
-    height: 1rem;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
     color: currentColor;
-  }
 
-  [data-slot="icon"][data-size="xs"] {
-    width: 0.75rem;
-    height: 0.75rem;
-  }
+    &[data-size="xs"] {
+      --_icon-size: 0.75rem;
+    }
+    &[data-size="sm"] {
+      --_icon-size: 0.875rem;
+    }
+    &[data-size="md"] {
+      --_icon-size: 1rem;
+    }
+    &[data-size="lg"] {
+      --_icon-size: 1.25rem;
+    }
+    &[data-size="xl"] {
+      --_icon-size: 1.5rem;
+    }
 
-  [data-slot="icon"][data-size="sm"] {
-    width: 0.875rem;
-    height: 0.875rem;
-  }
-
-  [data-slot="icon"][data-size="md"] {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  [data-slot="icon"][data-size="lg"] {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  [data-slot="icon"][data-size="xl"] {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  [data-slot="icon"][data-tone="current"] {
-    color: currentColor;
-  }
-
-  [data-slot="icon"][data-tone="fg"] {
-    color: var(--color-op-fg);
-  }
-
-  [data-slot="icon"][data-tone="muted"] {
-    color: var(--color-op-fg-muted);
-  }
-
-  [data-slot="icon"][data-tone="accent"] {
-    color: var(--color-op-accent);
-  }
-
-  [data-slot="icon"][data-tone="notify"] {
-    color: var(--color-op-notify);
+    &[data-tone="fg"] {
+      color: var(--color-op-fg);
+    }
+    &[data-tone="muted"] {
+      color: var(--color-op-fg-muted);
+    }
+    &[data-tone="accent"] {
+      color: var(--color-op-accent);
+    }
+    &[data-tone="notify"] {
+      color: var(--color-op-notify);
+    }
   }
 }

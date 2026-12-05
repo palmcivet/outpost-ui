@@ -5,7 +5,7 @@ description: Install and configure Outpost UI in a React project.
 
 ## Prerequisites
 
-- **Node.js** `22.23.4+`
+- **Node.js** `22+`
 - **React** `19+`
 - **Tailwind CSS** `v4`
 
@@ -41,7 +41,7 @@ bun add @outpost-ui/react
 ```
 
 ::tip
-`@outpost-ui/react/styles.css` re-exports `@outpost-ui/theme/styles.css` (`--*-op-*` tokens, `[data-theme]` polarity scopes, and `@layer components` contract styles) — import either entrypoint once per app.
+`@outpost-ui/react/styles.css` re-exports `@outpost-ui/theme/tailwind.css` (standard CSS tokens, `[data-theme]` polarity scopes, `@layer components` contract styles, and Tailwind v4 `@theme inline reference` mappings). Non-Tailwind hosts can import the pure W3C stylesheet `@outpost-ui/theme/styles.css` directly.
 ::
 
 ## Usage

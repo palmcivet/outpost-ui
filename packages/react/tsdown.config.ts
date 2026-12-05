@@ -17,5 +17,4 @@ export default defineConfig({
     alwaysBundle: ["lucide-react"],
     onlyBundle: ["lucide-react"],
   },
-  copy: [{ from: "src/styles.css", to: "dist" }],
 });

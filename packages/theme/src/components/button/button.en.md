@@ -58,10 +58,12 @@ Keep the `2px` halo clearance truly transparent so underlying surfaces show thro
 | `md` (default) | `40px`         | `14px`    | `icon` (`40 × 40px`)    |
 | `lg`           | `48px`         | `16px`    | `icon-lg` (`48 × 48px`) |
 
+Keep the size scale closed. Do not add `xs`, `xl`, or a one-off height to match a single frame.
+
 ## States & Accessibility
 
 - **Default**: Establishes surface polarity, top inner highlight, and detached halo.
-- **Hover**: Elevates surface lightness and halo contrast without layout shift.
+- **Hover**: Signals interactivity only. Elevates surface lightness and halo contrast without layout shift.
 - **Active**: `100ms` transition to pressed tone and recessed shadow (`--shadow-op-btn-press`); no spring bounce.
 - **Focus-visible**: :kbd{value="Tab"} focus renders a `2px` high-contrast ring (`--color-op-focus`).
 - **Disabled**: `45%` opacity with pointer events disabled.

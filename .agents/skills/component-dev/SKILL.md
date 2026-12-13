@@ -13,6 +13,7 @@ Before writing code or prose, read the canonical specifications instead of guess
 
 - **Tokens & Polarity**: `packages/docs/content/zh-cn/guide/2-design-system/2-tokens.md`
 - **Accessibility & DOM Contract**: `packages/docs/content/zh-cn/guide/2-design-system/3-component-contract.md`
+- **Composition Patterns & Interaction Rules**: `packages/docs/content/zh-cn/guide/2-design-system/4-patterns.md`
 - **Component, Demo & Test Conventions**: `packages/docs/content/zh-cn/development/1-conventions/1-component-and-testing.md`
 - **ASD-STE100 Authoring & MDC Parity**: `packages/docs/content/zh-cn/development/1-conventions/2-docs-and-authoring.md`
 - **Known Pitfalls (when touching build/SSR/MDC)**: `packages/docs/content/zh-cn/development/2-pitfalls/`
@@ -24,8 +25,8 @@ Before writing code or prose, read the canonical specifications instead of guess
 
 ## Stage 2: Shared Tokens, Contract CSS & Specification (`packages/theme/`)
 
-1. Determine the component's granularity (`scope: "atomic" | "domain"`) and variant-level design origins (`Game Canon`, `Extrapolated`, `Web Utility`) per `3-component-contract.md`.
-2. Define required `--*-op-*` tokens as standard CSS custom properties in `packages/theme/src/tokens.css` (plus `@theme inline reference` mappings in `packages/theme/src/tailwind.css`) following `2-tokens.md`, author the framework-agnostic `@layer components` stylesheet in `packages/theme/src/components/<name>/<name>.css` keyed strictly on `[data-slot="op-<name>"]` (child slots `op-<name>-<part>`) / `data-*` / native HTML & ARIA states, and import it from `packages/theme/src/styles.css`.
+1. Determine the component's granularity (`scope: "atomic" | "domain"`) and variant-level design origins (`Game Canon`, `Extrapolated`, `Web Utility`) per `3-component-contract.md`. Do not add a variant or size step without a real, repeating scene. A one-off deviation is an Override. Repeating page assembly belongs in `4-patterns.md`, not in a new component.
+2. Define required `--*-op-*` tokens as standard CSS custom properties in `packages/theme/src/tokens.css` (plus `@theme inline reference` mappings in `packages/theme/src/tailwind.css`) following `2-tokens.md`. Keep functional `warning` / `danger` / `success` hues off `accent` and `notify`. Use `--shadow-op-elevation-*` for container altitude and `--shadow-op-btn-*` for control bevels. Author the framework-agnostic `@layer components` stylesheet in `packages/theme/src/components/<name>/<name>.css` keyed strictly on `[data-slot="op-<name>"]` (child slots `op-<name>-<part>`) / `data-*` / native HTML & ARIA states, and import it from `packages/theme/src/styles.css`.
 3. Author or update bilingual cross-framework specifications in `packages/theme/src/components/<name>/<name>.{cn,en}.md` (including `scope` in frontmatter, unnumbered headings, geometry, formulas, token bindings, `:origin-badge{origin="canon" | "extrapolated" | "web-utility"}` in specification origin tables/lists, sizes, state matrix, and accessibility).
 
 ## Stage 3: Framework Implementation (`packages/<framework>/src/components/<name>/`)

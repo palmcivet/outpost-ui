@@ -6,7 +6,7 @@ description: 独立路由、ASD-STE100 精简写作、MDC 演示对齐及文档�
 ## 路由契约、粒度元数据与双语边界
 
 - **无查询字符串独立路径**：每篇文档均拥有独立静态路径（如 `/<locale>/<framework>/components/<name>`、`/<locale>/theme/components/<name>`），不使用查询参数切换框架或规范视图。
-- **粒度 Frontmatter 与设计来源落点**：组件文档与跨端规范在 YAML Frontmatter 中声明 `scope`（`"atomic" | "domain"`）以驱动侧栏「原子组件 / 业务组件」分组；变体的设计来源统一在设计系统指南与跨端规范页（`packages/theme/src/components/`）中使用 `:origin-badge{origin="canon" | "extrapolated" | "web-utility"}` 徽标与正文区分展示，禁止在组件实现页的演示章节或 API 文档中堆砌徽标或硬拆同维度变体演示。
+- **粒度 Frontmatter 与设计来源落点**：组件文档与跨端规范在 YAML Frontmatter 中声明 `scope`（`"atomic" | "domain"`）以驱动侧栏「原子组件 / 业务组件」分组；变体的设计来源统一在设计系统指南与跨端规范页（`packages/theme/src/components/`）中使用 `:origin-badge{origin="canon" | "extrapolated" | "web-utility"}` 徽标与正文区分展示，禁止在组件实现页的演示章节或 API 文档中堆砌徽标或硬拆同维度变体演示。装配模式写在指南 `4-patterns.md`，不声明 `scope`，不进入组件侧栏。
 - **双语同步与壳层隔离**：组件用法、API 表、跨端绘制规范及安装指南同步维护完整的 `.cn.md` 与 `.en.md`；`packages/docs` 仅作站点渲染外壳与全局指南/工程规范容器，不存放具体组件的业务文档。
 
 ## ASD-STE100 精简写作与版式优先

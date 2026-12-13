@@ -50,6 +50,13 @@ return (
 - **解决方式**：槽值固定为 `op-<component>`，子槽为 `op-<component>-<part>`。选择器只写这一个槽名，不用 `data-variant` 或 `data-tone` 再滤一遍。
 - **验证点**：检索 `packages/theme/src/components/`，每个 `data-slot` 的值都以 `op-` 开头。
 
+## 用信号黄或提示橙充当功能告警
+
+- **现象**：警告条、失败提示或成功回执使用信号黄胶囊或未读橙菱形。用户分不清主确认、未读角标与系统告警。
+- **根因**：品牌强调色与功能状态色共用同一色相。
+- **解决方式**：信号黄 `--color-op-accent` 只用于主确认与焦点。提示橙 `--color-op-notify` 只用于未读菱形。功能告警使用 `--color-op-warning`、`--color-op-danger`、`--color-op-success`，并搭配 `1px` 描边与图标。
+- **验证点**：检索告警样式。确认警告、危险与成功填色不使用 `bg-op-accent` 或 `bg-op-notify`。
+
 ## 在模块或属性层级硬编码品牌前缀
 
 - **现象**：公开图标名、局部极性类名或演示容器被绑死旧品牌或外部 IP 前缀，重命名时引发破坏性变更与跨包耦合。

@@ -19,12 +19,12 @@ description: op- 命名空间、三层 OKLCH 语义变量表与样式入口。
 
 `color-scheme`（`:root`、`.light` / `.dark`、`[data-theme]`）驱动全部 `light-dark()`。组件样式只绑定语义 Token。
 
-| 极性     | Token                                                                                    | 日夜切换时                                       |
-| -------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| 自适应   | `bg`、`surface`、`border`（容器描边）、`fg`、`fg-muted`、`ghost-*`、`link*`              | 浅冷灰面板与深炭灰终端互换，正文与幽灵底随底板走 |
-| 材质恒定 | `porcelain*` 填色与前景、`tactical*` 填色与前景、`accent*` 填色与前景、`notify`          | 瓷白、战术深灰、信号黄保持物理本色               |
-| 仅对比度 | `porcelain-border`、`tactical-border`、`accent-border`、`focus`、`halo-*`、`elevation-*` | 色相不动，夜间只提高明度或不透明度               |
-| 绝对锁定 | `panel` / `panel-fg`、`hud` / `hud-fg`                                                   | 写死绝对色。页面主题变化时底板保持游戏内的那一块 |
+| 极性     | Token                                                                                                          | 日夜切换时                                                 |
+| -------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 自适应   | `bg`、`surface`、`border`（容器描边）、`fg`、`fg-muted`、`ghost-*`、`link*`、`warning*`、`danger*`、`success*` | 浅冷灰面板与深炭灰终端互换，正文、幽灵底与告警墨色随底板走 |
+| 材质恒定 | `porcelain*` 填色与前景、`tactical*` 填色与前景、`accent*` 填色与前景、`notify`                                | 瓷白、战术深灰、信号黄保持物理本色                         |
+| 仅对比度 | `porcelain-border`、`tactical-border`、`accent-border`、`focus`、`halo-*`、`elevation-*`                       | 色相不动，夜间只提高明度或不透明度                         |
+| 绝对锁定 | `panel` / `panel-fg`、`hud` / `hud-fg`                                                                         | 写死绝对色。页面主题变化时底板保持游戏内的那一块           |
 
 局部还原游戏内深浅穿插时，极性范围与绝对底板成对使用：
 
@@ -50,28 +50,32 @@ description: op- 命名空间、三层 OKLCH 语义变量表与样式入口。
 
 ### 控件表面、信号色与外环
 
-| Token 变量                            | Tailwind 工具类                      | 极性     | 默认值                                  | 职责                                                        |
-| ------------------------------------- | ------------------------------------ | -------- | --------------------------------------- | ----------------------------------------------------------- |
-| `--color-op-porcelain`                | `bg-op-porcelain`                    | 材质恒定 | `oklch(0.965 0.002 340)`                | 瓷白主交互表面（含恒定的 `-hover` / `-active`）             |
-| `--color-op-porcelain-fg`             | `text-op-porcelain-fg`               | 材质恒定 | `oklch(0.32 0.004 260)`                 | 瓷白表面深炭灰文字与反转圆章底色                            |
-| `--color-op-porcelain-border`         | `border-op-porcelain-border`         | 仅对比度 | `light-dark(0.7, 0.76)`                 | 瓷白控件内沿描边                                            |
-| `--color-op-tactical`                 | `bg-op-tactical`                     | 材质恒定 | `oklch(0.38 0.005 260 / 0.94)`          | 战术深灰表面（含恒定的 `-hover` / `-active` / `-fg`）       |
-| `--color-op-tactical-border`          | `border-op-tactical-border`          | 仅对比度 | `light-dark(0.3, 0.54)`                 | 战术深灰描边                                                |
-| `--color-op-accent` / `accent-fg`     | `bg-op-accent` / `text-op-accent-fg` | 材质恒定 | `oklch(0.92 0.195 102)` / `oklch(0.25)` | 信号黄强调表面与深炭灰前景（含恒定的 `-hover` / `-active`） |
-| `--color-op-accent-border`            | `border-op-accent-border`            | 仅对比度 | `light-dark(0.74, 0.8)`                 | 信号黄内沿描边                                              |
-| `--color-op-focus`                    | `outline-op-focus`                   | 仅对比度 | `light-dark(0.62, 0.92)`                | 高对比键盘焦点环                                            |
-| `--color-op-notify`                   | `bg-op-notify`                       | 材质恒定 | `oklch(0.7 0.195 48)`                   | `45°` 同心菱形未读提示信号橙                                |
-| `--color-op-halo-{light,dark,accent}` | `outline-op-halo-*`                  | 仅对比度 | `light-dark(...)`                       | 分离式 `1px` 外轮廓环（含 `-hover`）                        |
+| Token 变量                              | Tailwind 工具类                                | 极性     | 默认值                                  | 职责                                                        |
+| --------------------------------------- | ---------------------------------------------- | -------- | --------------------------------------- | ----------------------------------------------------------- |
+| `--color-op-porcelain`                  | `bg-op-porcelain`                              | 材质恒定 | `oklch(0.965 0.002 340)`                | 瓷白主交互表面（含恒定的 `-hover` / `-active`）             |
+| `--color-op-porcelain-fg`               | `text-op-porcelain-fg`                         | 材质恒定 | `oklch(0.32 0.004 260)`                 | 瓷白表面深炭灰文字与反转圆章底色                            |
+| `--color-op-porcelain-border`           | `border-op-porcelain-border`                   | 仅对比度 | `light-dark(0.7, 0.76)`                 | 瓷白控件内沿描边                                            |
+| `--color-op-tactical`                   | `bg-op-tactical`                               | 材质恒定 | `oklch(0.38 0.005 260 / 0.94)`          | 战术深灰表面（含恒定的 `-hover` / `-active` / `-fg`）       |
+| `--color-op-tactical-border`            | `border-op-tactical-border`                    | 仅对比度 | `light-dark(0.3, 0.54)`                 | 战术深灰描边                                                |
+| `--color-op-accent` / `accent-fg`       | `bg-op-accent` / `text-op-accent-fg`           | 材质恒定 | `oklch(0.92 0.195 102)` / `oklch(0.25)` | 信号黄强调表面与深炭灰前景（含恒定的 `-hover` / `-active`） |
+| `--color-op-accent-border`              | `border-op-accent-border`                      | 仅对比度 | `light-dark(0.74, 0.8)`                 | 信号黄内沿描边                                              |
+| `--color-op-focus`                      | `outline-op-focus`                             | 仅对比度 | `light-dark(0.62, 0.92)`                | 高对比键盘焦点环                                            |
+| `--color-op-notify`                     | `bg-op-notify`                                 | 材质恒定 | `oklch(0.7 0.195 48)`                   | `45°` 同心菱形未读提示信号橙                                |
+| `--color-op-warning` / `warning-border` | `text-op-warning` / `border-op-warning-border` | 自适应   | `light-dark(...)`                       | 功能警告墨色与描边。色相约 `85°`，离开信号黄与提示橙        |
+| `--color-op-danger` / `danger-border`   | `text-op-danger` / `border-op-danger-border`   | 自适应   | `light-dark(...)`                       | 功能危险墨色与描边。色相约 `25°`                            |
+| `--color-op-success` / `success-border` | `text-op-success` / `border-op-success-border` | 自适应   | `light-dark(...)`                       | 功能成功墨色与描边。色相约 `165°`                           |
+| `--color-op-halo-{light,dark,accent}`   | `outline-op-halo-*`                            | 仅对比度 | `light-dark(...)`                       | 分离式 `1px` 外轮廓环（含 `-hover`）                        |
 
 ### 几何、阴影、纹理与字体
 
-| Token 变量                                          | 值 / 说明                                                                         | 职责                                          |
-| --------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------- |
-| `--radius-op-{sm,md,lg,pill}`                       | `0.125rem` / `0.25rem` / `0.5rem` / `9999px`                                      | 微标记、浮层、面板与全胶囊圆角                |
-| `--color-op-elevation-{light,dark,accent,press}`    | 日间 α `0.18` / `0.28` / `0.22` / `0.16`，夜间 α `0.42` / `0.5` / `0.45` / `0.36` | 落影色。`light` / `dark` 表示材质，不表示日夜 |
-| `--shadow-op-btn-{light,dark,accent,press}`         | 恒定顶部 `1px` 内高光 + `elevation` 落影                                          | 立体浮起层次与 `:active` 按压反馈             |
-| `--background-image-op-{topo-light,topo-dark,grid}` | 内联 SVG 纹理                                                                     | 胶囊等高线暗纹与舞台方格底纹                  |
-| `--font-op-{sans,mono}`                             | 无衬线 / 等宽字体栈                                                               | 界面正文与数值代码字体                        |
+| Token 变量                                          | 值 / 说明                                                                         | 职责                                              |
+| --------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `--radius-op-{sm,md,lg,pill}`                       | `0.125rem` / `0.25rem` / `0.5rem` / `9999px`                                      | 微标记、浮层、面板与全胶囊圆角                    |
+| `--color-op-elevation-{light,dark,accent,press}`    | 日间 α `0.18` / `0.28` / `0.22` / `0.16`，夜间 α `0.42` / `0.5` / `0.45` / `0.36` | 按钮落影色。`light` / `dark` 表示材质，不表示日夜 |
+| `--shadow-op-btn-{light,dark,accent,press}`         | 恒定顶部 `1px` 内高光 + `elevation` 落影                                          | 立体浮起层次与 `:active` 按压反馈                 |
+| `--shadow-op-elevation-{rest,raised,float,modal}`   | 随海拔增强的容器外阴影                                                            | 贴地面板、抬起卡片、浮层与模态终端                |
+| `--background-image-op-{topo-light,topo-dark,grid}` | 内联 SVG 纹理                                                                     | 胶囊等高线暗纹与舞台方格底纹                      |
+| `--font-op-{sans,mono}`                             | 无衬线 / 等宽字体栈                                                               | 界面正文与数值代码字体                            |
 
 ## 样式入口
 

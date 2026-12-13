@@ -8,8 +8,13 @@ description: 跨端样式与规范同目录落点、薄语义 DOM 壳层、双�
 新增或迭代组件时，按无框架主题层与框架语义适配包分层落点：
 
 1. **跨端样式与绘制规范（`@outpost-ui/theme`）**：`tokens.css` 定义 100% 标准 W3C CSS 变量，`tailwind.css` 通过 `@theme inline reference` 零重复映射 Tailwind v4 工具类；`packages/theme/src/components/<name>/` 同目录维护 `<name>.css`（置于 `@layer components`，由 `data-slot="op-<name>"`（子槽 `op-<name>-<part>`）、`data-*` 与原生 HTML/ARIA 状态驱动全部几何公式、默认外环与极性配色）与 `<name>.{cn,en}.md` 双语规范，并由 `packages/theme/src/styles.css` 汇总导出。`@outpost-ui/theme` 保持零 JS 构建与零工具链强依赖。
-2. **框架组件同目录与扁平导出**：`packages/<framework>/src/components/<name>/`（如 `packages/react/src/components/<name>/`）同目录维护 `index.ts`、`<name>.tsx`、`<name>.test.tsx`、`<name>.demo.tsx`、`<name>.cn.md` 与 `<name>.en.md`，并在包根 `src/index.ts` 与 `src/demos.ts` 扁平注册。无论组件属于 `atomic`（原子组件）还是 `domain`（业务组件），均共享同一扁平源码目录与 ESM 根导出以支持原生 Tree-shaking，不在包导出层拆分二级路径。
+2. **框架组件同目录与扁平导出**：`packages/<framework>/src/components/<name>/`（如 `packages/react/src/components/<name>/`）同目录维护 `index.ts`、`<name>.tsx`、`<name>.test.tsx`、`<name>.demo.tsx`、`<name>.cn.md` 与 `<name>.en.md`。包根 `src/index.ts` 与 `src/demos.ts` 做扁平注册。`atomic` 与 `domain` 共享同一扁平源码目录与 ESM 根导出，以支持原生 Tree-shaking。包导出层不拆分二级路径。装配模式不是组件，不进入该目录。
 3. **外部资产零耦合**：严禁向本仓拷贝外部参考截图，禁止在代码、注释或文档中出现外部图鉴仓库名、本地挂载路径或截图文件名（公开介绍文案可正常说明设计灵感源自《明日方舟：终末地》）。
+
+## 变体准入与装配模式
+
+- **变体准入**：没有真实、重复出现的场景，不新增变体或尺寸档。单张画面上的一次性偏差属于 Override，用宿主布局或局部 `className` 处理。
+- **装配模式**：重复出现的页面或区块装配写在 `packages/docs/content/zh-cn/guide/2-design-system/4-patterns.md`。模式复用已有原子组件与业务组件，不新增 `scope`，不新增包导出。
 
 ## 薄语义壳层与级联层覆盖
 

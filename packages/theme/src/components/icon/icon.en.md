@@ -14,6 +14,8 @@ scope: atomic
 
 ## Size Scale & Host Pairing
 
+Keep the size scale closed. Do not add a sixth step to match a single frame.
+
 | Tier           | Dimensions  | Host Pairing                                            |
 | -------------- | ----------- | ------------------------------------------------------- |
 | `xs`           | `12 × 12px` | Compact inline tags and auxiliary badges                |

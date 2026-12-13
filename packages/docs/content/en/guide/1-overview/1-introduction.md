@@ -26,7 +26,7 @@ This project serves:
 
 ## Component design
 
-When you add a component or variant, first decide which layer it belongs to. Write that decision in the origin mark on its design specification.
+Components split by granularity into atomic components and domain components. A page pattern is not a component. When you add a component or variant, first decide which layer it belongs to. Write that decision in the origin mark on its design specification. Do not add a variant without a real, repeating scene.
 
 ### Game Canon `canon`
 

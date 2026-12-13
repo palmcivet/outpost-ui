@@ -40,12 +40,26 @@
   --color-op-accent-border: var(--color-op-accent-border);
   --color-op-focus: var(--color-op-focus);
   --color-op-notify: var(--color-op-notify);
+  --color-op-warning: var(--color-op-warning);
+  --color-op-warning-border: var(--color-op-warning-border);
+  --color-op-danger: var(--color-op-danger);
+  --color-op-danger-border: var(--color-op-danger-border);
+  --color-op-success: var(--color-op-success);
+  --color-op-success-border: var(--color-op-success-border);
   --color-op-halo-light: var(--color-op-halo-light);
   --color-op-halo-light-hover: var(--color-op-halo-light-hover);
   --color-op-halo-dark: var(--color-op-halo-dark);
   --color-op-halo-dark-hover: var(--color-op-halo-dark-hover);
   --color-op-halo-accent: var(--color-op-halo-accent);
   --color-op-halo-accent-hover: var(--color-op-halo-accent-hover);
+  --color-op-elevation-light: var(--color-op-elevation-light);
+  --color-op-elevation-dark: var(--color-op-elevation-dark);
+  --color-op-elevation-accent: var(--color-op-elevation-accent);
+  --color-op-elevation-press: var(--color-op-elevation-press);
+  --color-op-elevation-rest: var(--color-op-elevation-rest);
+  --color-op-elevation-raised: var(--color-op-elevation-raised);
+  --color-op-elevation-float: var(--color-op-elevation-float);
+  --color-op-elevation-modal: var(--color-op-elevation-modal);
 
   --radius-op-sm: var(--radius-op-sm);
   --radius-op-md: var(--radius-op-md);
@@ -57,6 +71,10 @@
   --shadow-op-btn-accent: var(--shadow-op-btn-accent);
   --shadow-op-btn-press: var(--shadow-op-btn-press);
   --shadow-op-notify: var(--shadow-op-notify);
+  --shadow-op-elevation-rest: var(--shadow-op-elevation-rest);
+  --shadow-op-elevation-raised: var(--shadow-op-elevation-raised);
+  --shadow-op-elevation-float: var(--shadow-op-elevation-float);
+  --shadow-op-elevation-modal: var(--shadow-op-elevation-modal);
 
   --background-image-op-topo-light: var(--background-image-op-topo-light);
   --background-image-op-topo-dark: var(--background-image-op-topo-dark);

@@ -25,6 +25,7 @@
   },
   "scripts": {
     "build": "tsdown",
+    "generate": "node scripts/build-registry.mjs",
     "dev": "tsdown --watch",
     "check": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
@@ -38,6 +39,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "shadcn": "^4.24.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "lucide-react": "^1.83.0",

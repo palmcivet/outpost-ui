@@ -1,29 +1,26 @@
 <script setup lang="ts">
-import type { Collections, ContentNavigationItem } from "@nuxt/content";
-import { findPageHeadline } from "@nuxt/content/utils";
+import type { Collections, ContentNavigationItem } from '@nuxt/content';
+import { findPageHeadline } from '@nuxt/content/utils';
 
-type DocsPageRecord = Collections["docs_zh_cn"];
+type DocsPageRecord = Collections['docs_zh_cn'];
 
 definePageMeta({
-  layout: "docs",
+  layout: 'docs',
 });
 
 const route = useRoute();
 const { locale, isEnabled, t } = useDocusI18n();
 const { isOpen } = useAssistant();
 const github = useGitHubConfig();
-const navigation = inject<Ref<ContentNavigationItem[]>>("navigation");
+const navigation = inject<Ref<ContentNavigationItem[]>>('navigation');
 const { componentDocTabs } = useFrameworkTabs();
 
-const localeKey = computed(() => String(locale.value).replaceAll("-", "_"));
+const localeKey = computed(() => String(locale.value).replaceAll('-', '_'));
 const collectionName = computed(
-  () =>
-    (isEnabled.value ? `docs_${localeKey.value}` : "docs") as keyof Collections,
+  () => (isEnabled.value ? `docs_${localeKey.value}` : 'docs') as keyof Collections
 );
 
-const routeKey = computed(() =>
-  route.path.replace(/^\/+/, "").replaceAll("/", "_"),
-);
+const routeKey = computed(() => route.path.replace(/^\/+/, '').replaceAll('/', '_'));
 
 const [{ data: page }, { data: surround }] = await Promise.all([
   useAsyncData(
@@ -31,48 +28,46 @@ const [{ data: page }, { data: surround }] = await Promise.all([
     () =>
       queryCollection(collectionName.value)
         .path(route.path)
-        .first() as Promise<DocsPageRecord | null>,
+        .first() as Promise<DocsPageRecord | null>
   ),
   useAsyncData(
     () => `surround:${routeKey.value}`,
     () =>
       queryCollectionItemSurroundings(collectionName.value, route.path, {
-        fields: ["description"],
-      }),
+        fields: ['description'],
+      })
   ),
 ]);
 
 if (!page.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Page not found",
+    statusMessage: 'Page not found',
     fatal: true,
   });
 }
 
-const title = computed(() => page.value?.seo?.title || page.value?.title || "");
+const title = computed(() => page.value?.seo?.title || page.value?.title || '');
 const description = computed(
-  () => page.value?.seo?.description || page.value?.description || "",
+  () => page.value?.seo?.description || page.value?.description || ''
 );
 
-const headline = computed(() =>
-  findPageHeadline(navigation?.value, page.value?.path),
-);
+const headline = computed(() => findPageHeadline(navigation?.value, page.value?.path));
 const breadcrumbs = computed(() =>
-  findPageBreadcrumbs(navigation?.value, page.value?.path || ""),
+  findPageBreadcrumbs(navigation?.value, page.value?.path || '')
 );
 
 useSeo({
   title: title.value,
   description: description.value,
-  type: "article",
+  type: 'article',
   modifiedAt: (page.value as unknown as Record<string, unknown>).modifiedAt as
     | string
     | undefined,
   breadcrumbs,
 });
 
-defineOgImage("Docs", {
+defineOgImage('Docs', {
   headline: headline.value,
   title: formatOgTitle(title.value),
   description: formatOgDescription(title.value, description.value),
@@ -80,16 +75,24 @@ defineOgImage("Docs", {
 
 const editLink = computed(() =>
   github.value?.url && page.value?.repoPath
-    ? `${github.value.url}/edit/${github.value.branch || "main"}/${page.value.repoPath}`
-    : undefined,
+    ? `${github.value.url}/edit/${github.value.branch || 'main'}/${page.value.repoPath}`
+    : undefined
 );
+
+const site = useSiteConfig();
+const runtimeConfig = useRuntimeConfig();
+const docsOrigin = computed(() => {
+  const origin = site.url.replace(/\/+$/, '');
+  const base = runtimeConfig.app.baseURL.replace(/\/+$/, '');
+  if (base === '' || base === '/') {
+    return origin;
+  }
+  return `${origin}${base.startsWith('/') ? base : `/${base}`}`;
+});
 </script>
 
 <template>
-  <UPage
-    v-if="page"
-    :ui="isOpen ? { center: 'lg:col-span-10' } : undefined"
-  >
+  <UPage v-if="page" :ui="isOpen ? { center: 'lg:col-span-10' } : undefined">
     <UPageHeader
       :title="page.title"
       :description="page.description"
@@ -99,10 +102,7 @@ const editLink = computed(() =>
       }"
     >
       <template #links>
-        <UFieldGroup
-          v-if="componentDocTabs"
-          size="sm"
-        >
+        <UFieldGroup v-if="componentDocTabs" size="sm">
           <UButton
             v-for="(tab, idx) in componentDocTabs"
             :key="tab.to"
@@ -122,9 +122,7 @@ const editLink = computed(() =>
             :ui="{
               leadingIcon: [
                 'size-3.5 transition-colors',
-                tab.active
-                  ? 'text-primary'
-                  : 'text-muted group-hover:text-default',
+                tab.active ? 'text-primary' : 'text-muted group-hover:text-default',
               ],
             }"
           />
@@ -145,10 +143,7 @@ const editLink = computed(() =>
     </UPageHeader>
 
     <UPageBody>
-      <ContentRenderer
-        v-if="page"
-        :value="page"
-      />
+      <ContentRenderer v-if="page" :value="page" :data="{ docsOrigin }" />
 
       <USeparator v-if="github && (editLink || github.url)">
         <div class="flex items-center gap-2 text-sm text-muted">
@@ -161,10 +156,10 @@ const editLink = computed(() =>
             icon="i-lucide-pen"
             :ui="{ leadingIcon: 'size-4' }"
           >
-            {{ t("docs.edit") }}
+            {{ t('docs.edit') }}
           </UButton>
           <template v-if="github.url">
-            <span v-if="editLink">{{ t("common.or") }}</span>
+            <span v-if="editLink">{{ t('common.or') }}</span>
             <UButton
               variant="link"
               color="neutral"
@@ -173,22 +168,16 @@ const editLink = computed(() =>
               icon="i-lucide-alert-circle"
               :ui="{ leadingIcon: 'size-4' }"
             >
-              {{ t("docs.report") }}
+              {{ t('docs.report') }}
             </UButton>
           </template>
         </div>
       </USeparator>
 
-      <LazyUContentSurround
-        :surround="surround"
-        hydrate-on-visible
-      />
+      <LazyUContentSurround :surround="surround" hydrate-on-visible />
     </UPageBody>
 
-    <template
-      v-if="!isOpen"
-      #right
-    >
+    <template v-if="!isOpen" #right>
       <DocsAsideRight :page="page" />
     </template>
   </UPage>

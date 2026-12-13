@@ -62,3 +62,69 @@ export function Example() {
 ```
 
 ::
+
+## 通过 shadcn CLI 安装
+
+这条路径只安装 `@outpost-ui/react` 的薄壳，并把源码拷进业务项目。几何与状态样式仍由 `@outpost-ui/theme` 提供。组件从项目 `aliases.ui` 目录下的文件导入。
+
+::steps{level="3"}
+
+### 登记 Registry
+
+在已有 `components.json` 的项目中登记 `@outpost`。`{name}` 由 CLI 替换。
+
+::shadcn-registry{:origin="docsOrigin"}
+::
+
+::tip
+条目名是 `theme`、`button`、`icon`、`indicator`。
+::
+
+### 添加组件
+
+::code-group{sync="pm"}
+
+```bash [pnpm]
+pnpm dlx shadcn@latest add @outpost/theme @outpost/button @outpost/icon @outpost/indicator
+```
+
+```bash [npm]
+npx shadcn@latest add @outpost/theme @outpost/button @outpost/icon @outpost/indicator
+```
+
+```bash [yarn]
+yarn dlx shadcn@latest add @outpost/theme @outpost/button @outpost/icon @outpost/indicator
+```
+
+```bash [bun]
+bunx --bun shadcn@latest add @outpost/theme @outpost/button @outpost/icon @outpost/indicator
+```
+
+::
+
+`@outpost/theme` 安装 `@outpost-ui/theme`，并在 Tailwind v4 入口已有的 `@import` 之后追加：
+
+```css [app.css]
+@import "@outpost-ui/theme/tailwind.css";
+```
+
+`button`、`icon`、`indicator` 写入 `aliases.ui`。默认别名如下：
+
+```tsx [App.tsx]
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Indicator } from "@/components/ui/indicator";
+import { UserX } from "lucide-react";
+
+export function Example() {
+  return (
+    <Indicator offset="capsule">
+      <Button line icon={<Icon icon={UserX} />}>
+        黑名单
+      </Button>
+    </Indicator>
+  );
+}
+```
+
+::

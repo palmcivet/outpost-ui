@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "outpost",
+  "homepage": "https://palmcivet.github.io",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:base",
+      "title": "Theme",
+      "description": "Installs @outpost-ui/theme and imports its Tailwind v4 entry. Component geometry stays in that package.",
+      "dependencies": ["@outpost-ui/theme"],
+      "css": {
+        "@import \"@outpost-ui/theme/tailwind.css\"": {}
+      },
+      "docs": "Tailwind CSS v4 required. This import registers op-* tokens and the component styles."
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "React shell for the Outpost button. Visuals resolve from data-slot in @outpost-ui/theme.",
+      "dependencies": ["@radix-ui/react-slot"],
+      "registryDependencies": ["@outpost/theme"],
+      "files": [
+        {
+          "path": "src/components/button/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "React shell for Outpost icons and the built-in glyphs.",
+      "dependencies": ["@radix-ui/react-slot"],
+      "registryDependencies": ["@outpost/theme"],
+      "files": [
+        {
+          "path": "src/components/icon/icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "indicator",
+      "type": "registry:ui",
+      "title": "Indicator",
+      "description": "React shell for the Outpost status indicator.",
+      "registryDependencies": ["@outpost/theme"],
+      "files": [
+        {
+          "path": "src/components/indicator/indicator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/indicator.tsx"
+        }
+      ]
+    }
+  ]
+}

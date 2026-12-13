@@ -1,3 +1,4 @@
+import { mkdirSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import "@nuxt/content";
@@ -115,6 +116,23 @@ const config = {
   },
 
   hooks: {
+    "nitro:config"(nitroConfig) {
+      const registryDir = resolve(repoRootDir, "packages/react/.registry");
+      mkdirSync(registryDir, { recursive: true });
+      const nitro = nitroConfig as typeof nitroConfig & {
+        publicAssets?: Array<{
+          baseURL?: string;
+          dir?: string;
+          maxAge?: number;
+        }>;
+      };
+      nitro.publicAssets ??= [];
+      nitro.publicAssets.push({
+        baseURL: "/r",
+        dir: registryDir,
+        maxAge: 0,
+      });
+    },
     "content:file:afterParse"({ file, content, collection }) {
       if (!collection.name.startsWith("docs")) return;
       if (typeof content.stem !== "string" || typeof content.path !== "string")

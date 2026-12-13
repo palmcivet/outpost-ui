@@ -1,6 +1,6 @@
 ---
 title: 组件契约与可访问性
-description: 跨框架组件分类、状态矩阵、无障碍基线与 data-slot 结构契约。
+description: 组件分类、状态矩阵、无障碍基线与 data-slot 结构契约。
 ---
 
 ## 组件分层与五大功能域

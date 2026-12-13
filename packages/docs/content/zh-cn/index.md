@@ -1,7 +1,7 @@
 ---
 seo:
-  title: Outpost UI · 提炼自《明日方舟：终末地》的设计系统与组件库
-  description: 复刻并提炼自《明日方舟：终末地》游戏内控件的设计系统与多框架组件库，以跨框架 OKLCH 语义 Token 与通用交互契约为核心。
+  title: Outpost UI
+  description: 提炼自《明日方舟：终末地》工业机能美学的生产级设计系统。
 ---
 
 ::u-page-hero
@@ -9,7 +9,7 @@ seo:
 Outpost UI
 
 #description
-提炼《明日方舟：终末地》游戏的设计风格，复刻其控件的设计系统与组件库。
+提炼《明日方舟：终末地》的工业机能美学，向社区开发者提供开箱即用的生产级设计系统。
 
 #links
 :::u-button{color="primary" size="lg" to="/zh-cn/react/getting-started/installation" trailing-icon="i-lucide-arrow-right"}
@@ -18,17 +18,5 @@ Outpost UI
 
 :::u-button{color="neutral" icon="i-lucide-book-open" size="lg" to="/zh-cn/guide/overview/introduction" variant="outline"}
 阅读指南
-:::
-
-#default
-:::u-page-grid
-::::u-page-card{icon="i-lucide-book-open" title="指南" description="项目背景以及工业科幻的设计系统（视觉语言、三层 Token 与无障碍契约）。" to="/zh-cn/guide/overview/introduction"}
-::::
-
-::::u-page-card{icon="i-simple-icons-react" title="React 组件" description="基于 React 19、跨框架 DOM 契约与语义 Token 构建，支持同组件独立路径切换组件实现与设计规范。" to="/zh-cn/react/getting-started/installation"}
-::::
-
-::::u-page-card{icon="i-lucide-wrench" title="开发文档" description="组件实现与防脆弱单测、ASD-STE100 文档写作规范，以及跨框架 SSR 构建与 Docus 排版踩坑记录。" to="/zh-cn/development/conventions/component-and-testing"}
-::::
 :::
 ::

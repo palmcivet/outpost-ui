@@ -5,7 +5,7 @@ export default defineAppConfig({
   seo: {
     title: "Outpost UI",
     description:
-      "Design system and UI component library distilled from Arknights: Endfield in-game controls.",
+      "A production-ready design system distilled from the industrial aesthetic of Arknights: Endfield.",
     schema: {
       type: "SoftwareApplication",
       applicationCategory: "DeveloperApplication",
@@ -53,21 +53,19 @@ export default defineAppConfig({
         },
       },
     },
+    main: {
+      base: "flex flex-1 flex-col min-h-auto",
+    },
     pageHero: {
       slots: {
-        container: "max-w-5xl py-10 sm:py-12 lg:py-14 gap-8 sm:gap-y-10",
-        wrapper: "max-w-2xl mx-auto",
+        root: "flex flex-1 flex-col items-center justify-center",
+        container:
+          "flex w-full flex-col place-items-center py-10 sm:py-12 lg:grid lg:grid-cols-1 lg:place-items-center",
+        wrapper: "mx-auto w-full max-w-2xl justify-self-center text-center",
         title: "text-4xl sm:text-5xl",
-        description: "mt-4 text-base sm:text-lg",
+        description: "mt-4 text-base sm:text-lg text-balance",
+        links: "flex flex-wrap items-center justify-center gap-3",
         footer: "mt-6",
-      },
-    },
-    pageGrid: {
-      base: "gap-4 sm:gap-5",
-    },
-    pageCard: {
-      slots: {
-        container: "p-4 sm:p-5",
       },
     },
     prose: {
